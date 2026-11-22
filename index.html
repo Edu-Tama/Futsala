@@ -745,6 +745,8 @@ function runCleanups(){
     (C.eventos||[]).forEach(e=>{ if(!e||!e.type) return; if(v.events.some(x=>x.type===e.type&&x.pid===(e.pid||null)&&x.half===e.half&&x.nota===e.nota)) return;
       v.events.unshift({id:uid(),type:e.type,half:e.half||2,sec:e.sec!=null?e.sec:null,pid:e.pid||null,assist:null,nota:e.nota||"según el registro"});
       if(e.type==="goal") v.score.us++; if(e.type==="goal_rival") v.score.them++; });
+    if(Array.isArray(C.squad)) v.squad=C.squad.slice();
+    (C.asistencias||[]).forEach(a=>{ const ev=v.events.find(x=>x.id===a.eventId); if(ev&&ev.type==="goal") ev.assist=a.assist||null; });
     if(C.nota) v.notaDatos=C.nota;
     S.limpiezas.push(tag); save(); });
   if(S.limpiezas.indexOf("villalba-datos")<0){
@@ -767,6 +769,17 @@ function runCleanups(){
       if(raquel) add("yellow",raquel,"amarilla");
     }
     S.limpiezas.push("villalba-datos"); save();
+  }
+  if(S.limpiezas.indexOf("convocatorias-2026-11")<0){
+    // Convocatorias según Eduardo (22 nov): Silvia jugó la J1, Nuria jugó la J2 y no jugó la J4 (Móstoles)
+    const fix=(id,add,del)=>{ const m=S.matches.find(x=>x.id===id); if(!m) return; m.squad=(m.squad||[]).slice();
+      if(add && m.squad.indexOf(add)<0) m.squad.push(add); if(del) m.squad=m.squad.filter(x=>x!==del); };
+    const byName=n=>{ const p=S.roster.find(r=>rvNorm(r.name)===rvNorm(n)); return p?p.id:null; };
+    const silvia=byName("Silvia"), nuria=byName("Nuria");
+    fix("mtkc4mzsw21x3", silvia, null);
+    fix("mtkc599lswwfz", nuria, null);
+    fix("mtkc6ordo5d95", null, nuria);
+    S.limpiezas.push("convocatorias-2026-11"); save();
   }
   if(S.limpiezas.indexOf("coro-viernes")<0){
     const c=S.roster.find(p=>/^coro$/i.test((p.name||"").trim()));
@@ -1027,6 +1040,8 @@ function halfRealLen(m, h){
    En partidos finalizados, normaliza cada parte a su duración reglamentaria:
    como el reloj corre sin pararse en los saques, la parte dura en real más de
    20', así que escalamos proporcionalmente para que nadie pase de 40' de juego. */
+/* Partido jugado = ir convocada (decisión de Eduardo, 22 nov 2026). Se suman también las que tengan minutos por si falta la convocatoria. */
+function convocadas(m){ const s=new Set(m.squad||[]); (m.stints||[]).forEach(x=>s.add(x.pid)); return s; }
 function minutesFor(m, pid){
   if(m.finished && m.datosIncompletos) return 0;
   const done = m.finished;
@@ -1742,7 +1757,7 @@ function claudeSeasonText(){
   const L=["TEMPORADA FUTSALA (para Claude)", `Liga: ${rec.pj} jugados · ${rec.v} ganados · ${rec.e} empatados · ${rec.d} perdidos · goles ${rec.gf}-${rec.gc} · últimos: ${rec.form.slice(-6).join(" ")||"—"}`, ""];
   L.push("Partidos:");
   playedMatches().slice().sort((a,b)=>matchWhen(a).localeCompare(matchWhen(b))).forEach(m=>L.push(`- ${(m.date||"").slice(0,10)} ${m.homeAway==="local"?"vs":"@"} ${m.opponent} ${m.score.us}-${m.score.them} (${compLabel(m.comp)})`));
-  const statsIn=(pid,ms)=>{ let pj=0,min=0,g=0,a=0,y=0,r=0; ms.forEach(m=>{ if(m.stints.some(s=>s.pid===pid)){pj++;min+=minutesFor(m,pid);} m.events.forEach(e=>{ if(e.type==="goal"&&e.pid===pid)g++; if(e.type==="goal"&&e.assist===pid)a++; if(e.type==="yellow"&&e.pid===pid)y++; if(e.type==="red"&&e.pid===pid)r++; }); }); return {pj,min,g,a,y,r}; };
+  const statsIn=(pid,ms)=>{ let pj=0,min=0,g=0,a=0,y=0,r=0; ms.forEach(m=>{ if(convocadas(m).has(pid)){pj++;min+=minutesFor(m,pid);} m.events.forEach(e=>{ if(e.type==="goal"&&e.pid===pid)g++; if(e.type==="goal"&&e.assist===pid)a++; if(e.type==="yellow"&&e.pid===pid)y++; if(e.type==="red"&&e.pid===pid)r++; }); }); return {pj,min,g,a,y,r}; };
   const liga=playedMatches().filter(m=>m.comp==="liga");
   L.push(""); L.push("Jugadoras en LIGA (PJ · minutos · G · A · amarillas · rojas) | total con amistosos y copa (PJ · minutos · G · A) | asistencia a entrenos:");
   S.roster.forEach(p=>{ const st=statsIn(p.id,liga), tt=playerSeasonStats(p.id), at=playerAttendance(p.id);
@@ -1886,7 +1901,7 @@ function renderSeason(){
   const agg={};
   S.roster.forEach(p=>agg[p.id]={p,pj:0,min:0,g:0,a:0,y:0,r:0});
   ms.forEach(m=>{
-    const played=new Set(m.stints.map(s=>s.pid));
+    const played=convocadas(m);
     played.forEach(id=>{ if(agg[id]){agg[id].pj++; agg[id].min+=minutesFor(m,id);} });
     m.events.forEach(e=>{
       if(!agg[e.pid] && e.type!=="goal_rival") return;
@@ -2169,9 +2184,9 @@ function checkinChartHTML(checkins){
 function statusLabel(s){ return {ok:"Disponible",tocada:"Tocada",lesionada:"Lesionada",baja:"Baja"}[s]||"Disponible"; }
 function injuryActive(p){ return (p.injuries||[]).some(i=>i.active); }
 function playerSeasonStats(pid){
-  let pj=0,min=0,g=0,a=0,y=0,r=0;
+  let pj=0,pjm=0,min=0,g=0,a=0,y=0,r=0;
   S.matches.forEach(m=>{
-    if(m.stints.some(s=>s.pid===pid)){ pj++; min+=minutesFor(m,pid); }
+    if(convocadas(m).has(pid)){ pj++; const mi=minutesFor(m,pid); min+=mi; if(mi>0) pjm++; }
     m.events.forEach(e=>{
       if(e.type==="goal"&&e.pid===pid)g++;
       if(e.type==="goal"&&e.assist===pid)a++;
@@ -2179,7 +2194,7 @@ function playerSeasonStats(pid){
       if(e.type==="red"&&e.pid===pid)r++;
     });
   });
-  return {pj,min,g,a,y,r};
+  return {pj,pjm,min,g,a,y,r};
 }
 function playerAttendance(pid){
   const today=ymd(new Date());
@@ -2421,7 +2436,7 @@ function renderPlayerCard(el){
       <div class="statbox">
         <div class="s"><div class="v">${st.pj}</div><div class="l">jugados</div></div>
         <div class="s"><div class="v">${fmt(st.min)}</div><div class="l">min. totales</div></div>
-        <div class="s"><div class="v">${st.pj?fmt(st.min/st.pj):"—"}</div><div class="l">media/partido</div></div>
+        <div class="s"><div class="v">${st.pjm?fmt(st.min/st.pjm):"—"}</div><div class="l">media/partido</div></div>
         <div class="s"><div class="v">${st.g}</div><div class="l">goles</div></div>
       </div>
       <div class="hr"></div>
