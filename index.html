@@ -1241,7 +1241,7 @@ function renderMatch(){
       <div class="half">${m.half===1?"1ª parte":"2ª parte"} · tiempo de juego (corre solo)</div>
       <div class="clock-ctrls">
         <button class="btn primary bigplay" id="btnClock">${m.running?"⏸ Pausa":"▶ Marcha"}</button>
-        <button class="btn" id="btnHalf">${m.half===1?"Fin 1ª":"—"}</button>
+        <button class="btn" id="btnHalf">${m.half===1?"Fin 1ª":"🏁 Finalizar"}</button>
       </div>
       <div class="fouls ${foulCls}">
         <span class="lbl">Faltas equipo</span>
@@ -1292,7 +1292,7 @@ function renderMatch(){
 
   // binds
   el.querySelector("#btnClock").onclick=toggleClock;
-  el.querySelector("#btnHalf").onclick=()=>{ if(m.half===1) endHalf(); };
+  el.querySelector("#btnHalf").onclick=()=>{ if(m.half===1) endHalf(); else confirmFinish(); };
   el.querySelector("#aGoal").onclick=()=>goalFlow();
   el.querySelector("#aGoalR").onclick=()=>{ addEvent("goal_rival"); originPicker(S.live.events[0], ORIG_CON); };
   el.querySelector("#aAbp").onclick=()=>abpFlow();
