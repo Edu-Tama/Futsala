@@ -1,7 +1,7 @@
 {
  "semana": "2026-11-30",
- "generado": "2026-12-02T09:12:11Z",
- "briefGuardado": "2026-11-29T19:11:42.780Z",
+ "generado": "2026-12-04T09:09:36Z",
+ "briefGuardado": "2026-12-03T09:27:03.466Z",
  "ejercicios": [
   {
    "id": "cl-gk-reflejos-1x1-v11",
@@ -1212,9 +1212,9 @@
   {
    "date": "2026-12-04",
    "title": "Salir de la presión y finalizar (día +2 tras el partido)",
-   "focus": "Salida de presión contra presión alta y media (portera que fija, corte doble, ala divide y poste amplía), finalización con pared, paralela y diagonal, córneres leyendo a la defensora clave y partido",
+   "focus": "Salida de presión contra presión alta y media (portera que fija, corte doble, ala divide y poste amplía), finalización con pared, paralela y diagonal, córneres leyendo a la defensora clave y partido con presión alta y transiciones",
    "targetMin": "90",
-   "notes": "Único entreno de la semana: el partido de la J5 aplazada contra Leganes FS Masdeporte B es el miércoles 2 a las 21:00 en casa. Dos días después del partido: empieza suave (rondo y posesión a ritmo medio), pausas completas y sin cargas altas; si hay partido el fin de semana, carga controlada (dos partidos en pocos días). Junta el objetivo ① (salir de la presión) y el ② (finalización); el balón parado ofensivo entra como repaso de córneres porque hoy viene la sacadora. Previsto: 9 de campo y 2 porteras, ninguna con carga reducida. Camiseta rosa.",
+   "notes": "Único entreno de la semana, dos días después del partido del miércoles y sin partido este fin de semana. Empieza suave (rondo y posesión a ritmo medio), pausas completas y sin cargas altas. Junta el objetivo ① (salir de la presión) y el ② (finalización); presionar alto, la transición tras pérdida y el contraataque entran como consignas en el 4x4 y en el partido. El balón parado ofensivo, como repaso breve de córneres porque hoy viene la sacadora. Previsto: 9 de campo y 2 porteras; tres con carga reducida (ala/pívot, pívot y ala/cierre): son las que rotan o descansan en cada tarea, con la adaptación en la nota de cada ejercicio. Camiseta rosa.",
    "blocks": [
     {
      "name": "Portería (Julia)",
@@ -1223,7 +1223,7 @@
       {
        "exerciseId": "cl-gk-reflejos-1x1-v11",
        "minutes": 15,
-       "note": "En paralelo al rondo y la posesión · reacción y reflejos + 1x1 · porteras con partido el miércoles: pausas completas"
+       "note": "En paralelo al rondo y la posesión · reacción y reflejos + 1x1 · dos días después del partido: pausas completas"
       }
      ]
     },
@@ -1245,12 +1245,12 @@
         "porN": []
        },
        "minutes": 8,
-       "note": "En paralelo a portería · con 9, 6 contra 3 a dos toques; las tres de dentro salen al robar · ritmo suave"
+       "note": "En paralelo a portería · con 9, 6 contra 3 a dos toques; las tres de dentro salen al robar · ritmo suave · Carga reducida (ala/pívot, pívot, ala/cierre): empiezan fuera y entran de defensoras una sola vez."
       },
       {
        "exerciseId": "cl-posesion-4x4c-cambio-lado-v11",
        "minutes": 7,
-       "note": "En paralelo a portería (las porteras se incorporan al terminar) · con 9: 4x4 + comodina · ritmo medio",
+       "note": "En paralelo a portería (las porteras se incorporan al terminar) · con 9: 4x4 + comodina · ritmo medio · Carga reducida (ala/pívot, pívot, ala/cierre): se turnan de comodina, un bloque cada una (sin duelos de presión).",
        "equipos": {
         "n": 2,
         "porteras": false
@@ -1264,23 +1264,23 @@
       {
        "exerciseId": "cl-salida-1-p2-tres-puertas-v11",
        "minutes": 10,
-       "note": "Progresión 1/2 de salida de presión (objetivo ①) · con 9 y 2 porteras: dos campos P+2 contra 2 y la novena entra por la pareja que pierde · 40\" / 40\""
+       "note": "Progresión 1/2 de salida de presión (objetivo ①) · con 9 y 2 porteras: dos campos P+2 contra 2 y la novena entra por la pareja que pierde · 40\" / 40\" · Carga reducida (ala/pívot, pívot, ala/cierre): salen siempre con la portera (no presionan) y la novena es una de ellas, que descansa una serie de cada dos."
       },
       {
        "exerciseId": "cl-salida-2-4x4-alta-media-v11",
        "minutes": 12,
-       "note": "Progresión 2/2: la misma salida a pista entera, alternando presión «alta» y «media» · con 9: 4x4 y rota una por serie · 1'30\" / 1'",
+       "note": "Progresión 2/2: la misma salida a pista entera, alternando presión «alta» y «media» (el equipo que presiona alto practica también el objetivo ③) · con 9: 4x4 y rota una por serie · 1'30\" / 1' · Carga reducida (ala/pívot, pívot, ala/cierre): la que rota es siempre una de ellas, así cada una descansa una serie de cada tres.",
        "equipos": 2
       },
       {
        "exerciseId": "cl-fin-1-2x2-pasadora-v11",
        "minutes": 11,
-       "note": "Progresión 1/2 de finalización (objetivo ②) · con 9: un campo 2x2 + pasadora y otro 2x2 que arranca desde banda · rotación tras cada acción"
+       "note": "Progresión 1/2 de finalización (objetivo ②) · con 9: un campo 2x2 + pasadora y otro 2x2 que arranca desde banda · rotación tras cada acción · Carga reducida (ala/pívot, pívot, ala/cierre): hacen de pasadora dos turnos seguidos y no defienden en el 2x2 desde banda."
       },
       {
        "exerciseId": "bt-decision-4-4x4-tiempo-ataque",
        "minutes": 12,
-       "note": "Progresión 2/2 de finalización: decidir cuándo acelerar y cuándo reorganizar · con 9 y 2 porteras: 4x4 y rota una por serie · series de 1'30\" / 1'30\" (día +2 tras el partido)",
+       "note": "Progresión 2/2 de finalización: decidir cuándo acelerar y cuándo reorganizar; tras pérdida, presión de la más cercana y balance del ala contraria (objetivo ④) · con 9 y 2 porteras: 4x4 y rota una por serie · 1'30\" / 1'30\" · Carga reducida (ala/pívot, pívot, ala/cierre): rotan ellas, una serie de descanso de cada tres.",
        "equipos": 2
       }
      ]
@@ -1291,12 +1291,12 @@
       {
        "exerciseId": "cl-abp-corneres-clave-v11",
        "minutes": 11,
-       "note": "Balón parado ofensivo con la sacadora: córneres de los dos lados leyendo a la defensora clave · con 9: 4 contra 4 y portera, rota una por bloque · carga baja"
+       "note": "Balón parado ofensivo con la sacadora: repaso breve de córneres de los dos lados leyendo a la defensora clave · con 9: 4 contra 4 y portera, rota una por bloque · carga baja · Carga reducida (ala/pívot, pívot, ala/cierre): pueden hacer los tres bloques (esfuerzo corto y pausas largas)."
       },
       {
        "exerciseId": "cl-partido-salida-finalizar-v11",
        "minutes": 15,
-       "note": "Partido final · con 9 y 2 porteras: 4x4 · 3 x 4' con 1'30\" de pausa · sin prolongar: dos días después del partido",
+       "note": "Partido final · con 9 y 2 porteras: 4x4 · 3 x 4' con 1'30\" de pausa · tras robo, contraataque directo y la más lejana de balance (objetivo ⑤) · sin prolongar: dos días después del partido · Carga reducida (ala/pívot, pívot, ala/cierre): rota una de ellas en cada parte, así juegan dos de tres.",
        "equipos": 2
       }
      ]
