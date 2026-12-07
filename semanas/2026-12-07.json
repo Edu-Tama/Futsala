@@ -1,0 +1,2372 @@
+{
+ "semana": "2026-12-07",
+ "generado": "2026-12-07T16:14:25Z",
+ "briefGuardado": "2026-12-07T10:16:05.901Z",
+ "ejercicios": [
+  {
+   "id": "cl-gk-pies-reflejos-v13",
+   "name": "Porteras: salida con pies y reflejos a corta distancia",
+   "category": "Portería",
+   "objective": "Salir jugando con los pies ante un rival que espera atrás y reaccionar a tiros cercanos de su pívot",
+   "desc": "Con Julia, las dos porteras, en paralelo al rondo y la posesión. 1) Juego con pies y salida: Julia pasa atrás; control orientado hacia el lado contrario de la presión y pase tenso a un cono-objetivo en banda a 15-20 m. Variante: como el rival nos esperará atrás, conducir hasta fijar a Julia (que hace de defensora) y pasar al lado libre; después, ofrecerse de apoyo de seguridad pasado el medio campo (3 x 6 por portera). 2) Reacción y reflejos: de espaldas a 6 m, se gira a la voz y para el tiro; después, tiro tras pantalla (la otra portera se aparta en el último momento) (3 series de 6, 20\" de trabajo / 40\" de pausa). 3) Rechace: tras la parada, segundo tiro inmediato desde el otro lado; recolocarse antes de tirarse (2 x 5 por portera). Tres días antes del partido: volumen normal.",
+   "players": "",
+   "duration": "15",
+   "material": "Balones, conos de colores",
+   "ilus": {
+    "tokens": [
+     {
+      "id": "g1",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "j",
+      "kind": "away",
+      "label": "J",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "g1": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "j": {
+        "x": 0.18,
+        "y": 0.42
+       },
+       "b": {
+        "x": 0.05,
+        "y": 0.5
+       }
+      }
+     },
+     {
+      "pos": {
+       "g1": {
+        "x": 0.08,
+        "y": 0.6
+       },
+       "b": {
+        "x": 0.3,
+        "y": 0.88
+       }
+      }
+     }
+    ],
+    "conos": [
+     {
+      "x": 0.3,
+      "y": 0.9
+     },
+     {
+      "x": 0.34,
+      "y": 0.9
+     }
+    ]
+   },
+   "porN": []
+  },
+  {
+   "id": "cl-posesion-3x3c-saltar-linea-v13",
+   "name": "Posesión 3x3 + comodina: saltar la franja central",
+   "category": "Posesión",
+   "objective": "Activar con pase tenso, perfil abierto y apoyo que genera el pico para saltar una línea",
+   "desc": "Rectángulo de 24x18 en media pista dividido en tres franjas (6 m, 12 m y 6 m). 3x3 + comodina que juega con quien tiene el balón. Punto al pasar por encima de la franja central y controlar dentro de la franja del otro lado; tras el punto, el mismo equipo sigue y busca saltar hacia la otra franja (continuidad). Si la defensa roba y en menos de 4\" consigue su pase por encima de la franja central, punto doble. Consignas: la poseedora siempre con una línea de seguridad y otra de progresión; paso y me muevo, y el apoyo hacia atrás también genera el pico. 3 bloques de 2' con 20\" de pausa.",
+   "players": "7",
+   "porteras": false,
+   "duration": "7",
+   "material": "Conos, petos",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 (con 7, comodina)."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4 (con 9, comodina)."
+    },
+    {
+     "rango": "10-11",
+     "txt": "5x5 en media pista (con 11, comodina)."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Dos grupos 3x3 o 4x4 en paralelo, uno en cada media pista."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "c",
+      "kind": "home",
+      "label": "C",
+      "gk": false
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "h1": {
+        "x": 0.6,
+        "y": 0.3
+       },
+       "h2": {
+        "x": 0.62,
+        "y": 0.72
+       },
+       "h3": {
+        "x": 0.76,
+        "y": 0.5
+       },
+       "c": {
+        "x": 0.7,
+        "y": 0.2
+       },
+       "a1": {
+        "x": 0.7,
+        "y": 0.4
+       },
+       "a2": {
+        "x": 0.72,
+        "y": 0.62
+       },
+       "a3": {
+        "x": 0.82,
+        "y": 0.4
+       },
+       "b": {
+        "x": 0.61,
+        "y": 0.31
+       }
+      }
+     },
+     {
+      "pos": {
+       "h3": {
+        "x": 0.86,
+        "y": 0.55
+       },
+       "b": {
+        "x": 0.86,
+        "y": 0.55
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.56,
+      "y": 0.12,
+      "w": 0.08,
+      "h": 0.76,
+      "label": "franja"
+     },
+     {
+      "x": 0.64,
+      "y": 0.12,
+      "w": 0.16,
+      "h": 0.76,
+      "label": "central"
+     },
+     {
+      "x": 0.8,
+      "y": 0.12,
+      "w": 0.08,
+      "h": 0.76,
+      "label": "franja"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cl-zona-1-2x2-intervalo-v13",
+   "name": "Ataque a zona 1/2 · Dualidades contra dos zonales: atacar el intervalo",
+   "category": "Táctica of.",
+   "objective": "Fijar a dos defensoras zonales atacando el intervalo y castigar con pared, paralela o aparición en el centro",
+   "desc": "Dos campos en paralelo, uno en cada media pista, con portera. Campo 1: 2x2; campo 2: 2x1 contra una defensora que se hunde (como su zona baja tras una basculación tarde). Las defensoras defienden como su zona: cada una su carril, se pasan la marca y se hunden hacia el área. La pareja, una por carril, ataca el intervalo entre las dos defensoras conduciendo para fijar a dos y pasa a la libre; si me siguen, arrastro; si no, ofrezco apoyo. Recursos: pared o paralela tras la conducción al intervalo, división por el centro y ampliación, y si la zona se cierra en un lado, la sin balón aparece en el centro (pívot ante zona baja) o ataca el segundo palo. Gol = 1; gol tras fijar a dos defensoras o tras pared/paralela = 2. Si la defensa roba, 4\" para pasar a la miniportería de medio campo: 1 punto. Series de 45\" de ataque continuo (cada final, nueva salida desde medio campo) con 45\" de pausa; cambio de papeles cada 2 series y los grupos cambian de campo a mitad de la tarea.",
+   "players": "9",
+   "duration": "12",
+   "material": "2 miniporterías, petos",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "Campo 1 2x2 y campo 2 2x1 (con 6, el campo 2 es 1x1 con una pasadora en banda)."
+    },
+    {
+     "rango": "8-9",
+     "txt": "Dos campos 2x2 (con 9, la novena entra por la pareja que pierde)."
+    },
+    {
+     "rango": "10-11",
+     "txt": "Dos campos: 2x2 y 3x3 contra zona en triángulo (con 11, rota una)."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Dos campos 3x3 contra zona en triángulo (con 13-14, rotan por series)."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "g1",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "g1": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.62,
+        "y": 0.32
+       },
+       "h2": {
+        "x": 0.64,
+        "y": 0.7
+       },
+       "a1": {
+        "x": 0.78,
+        "y": 0.38
+       },
+       "a2": {
+        "x": 0.8,
+        "y": 0.62
+       },
+       "b": {
+        "x": 0.63,
+        "y": 0.33
+       }
+      }
+     },
+     {
+      "pos": {
+       "h1": {
+        "x": 0.76,
+        "y": 0.5
+       },
+       "h2": {
+        "x": 0.86,
+        "y": 0.68
+       },
+       "a1": {
+        "x": 0.8,
+        "y": 0.46
+       },
+       "a2": {
+        "x": 0.82,
+        "y": 0.56
+       },
+       "b": {
+        "x": 0.86,
+        "y": 0.68
+       }
+      }
+     }
+    ],
+    "miniporterias": [
+     {
+      "x": 0.52,
+      "y": 0.5,
+      "vertical": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "cl-zona-2-3x3-triangulo-contra-v13",
+   "name": "Ataque a zona 2/2 · 3x3 contra zona en triángulo, con contra",
+   "category": "Táctica of.",
+   "objective": "Atacar su zona baja con rotación y libre elección, y pagar la pérdida con transición real",
+   "desc": "Pista entera con dos porterías y porteras. A ataca en media pista contra B, que defiende como el rival: zona 1-2 en triángulo, con la punta a unos 10 m, que se hunde hacia el área. A, con rotación libre (ninguna fija): la poseedora con línea de seguridad y de progresión; paso y me muevo; una por carril. Contra la zona baja aparece una en el centro y descarga; división por el centro, ampliación y pared o paralela; bloqueo y continuación en la frontal; diagonal que atraviesa el eje cuando la zona bascula. Gol = 1; gol tras pase a la que aparece en el centro o tras diagonal que cruza el eje = 2. Si B roba, contraataque directo a la otra portería (la más lejana al balón se queda de balance) y A defiende la transición: presiona la más cercana y la ala contraria cierra el eje; gol de B a la contra = 2. Después, la portera de A saca y A vuelve a atacar (continuidad). Series de 1'30\" con 1' de pausa; cambio de papeles cada 2 series; la séptima entra cada serie por la que más tiempo lleve (8 de 9 activas).",
+   "players": "9",
+   "duration": "12",
+   "material": "Petos",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras (con 7, rotación integrada cada serie)."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4 contra zona 1-2-1 (con 9, rotación integrada)."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 con porteras y dos de rotación integrada cada serie."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Dos campos 3x3 en media pista con contra a la miniportería de medio campo (con 13-14, rotan)."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "g1",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "g2",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "g1": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "g2": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.6,
+        "y": 0.5
+       },
+       "h2": {
+        "x": 0.7,
+        "y": 0.18
+       },
+       "h3": {
+        "x": 0.7,
+        "y": 0.82
+       },
+       "a1": {
+        "x": 0.74,
+        "y": 0.5
+       },
+       "a2": {
+        "x": 0.84,
+        "y": 0.36
+       },
+       "a3": {
+        "x": 0.84,
+        "y": 0.64
+       },
+       "b": {
+        "x": 0.61,
+        "y": 0.5
+       }
+      }
+     },
+     {
+      "pos": {
+       "h1": {
+        "x": 0.62,
+        "y": 0.3
+       },
+       "h3": {
+        "x": 0.82,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.76,
+        "y": 0.42
+       },
+       "b": {
+        "x": 0.82,
+        "y": 0.5
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.72,
+      "y": 0.25,
+      "w": 0.16,
+      "h": 0.5,
+      "label": "su zona baja"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cl-pivot-3x3-lado-debil-contra-v13",
+   "name": "Defensa de su pívot: por detrás, ayuda del lado débil y salida a la contra",
+   "category": "Táctica def.",
+   "objective": "Quitar el pase interior a su pívot defendiéndola por detrás y robar para salir a la contra",
+   "desc": "Pista entera con porteras. B ataca como el rival, en su 3-1 reducido (cierre, ala y pívot fija de espaldas en la frontal), contra A con portera. Defensa: la de la poseedora la orienta a banda y le cierra el pase interior; la de la pívot, por detrás, con contacto y el brazo por delante para disputar el pase; la del lado débil se cierra hacia dentro para ayudar si la pívot recibe (no se salta a la pívot de frente). Si la pívot gira, ayuda la del lado débil y lo canta la de atrás. Ataque: gol = 1; gol de la pívot o tras su pase = 2. Defensa: anticipación al pase interior = 1, y si tras el robo marca a la contra en la otra portería en menos de 5\", 2 más. Series de 40\" / 20\" (ataques seguidos); cambio de papeles cada 2 series; la séptima entra cada serie por la que más tiempo lleve.",
+   "players": "9",
+   "duration": "12",
+   "material": "Petos",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras (con 7, rotación integrada)."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4 contra su 3-1 completo (con 9, rotación integrada)."
+    },
+    {
+     "rango": "10-11",
+     "txt": "Dos campos en media pista: 3x3 y 2x2 ala-pívot, robo a la miniportería de medio campo (con 11, rota una)."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Dos campos 3x3 en media pista (con 13-14, rotan)."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "g1",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "g2",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "ac",
+      "kind": "away",
+      "label": "C",
+      "gk": false
+     },
+     {
+      "id": "aa",
+      "kind": "away",
+      "label": "A",
+      "gk": false
+     },
+     {
+      "id": "ap",
+      "kind": "away",
+      "label": "Pv",
+      "gk": false
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "g1": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "g2": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "ac": {
+        "x": 0.36,
+        "y": 0.5
+       },
+       "aa": {
+        "x": 0.24,
+        "y": 0.16
+       },
+       "ap": {
+        "x": 0.13,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.3,
+        "y": 0.46
+       },
+       "h2": {
+        "x": 0.21,
+        "y": 0.24
+       },
+       "h3": {
+        "x": 0.1,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.36,
+        "y": 0.52
+       }
+      }
+     },
+     {
+      "pos": {
+       "b": {
+        "x": 0.24,
+        "y": 0.18
+       },
+       "h1": {
+        "x": 0.26,
+        "y": 0.4
+       },
+       "h2": {
+        "x": 0.22,
+        "y": 0.2
+       },
+       "h3": {
+        "x": 0.11,
+        "y": 0.44
+       },
+       "ap": {
+        "x": 0.13,
+        "y": 0.42
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "cl-transicion-3x3-perdida-robo-v13",
+   "name": "Transición 3x3: presionar tras pérdida o replegar al eje",
+   "category": "Táctica def.",
+   "objective": "Tras pérdida, presión de la más cercana y balance de la ala contraria; tras robo, contraataque directo",
+   "desc": "Pista entera, 3x3 con porteras. La jugada empieza con A atacando a B, que defiende en zona en su media pista. En cuanto A pierde el balón (robo o parada de la portera), transición: la más cercana presiona a la poseedora durante 3\" orientándola a banda y la ala contraria balancea hacia el eje; si superan esa presión, repliegue al eje hasta unos 10 m. B, tras robar, contraataca directo y la más lejana al balón se queda de balance. Gol de contraataque en menos de 6\" = 2; robo en la presión tras pérdida = 2 para A, que sigue atacando. Al terminar cada acción, la portera del equipo que defendía saca rápido y se ataca en sentido contrario (continuidad). Series de 1'30\" / 1'; la séptima entra por cambio volante cada serie (8 de 9 activas).",
+   "players": "9",
+   "duration": "10",
+   "material": "Petos",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras (con 7, cambio volante cada serie)."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4 con porteras (con 9, cambio volante)."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 con porteras y dos de cambio volante cada serie."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Dos campos 3x3 en media pista con miniporterías de contra (con 13-14, rotan)."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "g1",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "g2",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "g1": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "g2": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.72,
+        "y": 0.3
+       },
+       "h2": {
+        "x": 0.7,
+        "y": 0.7
+       },
+       "h3": {
+        "x": 0.6,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.76,
+        "y": 0.36
+       },
+       "a2": {
+        "x": 0.84,
+        "y": 0.62
+       },
+       "a3": {
+        "x": 0.86,
+        "y": 0.44
+       },
+       "b": {
+        "x": 0.76,
+        "y": 0.38
+       }
+      }
+     },
+     {
+      "pos": {
+       "h1": {
+        "x": 0.75,
+        "y": 0.33
+       },
+       "h2": {
+        "x": 0.58,
+        "y": 0.55
+       },
+       "h3": {
+        "x": 0.5,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.66,
+        "y": 0.3
+       },
+       "b": {
+        "x": 0.66,
+        "y": 0.31
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "cl-5x4-pj-contrarreloj-v13",
+   "name": "Su portera-jugadora cuando va perdiendo: 1-2-1 a contrarreloj",
+   "category": "Táctica def.",
+   "objective": "Defender su 5x4 de final de partido saltando a la línea del pase de seguridad y robar para la portería vacía",
+   "desc": "Media pista con portería y portera. Situación de partido: quedan 2' y el ataque va perdiendo por uno. Ataque con 4 de campo + la otra portera de portera-jugadora (superioridad que exige el propio juego) contra nuestro 1-2-1 con portera. Disparador: cuando el balón va al pase de seguridad (hacia la portera-jugadora o la de atrás), salta la más cercana a esa línea y cerramos el lado contrario; la portera-jugadora no es prioritaria. Si robamos, tiro a la portería vacía desde nuestro campo: gol = 2; si el ataque marca, 1; si el ataque está 30\" sin tirar, punto para la defensa. Ataques de 40\" con 40\" de pausa; cambio de papeles cada 2 ataques; las porteras se turnan de portera-jugadora.",
+   "players": "9",
+   "duration": "10",
+   "material": "Petos",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "4x3: 3 de campo + portera-jugadora contra 1-2 y portera (con 7, rota una cada 2 ataques)."
+    },
+    {
+     "rango": "8-9",
+     "txt": "5x4 con la segunda portera de portera-jugadora (con 9, la novena entra cada 2 ataques)."
+    },
+    {
+     "rango": "10-11",
+     "txt": "5x4 con una de campo de portera-jugadora y las sobrantes rotan."
+    },
+    {
+     "rango": "12-14",
+     "txt": "5x4 con dos grupos que se alternan."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "g1",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "pj",
+      "kind": "away",
+      "label": "PJ",
+      "gk": true
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "g1": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "pj": {
+        "x": 0.42,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.3,
+        "y": 0.18
+       },
+       "a2": {
+        "x": 0.3,
+        "y": 0.82
+       },
+       "a3": {
+        "x": 0.14,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.3,
+        "y": 0.5
+       },
+       "h2": {
+        "x": 0.22,
+        "y": 0.32
+       },
+       "h3": {
+        "x": 0.22,
+        "y": 0.68
+       },
+       "b": {
+        "x": 0.3,
+        "y": 0.2
+       }
+      }
+     },
+     {
+      "pos": {
+       "b": {
+        "x": 0.42,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.37,
+        "y": 0.46
+       },
+       "h2": {
+        "x": 0.26,
+        "y": 0.24
+       },
+       "h3": {
+        "x": 0.2,
+        "y": 0.56
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 0.5,
+      "h": 1.0,
+      "label": "media pista"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cl-partido-3x3-zona-presion-v13",
+   "name": "Partido 3x3: atacar su zona y presionar su salida",
+   "category": "Juego",
+   "objective": "Juntar el ataque a zona, la presión alta y las transiciones en juego real",
+   "desc": "Pista entera con porteras, 3x3 con cambio volante. El equipo B juega como el rival: ataca en su 3-1 reducido (cierre, ala y pívot) y defiende en zona baja. A juega con nuestro plan: ataca la zona fijando y pasando, con la que aparece en el centro y la diagonal que atraviesa el eje; presión alta orientada a banda en su salida y su pívot por detrás; tras pérdida, presiona la más cercana y la ala contraria cierra el eje. Gol tras atravesar el eje o tras pase a la que aparece en el centro = 2; robo en campo rival que acaba en gol = 2. Se cambian los papeles en cada tiempo. 3 tiempos de 4' con 1'30\" de pausa; la séptima entra por cambio volante cada minuto.",
+   "players": "9",
+   "duration": "15",
+   "material": "Petos",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras (con 7, cambio volante)."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4 con porteras (con 9, cambio volante)."
+    },
+    {
+     "rango": "10-11",
+     "txt": "5x5 con porteras (con 11, cambio volante)."
+    },
+    {
+     "rango": "12-14",
+     "txt": "5x5 con cambios volantes cada 2'."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "g1",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "g2",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "g1": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "g2": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.58,
+        "y": 0.5
+       },
+       "h2": {
+        "x": 0.7,
+        "y": 0.2
+       },
+       "h3": {
+        "x": 0.72,
+        "y": 0.8
+       },
+       "a1": {
+        "x": 0.76,
+        "y": 0.5
+       },
+       "a2": {
+        "x": 0.86,
+        "y": 0.36
+       },
+       "a3": {
+        "x": 0.86,
+        "y": 0.64
+       },
+       "b": {
+        "x": 0.59,
+        "y": 0.5
+       }
+      }
+     },
+     {
+      "pos": {
+       "h2": {
+        "x": 0.84,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.74,
+        "y": 0.44
+       },
+       "b": {
+        "x": 0.84,
+        "y": 0.5
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "cl-gk-pies-desvios-v13",
+   "name": "Porteras: juego con pies bajo presión y desvíos",
+   "category": "Portería",
+   "objective": "Dar salida con los pies cuando presionamos alto y desviar fuera los tiros cercanos",
+   "desc": "Con Julia, las dos porteras, en paralelo al rondo y la posesión. 1) Juego con pies: recibe de Julia con una presión que llega desde un lado; control orientado y pase al lado contrario a 15-20 m, o conducción hasta fijar y pase (3 x 5 por portera). 2) Desvíos: tiros rasos y a media altura desde 8 m a ambos palos; desviar con mano o pie hacia fuera, nunca al centro, y recolocarse entre tiro y tiro (3 x 6 por portera, 20\" / 40\"). 3) Segundo palo: pase de banda al segundo palo y remate de Julia; salir con el pie o cerrar el palo (2 x 5). Víspera del partido: pausas completas y volumen moderado.",
+   "players": "",
+   "duration": "15",
+   "material": "Balones, conos",
+   "ilus": {
+    "tokens": [
+     {
+      "id": "g1",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "j",
+      "kind": "away",
+      "label": "J",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "g1": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "j": {
+        "x": 0.16,
+        "y": 0.36
+       },
+       "b": {
+        "x": 0.16,
+        "y": 0.38
+       }
+      }
+     },
+     {
+      "pos": {
+       "g1": {
+        "x": 0.04,
+        "y": 0.42
+       },
+       "b": {
+        "x": 0.04,
+        "y": 0.38
+       }
+      }
+     }
+    ],
+    "conos": [
+     {
+      "x": 0.12,
+      "y": 0.3
+     },
+     {
+      "x": 0.12,
+      "y": 0.7
+     }
+    ]
+   },
+   "porN": []
+  },
+  {
+   "id": "cl-posesion-4x4-superar-conduccion-v13",
+   "name": "Posesión 4x4: atraer y superar la línea conduciendo",
+   "category": "Posesión",
+   "objective": "Atraer al bloque con pase y movimiento y atacar el espacio libre conduciendo",
+   "desc": "Rectángulo de 25x18 en media pista. 4x4: cada equipo ataca una línea de fondo y defiende la otra como un bloque que espera (como el rival). Punto al superar conduciendo la línea rival; si se supera tras una pared o una paralela, 2. Tras el punto, el mismo equipo sigue y ataca la otra línea (continuidad). Si la defensa roba y supera su línea conduciendo en menos de 4\", punto doble. Consignas: la poseedora con una línea de seguridad y otra de progresión; si me siguen, arrastro; si no, ofrezco apoyo; una por carril. 3 bloques de 2' con 30\" de pausa.",
+   "players": "8",
+   "porteras": false,
+   "duration": "8",
+   "material": "Conos, petos",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 (con 7, comodina)."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4 (con 9, comodina)."
+    },
+    {
+     "rango": "10-11",
+     "txt": "5x5 (con 11, comodina)."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Dos grupos 3x3 o 4x4 en paralelo, uno en cada media pista."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "h1": {
+        "x": 0.6,
+        "y": 0.3
+       },
+       "h2": {
+        "x": 0.6,
+        "y": 0.7
+       },
+       "h3": {
+        "x": 0.7,
+        "y": 0.14
+       },
+       "h4": {
+        "x": 0.72,
+        "y": 0.86
+       },
+       "a1": {
+        "x": 0.68,
+        "y": 0.4
+       },
+       "a2": {
+        "x": 0.68,
+        "y": 0.62
+       },
+       "a3": {
+        "x": 0.78,
+        "y": 0.3
+       },
+       "a4": {
+        "x": 0.8,
+        "y": 0.7
+       },
+       "b": {
+        "x": 0.61,
+        "y": 0.31
+       }
+      }
+     },
+     {
+      "pos": {
+       "h1": {
+        "x": 0.7,
+        "y": 0.36
+       },
+       "h3": {
+        "x": 0.86,
+        "y": 0.2
+       },
+       "b": {
+        "x": 0.86,
+        "y": 0.2
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.56,
+      "y": 0.08,
+      "w": 0.32,
+      "h": 0.84,
+      "label": "25x18"
+     }
+    ],
+    "conos": [
+     {
+      "x": 0.56,
+      "y": 0.08
+     },
+     {
+      "x": 0.56,
+      "y": 0.92
+     },
+     {
+      "x": 0.88,
+      "y": 0.08
+     },
+     {
+      "x": 0.88,
+      "y": 0.92
+     }
+    ]
+   }
+  },
+  {
+   "id": "cl-fin-1-2x2-tiro-pared-v13",
+   "name": "Finalización 1/2 · 2x2 en dos campos: tiro, pared o segundo palo",
+   "category": "Finalización",
+   "objective": "Elegir bien y rápido entre tiro con puesta de cara, pared y llegada al segundo palo",
+   "desc": "Dos campos en paralelo, uno en cada media pista, con portera. En cada uno, 2x2 desde la frontal: la ala recibe de su compañera con una defensora que llega a presionarla y otra que defiende a la sin balón. Lectura: si la defensora llega tarde, tiro con puesta de cara; si llega cerrando el tiro, pared o paralela; si la ayuda va hacia el balón, pase al segundo palo de la compañera. Gol = 1; gol a la primera o en el segundo palo = 2. Si la defensa roba, 3\" para pasar a la miniportería de medio campo: 1 punto. Series de 30\" de ataques seguidos con 30\" de pausa; cambio de papeles cada 2 series.",
+   "players": "10",
+   "duration": "10",
+   "material": "2 miniporterías, petos",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "Un campo 2x2 y otro 1x1 con pasadora en banda (con 7, 2x2 en los dos y rota una)."
+    },
+    {
+     "rango": "8-9",
+     "txt": "Dos campos 2x2 (con 9, la novena entra por la pareja que pierde)."
+    },
+    {
+     "rango": "10-11",
+     "txt": "Dos campos 2x2 y una pasadora en cada campo que rota cada serie (con 11, rota una)."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Dos campos 3x3 en ataque continuo."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "g1",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "g1": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.66,
+        "y": 0.24
+       },
+       "h2": {
+        "x": 0.68,
+        "y": 0.66
+       },
+       "a1": {
+        "x": 0.76,
+        "y": 0.3
+       },
+       "a2": {
+        "x": 0.8,
+        "y": 0.62
+       },
+       "b": {
+        "x": 0.67,
+        "y": 0.26
+       }
+      }
+     },
+     {
+      "pos": {
+       "h1": {
+        "x": 0.74,
+        "y": 0.22
+       },
+       "h2": {
+        "x": 0.9,
+        "y": 0.6
+       },
+       "a1": {
+        "x": 0.74,
+        "y": 0.28
+       },
+       "a2": {
+        "x": 0.82,
+        "y": 0.52
+       },
+       "b": {
+        "x": 0.9,
+        "y": 0.6
+       }
+      }
+     }
+    ],
+    "miniporterias": [
+     {
+      "x": 0.52,
+      "y": 0.5,
+      "vertical": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "cl-fin-2-4x4-zona-baja-v13",
+   "name": "Finalización 2/2 · 4x4 contra su zona baja: fijar, pasar y llegar",
+   "category": "Finalización",
+   "objective": "Finalizar contra su zona baja: tiro tras fijar, pase a la que aparece y llegada al segundo palo",
+   "desc": "Pista entera con porteras, 4x4. A ataca en media pista en 4-0 con rotación contra B, que defiende como el rival: zona 1-2-1 que espera a unos 10 m y se hunde. A busca fijar a dos y pasar a la libre, la que aparece en el centro y descarga, y la llegada al segundo palo cuando la zona bascula; si una defensora sale tarde, tiro. Gol = 1; gol a la primera, en el segundo palo o tras la descarga de la que aparece = 2; rechace aprovechado = 1 extra. Si B roba, contraataca a la otra portería (gol a la contra = 2) y A defiende la transición; después B ataca y A defiende en zona (continuidad). Series de 1'30\" con 1'30\" de pausa (víspera); cambio de papeles cada serie.",
+   "players": "10",
+   "duration": "12",
+   "material": "Petos",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras (con 7, rotación integrada)."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4 con porteras (con 9, rotación integrada cada serie)."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 con porteras y dos de rotación integrada."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Dos campos 3x3 en media pista con contra a la miniportería de medio campo (con 13-14, rotan)."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "g1",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "g2",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "g1": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "g2": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.6,
+        "y": 0.38
+       },
+       "h2": {
+        "x": 0.62,
+        "y": 0.66
+       },
+       "h3": {
+        "x": 0.76,
+        "y": 0.14
+       },
+       "h4": {
+        "x": 0.78,
+        "y": 0.86
+       },
+       "a1": {
+        "x": 0.72,
+        "y": 0.5
+       },
+       "a2": {
+        "x": 0.82,
+        "y": 0.32
+       },
+       "a3": {
+        "x": 0.82,
+        "y": 0.68
+       },
+       "a4": {
+        "x": 0.9,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.61,
+        "y": 0.4
+       }
+      }
+     },
+     {
+      "pos": {
+       "h2": {
+        "x": 0.84,
+        "y": 0.5
+       },
+       "a4": {
+        "x": 0.88,
+        "y": 0.46
+       },
+       "h4": {
+        "x": 0.9,
+        "y": 0.66
+       },
+       "b": {
+        "x": 0.84,
+        "y": 0.5
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.7,
+      "y": 0.2,
+      "w": 0.22,
+      "h": 0.6,
+      "label": "su zona 1-2-1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cl-presion-alta-4-vs-p4-31-v13",
+   "name": "Presión alta contra su salida en 3-1: 4 contra P+4",
+   "category": "Táctica def.",
+   "objective": "Presionar alto orientando a banda, con la pívot rival defendida por detrás y la de atrás cantando el cambio",
+   "desc": "Pista entera con porteras, 4x4. B sale desde su portera en su 3-1 (cierre, dos alas y pívot arriba); A presiona alto en individual con cambios: la primera salta a la poseedora cerrando el pase interior y la lleva a banda; la de su pívot, por detrás; cambio cuando una compañera es superada o ante un bloqueo, siempre cantado por la de atrás. Si B supera la presión, sigue atacando a la otra portería y A repliega al eje (continuidad). Si A roba, 4\" para marcar: gol = 2. Si B llega a tirar, 1 para B. Series de 30\" con 45\" de pausa (víspera); cambio de papeles cada 2 series.",
+   "players": "10",
+   "duration": "10",
+   "material": "Petos",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3 contra P+3 (con 7, rotación integrada)."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4 contra P+4 (con 9, rotación integrada)."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4 contra P+4 y dos de rotación integrada cada serie."
+    },
+    {
+     "rango": "12-14",
+     "txt": "4 contra P+4 con dos grupos que se alternan cada serie."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "g1",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "g2",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "C",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "A",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "A",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "Pv",
+      "gk": false
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "g1": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "g2": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.86,
+        "y": 0.5
+       },
+       "a2": {
+        "x": 0.78,
+        "y": 0.16
+       },
+       "a3": {
+        "x": 0.78,
+        "y": 0.84
+       },
+       "a4": {
+        "x": 0.56,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.74,
+        "y": 0.46
+       },
+       "h2": {
+        "x": 0.7,
+        "y": 0.22
+       },
+       "h3": {
+        "x": 0.7,
+        "y": 0.78
+       },
+       "h4": {
+        "x": 0.52,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.94,
+        "y": 0.5
+       }
+      }
+     },
+     {
+      "pos": {
+       "b": {
+        "x": 0.78,
+        "y": 0.18
+       },
+       "h2": {
+        "x": 0.75,
+        "y": 0.2
+       },
+       "h1": {
+        "x": 0.78,
+        "y": 0.36
+       },
+       "h3": {
+        "x": 0.66,
+        "y": 0.56
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "cl-abp-zonal-corner-izq-banda-der-v13",
+   "name": "Balón parado contra defensa zonal: córner izquierdo y banda derecha",
+   "category": "ABP",
+   "objective": "Repasar dos familias contra una defensa zonal y elegir la opción leyendo a la defensora clave",
+   "desc": "Con la sacadora (solo viene los viernes). Media pista con portera: sacadora + 3 contra 4 defensoras y portera (igualdad). La defensa se coloca en zona, como el rival. Córner del lado izquierdo: Villalba, Villalba variante y Zurda; banda del lado derecho: Talavera, Segovia y Abantos. En cada saque la defensa decide (sin decirlo) si la defensora clave de esa familia salta o se queda en su zona; las atacantes la leen y eligen la opción. Gol = 1; gol con la opción correcta según la lectura = 2. Si la defensa roba o despeja controlado, 4\" para pasar a la miniportería de medio campo. Bloques de 5 saques por familia con pausa para corregir; cambian los papeles cada bloque; las porteras se alternan cada bloque y la que no está recoge el rechace en la frontal y lo devuelve como segunda jugada.",
+   "players": "10",
+   "duration": "12",
+   "material": "Balones en córner y banda, 1 miniportería, petos",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "Sacadora + 2 contra 3 y portera (con 7, rota una por bloque)."
+    },
+    {
+     "rango": "8-9",
+     "txt": "Sacadora + 3 contra 4 y portera (con 9, rota una por bloque)."
+    },
+    {
+     "rango": "10-11",
+     "txt": "Sacadora + 3 contra 4 y portera; las sobrantes de rechace en la frontal y entran en el bloque siguiente."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Dos grupos: uno en cada portería, uno con córner y otro con banda; cambian a mitad."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "g1",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "s",
+      "kind": "home",
+      "label": "S",
+      "gk": false
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "K",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "g1": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "s": {
+        "x": 0.01,
+        "y": 0.02
+       },
+       "h1": {
+        "x": 0.16,
+        "y": 0.36
+       },
+       "h2": {
+        "x": 0.26,
+        "y": 0.5
+       },
+       "h3": {
+        "x": 0.34,
+        "y": 0.3
+       },
+       "a1": {
+        "x": 0.1,
+        "y": 0.4
+       },
+       "a2": {
+        "x": 0.18,
+        "y": 0.5
+       },
+       "a3": {
+        "x": 0.24,
+        "y": 0.38
+       },
+       "a4": {
+        "x": 0.32,
+        "y": 0.4
+       },
+       "b": {
+        "x": 0.01,
+        "y": 0.03
+       }
+      }
+     },
+     {
+      "pos": {
+       "h3": {
+        "x": 0.3,
+        "y": 0.16
+       },
+       "a3": {
+        "x": 0.28,
+        "y": 0.24
+       },
+       "h2": {
+        "x": 0.22,
+        "y": 0.42
+       },
+       "b": {
+        "x": 0.22,
+        "y": 0.42
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.0,
+      "y": 0.3,
+      "w": 0.12,
+      "h": 0.4,
+      "label": "área"
+     }
+    ],
+    "miniporterias": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "vertical": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "cl-partido-plan-sabado-v13",
+   "name": "Partido del plan: su 3-1, su zona baja y su portera-jugadora",
+   "category": "Juego",
+   "objective": "Ensayar en juego real el plan del sábado",
+   "desc": "Pista entera con porteras, 4x4. El equipo B juega como el rival: ataca en 3-1 con pívot, defiende en zona baja y, en el último minuto de cada tiempo, si va perdiendo saca portera-jugadora. A, con nuestro plan: atacar la zona fijando y pasando, con la que aparece en el centro y la diagonal que atraviesa el eje, y finalizar a la primera o en el segundo palo; presión alta orientada a banda en su salida y su pívot por detrás con ayuda de la ala del lado débil; contra su 5x4, 1-2-1 y robo a portería vacía; tras pérdida, presiona la más cercana y la ala contraria cierra el eje. Gol tras atravesar el eje, tras pase a la que aparece o en el segundo palo = 2. 3 tiempos de 4' con 1'30\" de pausa (víspera, sin cargas altas); se cambian los papeles en cada tiempo.",
+   "players": "10",
+   "duration": "15",
+   "material": "Petos",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras (con 7, cambio volante)."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4 con porteras (con 9, cambio volante)."
+    },
+    {
+     "rango": "10-11",
+     "txt": "5x5 con porteras (con 11, cambio volante)."
+    },
+    {
+     "rango": "12-14",
+     "txt": "5x5 con cambios volantes cada 2'."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "g1",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "g2",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "g1": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "g2": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.56,
+        "y": 0.5
+       },
+       "h2": {
+        "x": 0.68,
+        "y": 0.18
+       },
+       "h3": {
+        "x": 0.68,
+        "y": 0.82
+       },
+       "h4": {
+        "x": 0.82,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.72,
+        "y": 0.5
+       },
+       "a2": {
+        "x": 0.8,
+        "y": 0.32
+       },
+       "a3": {
+        "x": 0.8,
+        "y": 0.68
+       },
+       "a4": {
+        "x": 0.9,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.57,
+        "y": 0.5
+       }
+      }
+     },
+     {
+      "pos": {
+       "h2": {
+        "x": 0.76,
+        "y": 0.12
+       },
+       "h4": {
+        "x": 0.86,
+        "y": 0.36
+       },
+       "b": {
+        "x": 0.86,
+        "y": 0.36
+       }
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "sesiones": [
+  {
+   "date": "2026-12-09",
+   "title": "Atacar su zona baja y defender a su pívot",
+   "focus": "Ataque a defensa en zona (dualidades → 3x3 contra zona en triángulo), defensa de su pívot por detrás, transición tras pérdida y contraataque, su portera-jugadora y partido con presión alta",
+   "targetMin": "90",
+   "notes": "Partido el sábado 12 en casa contra CFS Artilleros Moratalaz. Tres días antes del partido: volumen normal. Rival: ataca en 3-1 con pívot, defiende en zona con presión baja y saca portera-jugadora cuando va perdiendo. Objetivo ①: ataque a defensa en zona. Previsto: 7 de campo y 2 porteras; carga reducida en la pívot (adaptación en cada tarea). La sacadora solo viene los viernes: hoy no hay balón parado ofensivo. Camiseta amarilla.",
+   "blocks": [
+    {
+     "name": "Portería (Julia)",
+     "paralelo": true,
+     "items": [
+      {
+       "exerciseId": "cl-gk-pies-reflejos-v13",
+       "minutes": 15,
+       "note": "En paralelo al rondo y la posesión · juego con pies y salida + reacción y reflejos"
+      }
+     ]
+    },
+    {
+     "name": "Parte inicial",
+     "items": [
+      {
+       "exerciseId": "mqzriday1a8je",
+       "ref": "rondo área",
+       "fallback": {
+        "id": "cl-rondo-area",
+        "name": "Rondo en el área",
+        "category": "Posesión",
+        "objective": "Rondo de inicio dentro del área",
+        "desc": "Dentro del área, 4 contra 3 a dos toques; 10 pases = punto. Las tres de dentro salen al robar.",
+        "players": "7",
+        "duration": "8",
+        "material": "Balones",
+        "porN": []
+       },
+       "minutes": 8,
+       "note": "En paralelo a portería · con 7, 4 contra 3 a dos toques; las tres de dentro salen al robar"
+      },
+      {
+       "exerciseId": "cl-posesion-3x3c-saltar-linea-v13",
+       "minutes": 7,
+       "note": "En paralelo a portería (las porteras se incorporan al terminar) · con 7: 3x3 + comodina · la pívot con carga reducida hace de comodina",
+       "equipos": {
+        "n": 2,
+        "porteras": false
+       }
+      }
+     ]
+    },
+    {
+     "name": "Parte central",
+     "items": [
+      {
+       "exerciseId": "cl-zona-1-2x2-intervalo-v13",
+       "minutes": 12,
+       "note": "Progresión 1/2: la pareja contra dos zonales · con 7 y 2 porteras: campo 1 2x2 y campo 2 2x1, todas activas · carga reducida: la pívot, en el 2x1 y con pausa completa"
+      },
+      {
+       "exerciseId": "cl-zona-2-3x3-triangulo-contra-v13",
+       "minutes": 12,
+       "note": "Progresión 2/2: 3x3 contra su zona en triángulo · aparece una en el centro; una por carril · carga reducida: la pívot sale en la rotación cada serie",
+       "equipos": 2
+      },
+      {
+       "exerciseId": "cl-pivot-3x3-lado-debil-contra-v13",
+       "minutes": 12,
+       "note": "Defensa de su pívot por detrás y ayuda del lado débil · carga reducida: la pívot hace de pívot atacante (menos desplazamientos), series alternas"
+      }
+     ]
+    },
+    {
+     "name": "Parte final",
+     "items": [
+      {
+       "exerciseId": "cl-transicion-3x3-perdida-robo-v13",
+       "minutes": 10,
+       "note": "Transición tras pérdida y contraataque · carga reducida: la pívot juega una serie de cada dos",
+       "equipos": 2
+      },
+      {
+       "exerciseId": "cl-5x4-pj-contrarreloj-v13",
+       "minutes": 10,
+       "note": "Su portera-jugadora cuando va perdiendo · con 7 y 2 porteras: 3 de campo + portera-jugadora contra 1-2 y portera; rota una cada 2 ataques"
+      },
+      {
+       "exerciseId": "cl-partido-3x3-zona-presion-v13",
+       "minutes": 15,
+       "note": "Partido con el plan: atacar su zona y presión alta en su salida · carga reducida: la pívot, tiempos de 2' con cambio volante",
+       "equipos": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "title": "Finalizar contra su zona y balón parado",
+   "focus": "Finalización contra zona baja (2x2 → 4x4), presión alta contra su salida en 3-1, recordatorio de su pívot, balón parado ofensivo contra defensa zonal y partido del plan",
+   "targetMin": "90",
+   "notes": "Víspera del partido (sábado 12, en casa, contra CFS Artilleros Moratalaz): pausas completas, menos intensidad y sin cargas altas. Objetivo ②: finalización. Rival: 3-1 con pívot, zona con presión baja y portera-jugadora cuando va perdiendo. Previsto: 8 de campo y 2 porteras; carga reducida en la pívot. Con la sacadora: repaso de balón parado contra defensa zonal. Camiseta rosa.",
+   "blocks": [
+    {
+     "name": "Portería (Julia)",
+     "paralelo": true,
+     "items": [
+      {
+       "exerciseId": "cl-gk-pies-desvios-v13",
+       "minutes": 15,
+       "note": "En paralelo al rondo y la posesión · juego con pies y salida + desvíos"
+      }
+     ]
+    },
+    {
+     "name": "Parte inicial",
+     "items": [
+      {
+       "exerciseId": "mqzriday1a8je",
+       "ref": "rondo área",
+       "fallback": {
+        "id": "cl-rondo-area",
+        "name": "Rondo en el área",
+        "category": "Posesión",
+        "objective": "Rondo de inicio dentro del área",
+        "desc": "Dentro del área, 4 contra 3 a dos toques; 10 pases = punto. Las tres de dentro salen al robar.",
+        "players": "7",
+        "duration": "8",
+        "material": "Balones",
+        "porN": []
+       },
+       "minutes": 8,
+       "note": "En paralelo a portería · con 8, 4 contra 3 a dos toques y la octava entra por la que pierde el balón"
+      },
+      {
+       "exerciseId": "cl-posesion-4x4-superar-conduccion-v13",
+       "minutes": 8,
+       "note": "En paralelo a portería (las porteras se incorporan al terminar) · con 8: 4x4 · carga reducida: la pívot, bloques alternos",
+       "equipos": {
+        "n": 2,
+        "porteras": false
+       }
+      }
+     ]
+    },
+    {
+     "name": "Parte central",
+     "items": [
+      {
+       "exerciseId": "cl-fin-1-2x2-tiro-pared-v13",
+       "minutes": 10,
+       "note": "Progresión 1/2: tiro, pared o segundo palo · con 8 y 2 porteras: dos campos 2x2, todas activas · carga reducida: la pívot descansa una serie de cada tres"
+      },
+      {
+       "exerciseId": "cl-fin-2-4x4-zona-baja-v13",
+       "minutes": 12,
+       "note": "Progresión 2/2: finalizar contra su zona baja · carga reducida: la pívot, series de 1'",
+       "equipos": 2
+      },
+      {
+       "exerciseId": "cl-presion-alta-4-vs-p4-31-v13",
+       "minutes": 10,
+       "note": "Presionar alto su salida en 3-1 · carga reducida: la pívot hace de pívot rival (sin saltos de presión)",
+       "equipos": 2
+      }
+     ]
+    },
+    {
+     "name": "Parte final",
+     "items": [
+      {
+       "exerciseId": "bt-pivot-1-2x2-ala-pivot",
+       "minutes": 10,
+       "note": "Recordatorio de su pívot · con 8 y 2 porteras: dos campos 2x2 ala-pívot · series de 30\" / 40\" (víspera) · carga reducida: la pívot, de pasadora ala"
+      },
+      {
+       "exerciseId": "cl-abp-zonal-corner-izq-banda-der-v13",
+       "minutes": 12,
+       "note": "Balón parado ofensivo con la sacadora · sacadora + 3 contra 4 y portera; cambian papeles cada bloque · carga baja"
+      },
+      {
+       "exerciseId": "cl-partido-plan-sabado-v13",
+       "minutes": 15,
+       "note": "Partido del plan para el sábado · carga reducida: la pívot juega dos de los tres tiempos",
+       "equipos": 2
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
