@@ -1,6 +1,13 @@
 {
  "semanas": [
   {
+   "semana": "2026-12-28-banco",
+   "titulo": "Banco de tareas 2 · 45 ejercicios nuevos para la biblioteca",
+   "resumen": "Salida de presión, presión alta, movilidad en 4-0, transiciones, contraataque, bloque bajo, 5x4, decisión y estrategia. No trae sesiones: solo añade ejercicios a la biblioteca.",
+   "archivo": "semanas/banco-tareas-v2.json",
+   "generado": "2026-12-23T23:34:05Z"
+  },
+  {
    "semana": "2026-12-14",
    "titulo": "Semana del 14 al 20 dic · @ FS Diagonal",
    "resumen": "Miércoles (7 + 2 porteras, carga reducida en la mayoría): ataque a su zona a media pista (dualidades pared o paralela → bloqueo indirecto → 4-0 con diagonal), transición tras pérdida y contraataque, defensa de su pívot y partido contra 3-1. Viernes (víspera, 7 + 2 porteras): finalización contra zona (defensora clave → segundo palo o pase atrás → 4x3), presión alta a su salida, su portera-jugadora en 1-2-1, balón parado con la sacadora y partido del plan. Portería con Julia: 15' cada día. Partido: sábado 19, fuera.",
@@ -54,14 +61,6 @@
    "resumen": "Defensa de la pívot, bloqueo y continuación, diagonal y toma de decisiones (5 de cada). No trae sesiones: solo añade ejercicios a la biblioteca.",
    "archivo": "semanas/banco-tareas-v1.json",
    "generado": "2026-11-01T23:32:15Z"
-  },
-  {
-   "semana": "2026-11-02",
-   "titulo": "Semana del 2 al 8 nov · J5 aplazada",
-   "resumen": "Viernes (con 7): presión alta y salida temporizada, defensa de la pívot, córner del lado derecho, contraataque 3x2 y finalización.",
-   "archivo": "semanas/2026-11-02.json",
-   "generado": "2026-11-06T07:46:59Z",
-   "briefGuardado": "2026-11-06T07:44:52.539Z"
   }
  ]
 }

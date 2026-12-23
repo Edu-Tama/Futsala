@@ -1,0 +1,9165 @@
+{
+ "semana": "2026-12-28-banco",
+ "generado": "2026-12-23T23:34:05Z",
+ "ejercicios": [
+  {
+   "id": "bt-duos-que-rematan",
+   "name": "Finalización · Dúos que rematan",
+   "category": "Finalización",
+   "objective": "Superar a la defensora y finalizar en 2x2, leyendo cuándo hace falta la pared y cuándo basta el 1x1, con tiros reales a portería",
+   "desc": "Dos medias pistas en paralelo. En cada una, una portería real con portera y, en la línea de medio campo, una portería portátil que defiende una jugadora de campo. 2x2 en continuo: tras gol o parada, la portera saca rápido hacia el otro lado. Igualdad numérica, sin reglas de toques ni puntuaciones extra. La consecuencia es el tiro. 6 bloques de 90\" con 30\" de pausa; en cada pausa rota la portera de campo y cambian las parejas. Pregunta, una por pausa: «¿la defensora te esperaba o te saltaba?». Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "12",
+   "duration": "12",
+   "material": "2 porterías portátiles, petos, balones en cada portería",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "Un campo 2x2 con la portera en la portería real y una jugadora de campo en la portátil; la sobrante entra en cada pausa."
+    },
+    {
+     "rango": "8-9",
+     "txt": "Dos campos: 2x2 y 1x1, cada uno con una jugadora de campo en la portátil; las parejas rotan de campo en cada pausa."
+    },
+    {
+     "rango": "10-11",
+     "txt": "Dos campos 2x2 con una jugadora de campo en cada portátil; con 11, la sobrante entra en cada pausa."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Dos campos 2x2 y las sobrantes entran en cada pausa (con 14, por debajo del 80 % de participación)."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "h1": {
+        "x": 0.644,
+        "y": 0.3
+       },
+       "h2": {
+        "x": 0.692,
+        "y": 0.72
+       },
+       "a1": {
+        "x": 0.74,
+        "y": 0.36
+       },
+       "a2": {
+        "x": 0.788,
+        "y": 0.68
+       },
+       "aP": {
+        "x": 0.95,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.666,
+        "y": 0.345
+       }
+      }
+     },
+     {
+      "pos": {
+       "h1": {
+        "x": 0.798,
+        "y": 0.3
+       },
+       "h2": {
+        "x": 0.846,
+        "y": 0.7
+       },
+       "a1": {
+        "x": 0.778,
+        "y": 0.42
+       },
+       "a2": {
+        "x": 0.788,
+        "y": 0.68
+       },
+       "aP": {
+        "x": 0.95,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.868,
+        "y": 0.745
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.5,
+      "y": 0.02,
+      "w": 0.48,
+      "h": 0.96,
+      "label": "Campo 1"
+     }
+    ],
+    "miniporterias": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "vertical": true
+     }
+    ],
+    "conos": [],
+    "flechas": [
+     {
+      "x1": 0.846,
+      "y1": 0.7,
+      "x2": 0.985,
+      "y2": 0.46,
+      "tipo": "tiro"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bt-rechace-vivo",
+   "name": "Finalización · Rechace vivo",
+   "category": "Finalización",
+   "objective": "Que al tirar el equipo se coloque en «triángulo + 1» para atacar el rechace sin perder el balance, y que tras cada parada la portera relance rápido y se juegue la transición",
+   "desc": "Tres cuartos de pista (28x20), 4x4 con porteras. Juego continuo: el balón nunca se para y, tras una parada, la portera relanza enseguida y se juega la transición hacia la otra portería. Igualdad numérica, sin reglas de toques ni puntuaciones extra. La consecuencia es el gol de rechace o la contra rival. Preguntas en pausas breves: «¿quién atacó el rechace?» y «¿quién quedó de balance?». 2 bloques de 5' con pausa breve. Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "10",
+   "material": "Petos, balones en las dos porterías, conos para los tres cuartos de pista, porterías portátiles",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras; la sobrante entra en cada bloque."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; con 9, una suplente entra por cambios rápidos cada 90\"."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y 2 suplentes que entran por cambios rápidos cada 90\"."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Dos campos en paralelo (4x4 con porteras y 3x3 o 4x4 con porterías portátiles), rotando en cada bloque."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "h1": {
+        "x": 0.7,
+        "y": 0.45
+       },
+       "h2": {
+        "x": 0.714,
+        "y": 0.15
+       },
+       "h3": {
+        "x": 0.728,
+        "y": 0.85
+       },
+       "h4": {
+        "x": 0.518,
+        "y": 0.55
+       },
+       "a1": {
+        "x": 0.784,
+        "y": 0.45
+       },
+       "a2": {
+        "x": 0.798,
+        "y": 0.2
+       },
+       "a3": {
+        "x": 0.805,
+        "y": 0.78
+       },
+       "a4": {
+        "x": 0.63,
+        "y": 0.62
+       },
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "aP": {
+        "x": 0.952,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.722,
+        "y": 0.495
+       }
+      }
+     },
+     {
+      "pos": {
+       "h1": {
+        "x": 0.7,
+        "y": 0.45
+       },
+       "h2": {
+        "x": 0.868,
+        "y": 0.3
+       },
+       "h3": {
+        "x": 0.868,
+        "y": 0.7
+       },
+       "h4": {
+        "x": 0.574,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.784,
+        "y": 0.45
+       },
+       "a2": {
+        "x": 0.798,
+        "y": 0.2
+       },
+       "a3": {
+        "x": 0.805,
+        "y": 0.78
+       },
+       "a4": {
+        "x": 0.63,
+        "y": 0.62
+       },
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "aP": {
+        "x": 0.952,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.722,
+        "y": 0.495
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.28,
+      "y": 0.02,
+      "w": 0.7,
+      "h": 0.96,
+      "label": ""
+     }
+    ],
+    "miniporterias": [
+     {
+      "x": 0.28,
+      "y": 0.5,
+      "vertical": true
+     }
+    ],
+    "conos": [],
+    "flechas": [
+     {
+      "x1": 0.7,
+      "y1": 0.45,
+      "x2": 0.985,
+      "y2": 0.46,
+      "tipo": "tiro"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bt-salida-portera-viva",
+   "name": "Salida de presión · Portera viva",
+   "category": "Táctica of.",
+   "objective": "Superar la presión alta usando a la portera como quinta, leyendo cuándo atacar justo después de su pase",
+   "desc": "Pista entera, 4+portera contra 4+portera. Presión alta real, individual con cambios. La portera da el +1 solo en la salida. Se inicia con saque de portería o de banda en campo propio y se ataca hasta finalizar. Si hay robo, contraataque directo. Tras gol o fuera, sale la portera que tiene el balón. Solo rige el reglamento: 4 segundos de control de la portera en su mitad y un solo toque en campo propio hasta que toque una rival. Series: 3 x 3'; entran 2 jugadoras cada 90\". Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "12",
+   "material": "Petos",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras; la sobrante entra cada 90\"."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; con 9, una suplente rota cada 90\"."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y 2 suplentes que entran cada 90\"."
+    },
+    {
+     "rango": "12-14",
+     "txt": "4x4 con cambios volantes (por debajo del 80 % de participación)."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.2,
+        "y": 0.25
+       },
+       "h2": {
+        "x": 0.2,
+        "y": 0.75
+       },
+       "h3": {
+        "x": 0.42,
+        "y": 0.15
+       },
+       "h4": {
+        "x": 0.42,
+        "y": 0.85
+       },
+       "a1": {
+        "x": 0.27,
+        "y": 0.3
+       },
+       "a2": {
+        "x": 0.27,
+        "y": 0.7
+       },
+       "a3": {
+        "x": 0.48,
+        "y": 0.22
+       },
+       "a4": {
+        "x": 0.48,
+        "y": 0.8
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.062,
+        "y": 0.545
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.16,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.3,
+        "y": 0.1
+       },
+       "h2": {
+        "x": 0.2,
+        "y": 0.75
+       },
+       "h3": {
+        "x": 0.34,
+        "y": 0.35
+       },
+       "h4": {
+        "x": 0.6,
+        "y": 0.7
+       },
+       "a1": {
+        "x": 0.27,
+        "y": 0.3
+       },
+       "a2": {
+        "x": 0.27,
+        "y": 0.7
+       },
+       "a3": {
+        "x": 0.48,
+        "y": 0.22
+       },
+       "a4": {
+        "x": 0.48,
+        "y": 0.8
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.362,
+        "y": 0.395
+       }
+      }
+     }
+    ],
+    "zonas": [],
+    "miniporterias": [],
+    "conos": []
+   }
+  },
+  {
+   "id": "bt-salida-sal-y-castiga",
+   "name": "Salida de presión · Sal y castiga",
+   "category": "Táctica of.",
+   "objective": "Salir de la presión alta con la portera como apoyo en un lateral y con bloqueos para abrir líneas de pase, y atacar enseguida la superioridad que da la portera",
+   "desc": "Pista entera, 4+portera contra 4+portera. Cada posesión empieza con saque de portera y la rival presiona alto en individual. Si cruzamos el medio campo con balón controlado, atacamos hasta finalizar; si nos roban, contraatacan a nuestra portería. Al terminar, saca la otra portera y se invierten los papeles. Solo rige el reglamento: 4 segundos de control de la portera en su mitad y un solo toque en campo propio hasta que toque una rival. Sin reglas de toques ni puntuaciones extra. Fijarse en dónde da el apoyo la portera (lateral o centro) y si el bloqueo libera a la receptora. Series: 3 x 3' con 30\" de pausa. Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "10",
+   "material": "Petos",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras; la sobrante entra en cada serie."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; con 9, una suplente rota en cada serie."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y 2 suplentes que entran en cada serie, o una estación paralela si son más de 10."
+    },
+    {
+     "rango": "12-14",
+     "txt": "4x4 y estación paralela con rotación cada serie, para acercarse al 80 % de participación."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.18,
+        "y": 0.3
+       },
+       "h2": {
+        "x": 0.24,
+        "y": 0.72
+       },
+       "h3": {
+        "x": 0.42,
+        "y": 0.15
+       },
+       "h4": {
+        "x": 0.45,
+        "y": 0.8
+       },
+       "a1": {
+        "x": 0.25,
+        "y": 0.28
+       },
+       "a2": {
+        "x": 0.31,
+        "y": 0.68
+       },
+       "a3": {
+        "x": 0.48,
+        "y": 0.2
+       },
+       "a4": {
+        "x": 0.51,
+        "y": 0.76
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.202,
+        "y": 0.345
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.14,
+        "y": 0.85
+       },
+       "h1": {
+        "x": 0.18,
+        "y": 0.3
+       },
+       "h2": {
+        "x": 0.25,
+        "y": 0.42
+       },
+       "h3": {
+        "x": 0.42,
+        "y": 0.15
+       },
+       "h4": {
+        "x": 0.45,
+        "y": 0.8
+       },
+       "a1": {
+        "x": 0.25,
+        "y": 0.28
+       },
+       "a2": {
+        "x": 0.31,
+        "y": 0.68
+       },
+       "a3": {
+        "x": 0.48,
+        "y": 0.2
+       },
+       "a4": {
+        "x": 0.51,
+        "y": 0.76
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.162,
+        "y": 0.895
+       }
+      }
+     }
+    ],
+    "zonas": [],
+    "miniporterias": [],
+    "conos": []
+   }
+  },
+  {
+   "id": "bt-para-y-lanza",
+   "name": "Salida de presión · Para y lanza",
+   "category": "Táctica of.",
+   "objective": "Que la portera decida en cada saque entre el contraataque con la mano (rápido y largo) y la salida con el pie contra presión (fijar, o apoyo lateral pasado el medio campo)",
+   "desc": "Pista entera, 4+portera contra 4+portera. El equipo B ataca y el A defiende. Cuando la portera A para, bloca o tiene un saque, decide: si las rivales están descolocadas, saque rápido con la mano; si la presionan, salida con el pie. Las que acaban de atacar eligen entre presionar el saque o replegar. La jugada acaba en gol, tiro o pérdida y el ataque se alterna sin parar. Solo rige el reglamento: 4 segundos de control de la portera en su mitad y un solo toque en campo propio hasta que toque una rival. Nunca más de +1. Apuntar en cada saque si eligió bien entre contra y salida. Series: 3 x 3' con 1' de pausa. Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "12",
+   "material": "Petos, balones en las dos porterías",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras; la sobrante entra en cada serie."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; con 9, una suplente rota en cada serie."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y 2 suplentes que entran en cada serie, o una estación paralela de rondo en el área."
+    },
+    {
+     "rango": "12-14",
+     "txt": "4x4 y estación paralela de rondo en el área con rotación cada serie, para acercarse al 80 % de participación."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.2,
+        "y": 0.3
+       },
+       "h2": {
+        "x": 0.22,
+        "y": 0.72
+       },
+       "h3": {
+        "x": 0.36,
+        "y": 0.12
+       },
+       "h4": {
+        "x": 0.4,
+        "y": 0.88
+       },
+       "a1": {
+        "x": 0.14,
+        "y": 0.4
+       },
+       "a2": {
+        "x": 0.15,
+        "y": 0.65
+       },
+       "a3": {
+        "x": 0.28,
+        "y": 0.18
+       },
+       "a4": {
+        "x": 0.55,
+        "y": 0.6
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.062,
+        "y": 0.545
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.2,
+        "y": 0.3
+       },
+       "h2": {
+        "x": 0.22,
+        "y": 0.72
+       },
+       "h3": {
+        "x": 0.68,
+        "y": 0.2
+       },
+       "h4": {
+        "x": 0.7,
+        "y": 0.75
+       },
+       "a1": {
+        "x": 0.3,
+        "y": 0.4
+       },
+       "a2": {
+        "x": 0.32,
+        "y": 0.62
+       },
+       "a3": {
+        "x": 0.45,
+        "y": 0.25
+       },
+       "a4": {
+        "x": 0.55,
+        "y": 0.6
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.702,
+        "y": 0.245
+       }
+      }
+     }
+    ],
+    "zonas": [],
+    "miniporterias": [],
+    "conos": []
+   }
+  },
+  {
+   "id": "bt-fija-o-salta",
+   "name": "Salida de presión · Fija o salta",
+   "category": "Táctica of.",
+   "objective": "Ante presión alta individual, que la atacante más adelantada decida si fija atrás como referencia o baja a apoyar, y que la portera elija entre el corte corto y el balón directo a esa referencia",
+   "desc": "Tres cuartos de pista, 4x4 con porteras. Cada ataque empieza con saque de la portera y la defensa presiona alto en individual. La más adelantada (mejor una con perfil de pívot) decide en cada salida si fija atrás o baja a ofrecer apoyo. La portera elige entre el corte corto y el balón directo. Tras gol o pérdida, la portera que recibe saca rápido y quien ha perdido el balón presiona. Solo rige el reglamento: 4 segundos de control de la portera en su mitad y un solo toque en campo propio hasta que toque una rival. Igualdad numérica, sin reglas de toques ni puntuaciones extra. Pregunta: «¿la referencia estaba fijando o estorbando?». Series: 4 x 2'30\" con pausa breve. Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "10",
+   "material": "Petos, conos para los tres cuartos de pista, porterías portátiles",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras; la sobrante entra en cada serie."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; con 9, una suplente rota en cada serie."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y 2 suplentes que entran por cambios rápidos cada 2'30\"."
+    },
+    {
+     "rango": "12-14",
+     "txt": "4x4 y un 3x3 en paralelo con porterías portátiles, rotando cada serie."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "hPv",
+      "kind": "home",
+      "label": "Pv",
+      "gk": false
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.42,
+        "y": 0.25
+       },
+       "h2": {
+        "x": 0.42,
+        "y": 0.75
+       },
+       "h3": {
+        "x": 0.56,
+        "y": 0.55
+       },
+       "hPv": {
+        "x": 0.77,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.476,
+        "y": 0.28
+       },
+       "a2": {
+        "x": 0.476,
+        "y": 0.7
+       },
+       "a3": {
+        "x": 0.609,
+        "y": 0.55
+       },
+       "a4": {
+        "x": 0.826,
+        "y": 0.5
+       },
+       "aP": {
+        "x": 0.952,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.33,
+        "y": 0.545
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.504,
+        "y": 0.12
+       },
+       "h2": {
+        "x": 0.49,
+        "y": 0.9
+       },
+       "h3": {
+        "x": 0.56,
+        "y": 0.55
+       },
+       "hPv": {
+        "x": 0.77,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.476,
+        "y": 0.28
+       },
+       "a2": {
+        "x": 0.476,
+        "y": 0.7
+       },
+       "a3": {
+        "x": 0.609,
+        "y": 0.55
+       },
+       "a4": {
+        "x": 0.826,
+        "y": 0.5
+       },
+       "aP": {
+        "x": 0.952,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.792,
+        "y": 0.545
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.28,
+      "y": 0.02,
+      "w": 0.7,
+      "h": 0.96,
+      "label": ""
+     }
+    ],
+    "miniporterias": [
+     {
+      "x": 0.28,
+      "y": 0.5,
+      "vertical": true
+     }
+    ],
+    "conos": []
+   }
+  },
+  {
+   "id": "bt-quien-es-la-libre",
+   "name": "Salida de presión · ¿Quién es la libre?",
+   "category": "Táctica of.",
+   "objective": "Ante presión alta individual sobre la salida de la portera, encontrar a la jugadora libre, directamente o a través de una tercera, con las receptoras cercanas en movimientos opuestos (una baja y la otra sube)",
+   "desc": "Pista entera, 4x4 con porteras. Todos los reinicios son saques de portera y el equipo que defiende presiona alto en individual. Si roba, contraataca hasta acabar la jugada. Después saca su portera y presiona el otro: juego continuo. La portera da el +1 de forma natural. Solo rige el reglamento: 4 segundos de control de la portera en su mitad y un solo toque en campo propio hasta que toque una rival. Sin reglas de toques ni puntuaciones extra. En dos pausas breves: «¿quién era la libre y cómo llegamos a ella?». Series: 4 x 2'30\" con pausa breve. Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "10",
+   "material": "Petos",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras; la sobrante entra en cada serie."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; con 9, una suplente rota en cada serie."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y un tercer grupo que entra por el equipo que encaje o cada 2'."
+    },
+    {
+     "rango": "12-14",
+     "txt": "4x4 con un tercer cuarteto que entra por el equipo que encaje o cada 2'."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.3,
+        "y": 0.25
+       },
+       "h2": {
+        "x": 0.2,
+        "y": 0.75
+       },
+       "h3": {
+        "x": 0.45,
+        "y": 0.15
+       },
+       "h4": {
+        "x": 0.48,
+        "y": 0.65
+       },
+       "a1": {
+        "x": 0.36,
+        "y": 0.28
+       },
+       "a2": {
+        "x": 0.27,
+        "y": 0.72
+       },
+       "a3": {
+        "x": 0.51,
+        "y": 0.2
+       },
+       "a4": {
+        "x": 0.54,
+        "y": 0.62
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.062,
+        "y": 0.545
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.18,
+        "y": 0.25
+       },
+       "h2": {
+        "x": 0.36,
+        "y": 0.85
+       },
+       "h3": {
+        "x": 0.45,
+        "y": 0.15
+       },
+       "h4": {
+        "x": 0.34,
+        "y": 0.55
+       },
+       "a1": {
+        "x": 0.25,
+        "y": 0.3
+       },
+       "a2": {
+        "x": 0.4,
+        "y": 0.75
+       },
+       "a3": {
+        "x": 0.51,
+        "y": 0.2
+       },
+       "a4": {
+        "x": 0.54,
+        "y": 0.62
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.202,
+        "y": 0.295
+       }
+      }
+     }
+    ],
+    "zonas": [],
+    "miniporterias": [],
+    "conos": []
+   }
+  },
+  {
+   "id": "bt-saque-de-meta-legal",
+   "name": "Salida de presión · Saque de meta legal",
+   "category": "Táctica of.",
+   "objective": "Salir de la presión alta individual desde el saque de meta sin envío directo a campo rival (norma RFEF 2026-27), en igualdad, recibiendo orientada y soltando rápido",
+   "desc": "Pista entera, 4x4 con porteras. Cada acción empieza con un saque de meta real y la rival presiona alto en individual. Si roba, ataca enseguida la otra portería. Tras gol o balón fuera por línea de fondo, saca la portera contraria y se sigue en continuo. En el saque de meta, nada de envío directo más allá del medio campo (salvo que bote antes en campo propio); pendiente de confirmar con la Federación si se aplica en 1ª Autonómica. Solo rige el reglamento: 4 segundos de control de la portera en su mitad y un solo toque en campo propio hasta que toque una rival. Igualdad numérica, sin reglas de toques ni puntuaciones extra. Roles cambiados cada 3'. Pregunta a la receptora: «¿cómo has recibido?». Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "12",
+   "material": "Petos, balones en las dos porterías",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras; la sobrante entra cada 3'."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; con 9, una suplente entra por cambios rápidos cada 90\"."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y 2 suplentes que entran por cambios rápidos cada 90\"."
+    },
+    {
+     "rango": "12-14",
+     "txt": "4x4 con cambios rápidos cada 90\" y, si hay sitio, un 3x3 en paralelo con porterías portátiles."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.24,
+        "y": 0.4
+       },
+       "h2": {
+        "x": 0.2,
+        "y": 0.8
+       },
+       "h3": {
+        "x": 0.38,
+        "y": 0.12
+       },
+       "h4": {
+        "x": 0.42,
+        "y": 0.7
+       },
+       "a1": {
+        "x": 0.31,
+        "y": 0.38
+       },
+       "a2": {
+        "x": 0.27,
+        "y": 0.76
+       },
+       "a3": {
+        "x": 0.45,
+        "y": 0.18
+       },
+       "a4": {
+        "x": 0.49,
+        "y": 0.68
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.062,
+        "y": 0.545
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.16,
+        "y": 0.2
+       },
+       "h2": {
+        "x": 0.2,
+        "y": 0.8
+       },
+       "h3": {
+        "x": 0.38,
+        "y": 0.12
+       },
+       "h4": {
+        "x": 0.36,
+        "y": 0.45
+       },
+       "a1": {
+        "x": 0.23,
+        "y": 0.25
+       },
+       "a2": {
+        "x": 0.27,
+        "y": 0.76
+       },
+       "a3": {
+        "x": 0.45,
+        "y": 0.18
+       },
+       "a4": {
+        "x": 0.49,
+        "y": 0.68
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.182,
+        "y": 0.245
+       }
+      }
+     }
+    ],
+    "zonas": [],
+    "miniporterias": [],
+    "conos": []
+   }
+  },
+  {
+   "id": "bt-finta-y-atrae",
+   "name": "Salida de presión · Finta y atrae",
+   "category": "Táctica of.",
+   "objective": "Salir de la presión alta individual desde un saque de banda en campo propio usando el engaño antes del pase y, superada la presión, atacar enseguida",
+   "desc": "Pista entera, 4x4 con porteras. Cada acción empieza con un saque de banda en campo propio y la rival presiona alto en individual. La sacadora puede fintar para ver quién salta, y la portera se ofrece como quinta. Si la portera recibe, decide: parar el balón y atraer, o jugar de primeras si ya la aprietan. Superada la presión, se ataca hasta finalizar; si la rival roba, ataca nuestra portería. Al acabar, saca de banda el otro equipo. Solo rige el reglamento: 4 segundos de control de la portera en su mitad y un solo toque en campo propio hasta que toque una rival. Sin reglas de toques ni puntuaciones extra. Pregunta: «¿quién se movió con la finta?». Series: 3 x 3'30\" con 45\" de pausa. Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "12",
+   "material": "Petos, balones repartidos por las bandas, porterías portátiles",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras; la sobrante entra en cada serie."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; con 9, una suplente entra por cambios rápidos cada 90\"."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y 2 suplentes que entran por cambios rápidos cada 90\"."
+    },
+    {
+     "rango": "12-14",
+     "txt": "4x4 y un 2x2 o 3x3 en paralelo con porterías portátiles, rotando cada serie."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.24,
+        "y": 0.03
+       },
+       "h2": {
+        "x": 0.22,
+        "y": 0.42
+       },
+       "h3": {
+        "x": 0.42,
+        "y": 0.15
+       },
+       "h4": {
+        "x": 0.4,
+        "y": 0.75
+       },
+       "a1": {
+        "x": 0.28,
+        "y": 0.18
+       },
+       "a2": {
+        "x": 0.29,
+        "y": 0.42
+       },
+       "a3": {
+        "x": 0.49,
+        "y": 0.18
+       },
+       "a4": {
+        "x": 0.47,
+        "y": 0.72
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.262,
+        "y": 0.075
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.12,
+        "y": 0.55
+       },
+       "h1": {
+        "x": 0.24,
+        "y": 0.03
+       },
+       "h2": {
+        "x": 0.32,
+        "y": 0.6
+       },
+       "h3": {
+        "x": 0.42,
+        "y": 0.15
+       },
+       "h4": {
+        "x": 0.55,
+        "y": 0.88
+       },
+       "a1": {
+        "x": 0.28,
+        "y": 0.18
+       },
+       "a2": {
+        "x": 0.29,
+        "y": 0.42
+       },
+       "a3": {
+        "x": 0.49,
+        "y": 0.18
+       },
+       "a4": {
+        "x": 0.47,
+        "y": 0.72
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.142,
+        "y": 0.595
+       }
+      }
+     }
+    ],
+    "zonas": [],
+    "miniporterias": [],
+    "conos": []
+   }
+  },
+  {
+   "id": "bt-cruza-la-linea",
+   "name": "Salida de presión · Cruza la línea",
+   "category": "Táctica of.",
+   "objective": "Salir de la presión alta desde el saque de meta y, si la receptora del primer pase tiene espacio, cruzar el medio campo conduciendo para fijar a su defensora, sin balón largo",
+   "desc": "Pista entera, 4x4 con porteras. Cada acción empieza con un saque de meta legal y la rival presiona arriba. Superada la presión, se ataca enseguida. Tras gol o parada, la otra portera saca rápido y quien ha perdido el balón presiona. La portera solo da la quinta jugadora cuando cruza el medio campo. Solo rige el reglamento: 4 segundos de control de la portera en su mitad y un solo toque en campo propio hasta que toque una rival. Igualdad numérica, sin reglas de toques ni puntuaciones extra. Pregunta: «¿tenías espacio para cruzar conduciendo?». Series: 4 x 2'30\" con pausa breve. Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "10",
+   "material": "Petos, balones en las dos porterías, porterías portátiles",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras; la sobrante entra en cada serie."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; con 9, una suplente entra por cambios rápidos cada 2'."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y 2 suplentes que entran por cambios de cuarteto cada 2'."
+    },
+    {
+     "rango": "12-14",
+     "txt": "4x4 con porteras y un 3x3 en paralelo con porterías portátiles, rotando cada serie."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.2,
+        "y": 0.2
+       },
+       "h2": {
+        "x": 0.2,
+        "y": 0.8
+       },
+       "h3": {
+        "x": 0.45,
+        "y": 0.1
+       },
+       "h4": {
+        "x": 0.48,
+        "y": 0.75
+       },
+       "a1": {
+        "x": 0.3,
+        "y": 0.38
+       },
+       "a2": {
+        "x": 0.27,
+        "y": 0.76
+       },
+       "a3": {
+        "x": 0.52,
+        "y": 0.12
+       },
+       "a4": {
+        "x": 0.55,
+        "y": 0.7
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.222,
+        "y": 0.245
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.56,
+        "y": 0.25
+       },
+       "h2": {
+        "x": 0.2,
+        "y": 0.8
+       },
+       "h3": {
+        "x": 0.72,
+        "y": 0.12
+       },
+       "h4": {
+        "x": 0.7,
+        "y": 0.72
+       },
+       "a1": {
+        "x": 0.48,
+        "y": 0.4
+       },
+       "a2": {
+        "x": 0.27,
+        "y": 0.76
+       },
+       "a3": {
+        "x": 0.52,
+        "y": 0.12
+       },
+       "a4": {
+        "x": 0.55,
+        "y": 0.7
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.582,
+        "y": 0.295
+       }
+      }
+     }
+    ],
+    "zonas": [],
+    "miniporterias": [],
+    "conos": []
+   }
+  },
+  {
+   "id": "bt-presion-cambios-pista-completa",
+   "name": "Presión alta · Cambios a pista completa",
+   "category": "Táctica def.",
+   "objective": "Saltar todas a la vez a la presión alta y cantar los cambios desde atrás, con contraataque tras cada robo",
+   "desc": "Pista entera, 4x4 con porteras. Cada ataque sale de la portera y el equipo que defiende presiona alto, sin más condiciones. Cada robo se juega en contraataque a portería. Cuando termina la acción, la portera que recibe saca al momento y se invierten los papeles. Fijarse en la señal de salto y en si el cambio se canta desde atrás. Series: 3 x 3' con 1' de pausa; las que descansan entran en cada bloque. Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "12",
+   "material": "Petos",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras; la sobrante entra en cada bloque."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; con 9, una suplente rota en cada bloque."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y 2 suplentes que entran en cada bloque."
+    },
+    {
+     "rango": "12-14",
+     "txt": "4x4 con cambios volantes (por debajo del 80 % de participación)."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.7,
+        "y": 0.35
+       },
+       "h2": {
+        "x": 0.68,
+        "y": 0.68
+       },
+       "h3": {
+        "x": 0.5,
+        "y": 0.2
+       },
+       "h4": {
+        "x": 0.45,
+        "y": 0.6
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.84,
+        "y": 0.2
+       },
+       "a2": {
+        "x": 0.82,
+        "y": 0.75
+       },
+       "a3": {
+        "x": 0.64,
+        "y": 0.1
+       },
+       "a4": {
+        "x": 0.6,
+        "y": 0.6
+       },
+       "b": {
+        "x": 0.938,
+        "y": 0.545
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.78,
+        "y": 0.25
+       },
+       "h2": {
+        "x": 0.76,
+        "y": 0.68
+       },
+       "h3": {
+        "x": 0.6,
+        "y": 0.15
+       },
+       "h4": {
+        "x": 0.54,
+        "y": 0.55
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.84,
+        "y": 0.2
+       },
+       "a2": {
+        "x": 0.82,
+        "y": 0.75
+       },
+       "a3": {
+        "x": 0.64,
+        "y": 0.1
+       },
+       "a4": {
+        "x": 0.6,
+        "y": 0.6
+       },
+       "b": {
+        "x": 0.818,
+        "y": 0.245
+       }
+      }
+     }
+    ],
+    "zonas": [],
+    "miniporterias": [],
+    "conos": []
+   }
+  },
+  {
+   "id": "bt-muerde-el-pase-atras",
+   "name": "Presión alta · Muerde el pase atrás",
+   "category": "Táctica def.",
+   "objective": "Reconocer las señales de salto (pase atrás lento o pase a banda) y saltar todas a la vez en la presión alta individual; en ataque, que al tirar quede siempre una de balance («triángulo + 1»)",
+   "desc": "Tres cuartos de pista, 4x4 con porteras. Cada ataque empieza con saque de la portera. El equipo que defiende presiona alto en individual y decide cuándo saltan todas: la primera sale a por la receptora y las demás aprietan a su par y tapan el centro. Si roba, ataca enseguida la otra portería. Quien ataca juega su 4-0 y, al tirar, se coloca en «triángulo + 1». Tras gol o parada, saque rápido. Igualdad numérica, sin reglas de toques ni puntuaciones extra. Preguntas: «¿quién ha dado la señal?» y «¿quién se ha quedado?». Series: 4 x 2'30\" con pausa breve. Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "10",
+   "material": "Petos",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras; la sobrante entra en cada serie."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; con 9, una suplente rota en cada serie."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y 2 suplentes que entran por cambios rápidos cada 2'30\"."
+    },
+    {
+     "rango": "12-14",
+     "txt": "4x4 con cambios rápidos y un 3x3 en paralelo en el espacio libre, rotando cada serie."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.672,
+        "y": 0.3
+       },
+       "h2": {
+        "x": 0.63,
+        "y": 0.7
+       },
+       "h3": {
+        "x": 0.574,
+        "y": 0.18
+       },
+       "h4": {
+        "x": 0.518,
+        "y": 0.55
+       },
+       "aP": {
+        "x": 0.952,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.728,
+        "y": 0.2
+       },
+       "a2": {
+        "x": 0.84,
+        "y": 0.48
+       },
+       "a3": {
+        "x": 0.77,
+        "y": 0.82
+       },
+       "a4": {
+        "x": 0.63,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.706,
+        "y": 0.245
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.784,
+        "y": 0.42
+       },
+       "h2": {
+        "x": 0.714,
+        "y": 0.74
+       },
+       "h3": {
+        "x": 0.63,
+        "y": 0.16
+       },
+       "h4": {
+        "x": 0.574,
+        "y": 0.52
+       },
+       "aP": {
+        "x": 0.952,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.728,
+        "y": 0.2
+       },
+       "a2": {
+        "x": 0.84,
+        "y": 0.48
+       },
+       "a3": {
+        "x": 0.77,
+        "y": 0.82
+       },
+       "a4": {
+        "x": 0.63,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.818,
+        "y": 0.525
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.28,
+      "y": 0.02,
+      "w": 0.7,
+      "h": 0.96,
+      "label": ""
+     }
+    ],
+    "miniporterias": [
+     {
+      "x": 0.28,
+      "y": 0.5,
+      "vertical": true
+     }
+    ],
+    "conos": []
+   }
+  },
+  {
+   "id": "bt-presion-que-manda",
+   "name": "Presión alta · Presión que manda",
+   "category": "Táctica def.",
+   "objective": "Que la segunda defensora ajuste su distancia según cómo esté presionado el balón (pegada a su par si la primera llega a tiempo; más atrás, cubriendo, si llega tarde) y que la de atrás cante",
+   "desc": "Tres cuartos de pista (28x20), 4x4 con porteras. Cada ataque empieza con saque de la portera rival y el equipo que defiende presiona alto en individual. Si roba, contraataca. Tras gol o parada, el equipo que defendía ataca desde su portera, sin pausa. Igualdad numérica, sin reglas de toques ni puntuaciones extra. Preguntas: «¿la primera llegó a tiempo?», «¿la segunda ajustó su distancia?» y «¿quién cantó?». Series: 4 x 2'30\" con pausa breve. Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "10",
+   "material": "Petos, conos para los tres cuartos de pista, porterías portátiles",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras; la sobrante entra en cada serie."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; con 9, una suplente rota en cada serie."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y 2 suplentes que entran por cambios rápidos cada 2'."
+    },
+    {
+     "rango": "12-14",
+     "txt": "4x4 y un 3x3 en paralelo con porterías portátiles, rotando cada serie."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.728,
+        "y": 0.3
+       },
+       "h2": {
+        "x": 0.672,
+        "y": 0.55
+       },
+       "h3": {
+        "x": 0.644,
+        "y": 0.82
+       },
+       "h4": {
+        "x": 0.532,
+        "y": 0.4
+       },
+       "aP": {
+        "x": 0.952,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.854,
+        "y": 0.18
+       },
+       "a2": {
+        "x": 0.77,
+        "y": 0.55
+       },
+       "a3": {
+        "x": 0.742,
+        "y": 0.86
+       },
+       "a4": {
+        "x": 0.602,
+        "y": 0.36
+       },
+       "b": {
+        "x": 0.832,
+        "y": 0.225
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.812,
+        "y": 0.24
+       },
+       "h2": {
+        "x": 0.728,
+        "y": 0.48
+       },
+       "h3": {
+        "x": 0.644,
+        "y": 0.82
+       },
+       "h4": {
+        "x": 0.532,
+        "y": 0.4
+       },
+       "aP": {
+        "x": 0.952,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.854,
+        "y": 0.18
+       },
+       "a2": {
+        "x": 0.77,
+        "y": 0.55
+       },
+       "a3": {
+        "x": 0.742,
+        "y": 0.86
+       },
+       "a4": {
+        "x": 0.602,
+        "y": 0.36
+       },
+       "b": {
+        "x": 0.832,
+        "y": 0.225
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.28,
+      "y": 0.02,
+      "w": 0.7,
+      "h": 0.96,
+      "label": ""
+     }
+    ],
+    "miniporterias": [
+     {
+      "x": 0.28,
+      "y": 0.5,
+      "vertical": true
+     }
+    ],
+    "conos": [],
+    "destacar": [
+     "h2"
+    ]
+   }
+  },
+  {
+   "id": "bt-salta-o-lee",
+   "name": "Presión alta · Salta o lee",
+   "category": "Táctica def.",
+   "objective": "Que la primera línea decida el salto según la distancia al balón y la dirección del pase, que la segunda lea y la de atrás cante; y que nuestra portera domine el espacio a la espalda de la presión",
+   "desc": "Tres cuartos de pista (28x20), 4x4 con porteras. Quien ataca juega libre en 4-0; quien defiende presiona alto en individual con cambios y, si roba, contraataca sin parar. Cuando su equipo presiona arriba, la portera que defiende se adelanta fuera del área para cubrir el pase largo. Igualdad numérica, sin reglas de toques ni puntuaciones extra. Una pregunta por pausa: «¿a qué distancia estaba el balón y hacia dónde iba?»; a la de atrás, «¿has cantado o has leído?». Progresión: 2' en los que el ataque juega 4x3 (+1). Series: 4 x 2'30\" con pausa breve. Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "10",
+   "material": "Petos, conos para los tres cuartos de pista, miniporterías",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras en media pista; la sobrante entra en cada serie."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; las que sobran entran cada 2'."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y 2 suplentes que entran por cambios rápidos cada 90\"."
+    },
+    {
+     "rango": "12-14",
+     "txt": "4x4 y un 3x3 en paralelo con miniporterías, rotando cada serie."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.742,
+        "y": 0.36
+       },
+       "h2": {
+        "x": 0.728,
+        "y": 0.68
+       },
+       "h3": {
+        "x": 0.63,
+        "y": 0.18
+       },
+       "h4": {
+        "x": 0.574,
+        "y": 0.55
+       },
+       "aP": {
+        "x": 0.952,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.84,
+        "y": 0.2
+       },
+       "a2": {
+        "x": 0.812,
+        "y": 0.72
+       },
+       "a3": {
+        "x": 0.672,
+        "y": 0.1
+       },
+       "a4": {
+        "x": 0.644,
+        "y": 0.58
+       },
+       "b": {
+        "x": 0.79,
+        "y": 0.765
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.42,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.798,
+        "y": 0.26
+       },
+       "h2": {
+        "x": 0.728,
+        "y": 0.68
+       },
+       "h3": {
+        "x": 0.63,
+        "y": 0.18
+       },
+       "h4": {
+        "x": 0.574,
+        "y": 0.55
+       },
+       "aP": {
+        "x": 0.952,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.84,
+        "y": 0.2
+       },
+       "a2": {
+        "x": 0.812,
+        "y": 0.72
+       },
+       "a3": {
+        "x": 0.672,
+        "y": 0.1
+       },
+       "a4": {
+        "x": 0.644,
+        "y": 0.58
+       },
+       "b": {
+        "x": 0.818,
+        "y": 0.245
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.28,
+      "y": 0.02,
+      "w": 0.7,
+      "h": 0.96,
+      "label": ""
+     }
+    ],
+    "miniporterias": [
+     {
+      "x": 0.28,
+      "y": 0.5,
+      "vertical": true
+     }
+    ],
+    "conos": [],
+    "destacar": [
+     "hP"
+    ]
+   }
+  },
+  {
+   "id": "bt-aprieta-y-fuerza",
+   "name": "Presión alta · Aprieta y fuerza",
+   "category": "Táctica def.",
+   "objective": "Robar desde la presión sobre el balón (forzar el error de pase, bloquear con el cuerpo o interceptar) y registrar por separado las tres formas de robo",
+   "desc": "Tres cuartos de pista (28x20), 4x4 con porteras. Cada ataque empieza con saque de la portera y quien defiende presiona alto en individual con cambios. Si roba, contraataca enseguida y se sigue en continuo. Igualdad numérica, sin reglas de toques ni puntuaciones extra. El cuerpo técnico anota intercepciones, errores forzados y bloqueos, y lo comenta en dos pausas con una sola pregunta: «¿estabas presionando?», «¿has seguido?» o «¿quién ayudaba?». Series: 4 x 2'30\" con pausa breve. Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "10",
+   "material": "Petos, conos para los tres cuartos de pista, hoja de registro, porterías portátiles",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras en media pista; la sobrante entra en cada serie."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; la que sobra entra por cambios rápidos cada 90\"."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y un 3x3 en paralelo con porterías portátiles, o 4x4 con cambios rápidos cada 90\"."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Dos 4x4 en paralelo, uno en cada media pista (en el segundo, porterías portátiles)."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.784,
+        "y": 0.3
+       },
+       "h2": {
+        "x": 0.7,
+        "y": 0.68
+       },
+       "h3": {
+        "x": 0.63,
+        "y": 0.2
+       },
+       "h4": {
+        "x": 0.56,
+        "y": 0.55
+       },
+       "aP": {
+        "x": 0.952,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.84,
+        "y": 0.25
+       },
+       "a2": {
+        "x": 0.784,
+        "y": 0.72
+       },
+       "a3": {
+        "x": 0.714,
+        "y": 0.12
+       },
+       "a4": {
+        "x": 0.63,
+        "y": 0.6
+       },
+       "b": {
+        "x": 0.818,
+        "y": 0.295
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.784,
+        "y": 0.3
+       },
+       "h2": {
+        "x": 0.742,
+        "y": 0.62
+       },
+       "h3": {
+        "x": 0.672,
+        "y": 0.17
+       },
+       "h4": {
+        "x": 0.56,
+        "y": 0.55
+       },
+       "aP": {
+        "x": 0.952,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.84,
+        "y": 0.25
+       },
+       "a2": {
+        "x": 0.784,
+        "y": 0.72
+       },
+       "a3": {
+        "x": 0.714,
+        "y": 0.12
+       },
+       "a4": {
+        "x": 0.63,
+        "y": 0.6
+       },
+       "b": {
+        "x": 0.764,
+        "y": 0.665
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.28,
+      "y": 0.02,
+      "w": 0.7,
+      "h": 0.96,
+      "label": ""
+     }
+    ],
+    "miniporterias": [
+     {
+      "x": 0.28,
+      "y": 0.5,
+      "vertical": true
+     }
+    ],
+    "conos": []
+   }
+  },
+  {
+   "id": "bt-presiona-sin-regalar",
+   "name": "Presión alta · Presiona sin regalar",
+   "category": "Táctica def.",
+   "objective": "Sostener la presión alta individual sin regalar faltas: controlar cuántas llevamos y decidir cuándo pasar a media pista (B1) antes del doble penalti; en ataque, turnarse en la referencia adelantada para arrastrar a su marca",
+   "desc": "Pista entera, 4x4 con porteras, en dos mitades de 5'. Un equipo presiona arriba en individual y el otro sale contra esa presión; en la segunda mitad se cambian los papeles. Las faltas se cuentan como en el reglamento: a partir de la sexta, doble penalti real desde 10 m. Tras gol o parada se reanuda rápido. Igualdad numérica, sin reglas de toques ni puntuaciones extra. Pregunta en la pausa: «¿cuántas faltas llevábamos cuando dejamos de presionar?». Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "10",
+   "material": "Petos, marcador de faltas (pizarra o conos), balones en las dos porterías",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras en pista entera; la sobrante entra en la segunda mitad."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; con 9, una suplente entra por cambios rápidos cada 90\"."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y 2 suplentes que entran por cambios rápidos cada 90\"."
+    },
+    {
+     "rango": "12-14",
+     "txt": "4x4 con cambios rápidos cada 90\" (por debajo del 80 % de participación)."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "aPv",
+      "kind": "away",
+      "label": "Pv",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.74,
+        "y": 0.28
+       },
+       "h2": {
+        "x": 0.74,
+        "y": 0.7
+       },
+       "h3": {
+        "x": 0.56,
+        "y": 0.15
+       },
+       "h4": {
+        "x": 0.36,
+        "y": 0.52
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.81,
+        "y": 0.22
+       },
+       "a2": {
+        "x": 0.81,
+        "y": 0.76
+       },
+       "a3": {
+        "x": 0.62,
+        "y": 0.1
+       },
+       "aPv": {
+        "x": 0.43,
+        "y": 0.52
+       },
+       "b": {
+        "x": 0.788,
+        "y": 0.265
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.56,
+        "y": 0.3
+       },
+       "h2": {
+        "x": 0.56,
+        "y": 0.7
+       },
+       "h3": {
+        "x": 0.42,
+        "y": 0.22
+       },
+       "h4": {
+        "x": 0.36,
+        "y": 0.52
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.81,
+        "y": 0.22
+       },
+       "a2": {
+        "x": 0.81,
+        "y": 0.76
+       },
+       "a3": {
+        "x": 0.62,
+        "y": 0.1
+       },
+       "aPv": {
+        "x": 0.43,
+        "y": 0.52
+       },
+       "b": {
+        "x": 0.788,
+        "y": 0.265
+       }
+      }
+     }
+    ],
+    "zonas": [],
+    "miniporterias": [],
+    "conos": []
+   }
+  },
+  {
+   "id": "bt-llego-o-cubro",
+   "name": "Presión alta · Llego o cubro",
+   "category": "Táctica def.",
+   "objective": "Que la segunda defensora decida en cada pase si aprieta junto a la primera (llega con el balón en el aire) o cae a cubrir y tapar la línea de pase, con la ala débil cerrando el triángulo y la de atrás cantando",
+   "desc": "Dos campos en paralelo de unos 20x20 m, 3x3 en cada uno. En cada campo, una portería grande con portera y dos miniporterías en medio campo para la contra tras robo. Si las porteras están en su bloque, una de campo hace de portera por turnos. La portera saca para el trío que ataca. El trío que defiende presiona al hombre y decide en cada pase si aprietan dos o si la segunda cubre. Tras gol o fuera, se repone desde la portera. Igualdad numérica, sin reglas de toques ni puntuaciones extra. Pregunta: «¿llegabas con el balón en el aire?». Series: 4 x 2'30\" con cambio de rol en cada serie.",
+   "players": "12",
+   "duration": "10",
+   "material": "2 porterías grandes, 4 miniporterías, petos, balones en cada portería",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "Un campo 3x3; la sobrante entra en cada serie o hace de portera."
+    },
+    {
+     "rango": "8-9",
+     "txt": "Un campo 3x3 y otro 2x2 (presión y cobertura en pareja), rotando cada serie."
+    },
+    {
+     "rango": "10-11",
+     "txt": "Dos campos, 3x3 y 2x2 o 3x3 y 3x3 con jugadoras de campo de porteras por turnos; la sobrante entra en cada serie."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Dos campos 3x3; las sobrantes hacen de porteras por turnos o entran en cada serie."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.951,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.73,
+        "y": 0.32
+       },
+       "h2": {
+        "x": 0.769,
+        "y": 0.62
+       },
+       "h3": {
+        "x": 0.855,
+        "y": 0.42
+       },
+       "a1": {
+        "x": 0.644,
+        "y": 0.2
+       },
+       "a2": {
+        "x": 0.682,
+        "y": 0.74
+       },
+       "a3": {
+        "x": 0.788,
+        "y": 0.34
+       },
+       "b": {
+        "x": 0.666,
+        "y": 0.245
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.951,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.692,
+        "y": 0.25
+       },
+       "h2": {
+        "x": 0.721,
+        "y": 0.48
+       },
+       "h3": {
+        "x": 0.826,
+        "y": 0.44
+       },
+       "a1": {
+        "x": 0.644,
+        "y": 0.2
+       },
+       "a2": {
+        "x": 0.682,
+        "y": 0.74
+       },
+       "a3": {
+        "x": 0.788,
+        "y": 0.34
+       },
+       "b": {
+        "x": 0.666,
+        "y": 0.245
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.5,
+      "y": 0.02,
+      "w": 0.48,
+      "h": 0.96,
+      "label": "Campo 1"
+     }
+    ],
+    "miniporterias": [
+     {
+      "x": 0.5,
+      "y": 0.25,
+      "vertical": true
+     },
+     {
+      "x": 0.5,
+      "y": 0.75,
+      "vertical": true
+     }
+    ],
+    "conos": [],
+    "destacar": [
+     "h2"
+    ]
+   }
+  },
+  {
+   "id": "bt-movilidad-4x3-entra-cuarta",
+   "name": "Movilidad 4-0 · 4x3 y entra la cuarta",
+   "category": "Táctica of.",
+   "objective": "Mejorar el juego sin balón del 4-0 en superioridad de +1, con transición real tras el robo",
+   "desc": "Media pista con portera, dos equipos de 4. El ataque juega 4x3; la cuarta defensora espera en su línea de fondo y entra en cuanto su equipo roba, así que la transición sigue viva hasta finalizar en una de las dos miniporterías de medio campo. Después ataca el otro equipo. Sin reglas de toques. Series: 4 x 2' con 1' de pausa. Progresión siguiente: 4x4 en igualdad para atacar la espalda.",
+   "players": "10",
+   "duration": "11",
+   "material": "2 miniporterías, petos",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x2; la tercera defensora entra al robar y la sobrante rota por series."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x3; con 9, una suplente rota por series."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x3 y 2 suplentes que entran en cada serie."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Dos campos, 4x3 y 3x2."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "h1": {
+        "x": 0.596,
+        "y": 0.38
+       },
+       "h2": {
+        "x": 0.596,
+        "y": 0.65
+       },
+       "h3": {
+        "x": 0.668,
+        "y": 0.1
+       },
+       "h4": {
+        "x": 0.668,
+        "y": 0.9
+       },
+       "aP": {
+        "x": 0.951,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.702,
+        "y": 0.3
+       },
+       "a2": {
+        "x": 0.716,
+        "y": 0.65
+       },
+       "a3": {
+        "x": 0.812,
+        "y": 0.48
+       },
+       "a4": {
+        "x": 0.956,
+        "y": 0.12
+       },
+       "b": {
+        "x": 0.618,
+        "y": 0.425
+       }
+      }
+     },
+     {
+      "pos": {
+       "h1": {
+        "x": 0.692,
+        "y": 0.45
+       },
+       "h2": {
+        "x": 0.596,
+        "y": 0.65
+       },
+       "h3": {
+        "x": 0.812,
+        "y": 0.25
+       },
+       "h4": {
+        "x": 0.668,
+        "y": 0.9
+       },
+       "aP": {
+        "x": 0.951,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.702,
+        "y": 0.3
+       },
+       "a2": {
+        "x": 0.716,
+        "y": 0.65
+       },
+       "a3": {
+        "x": 0.812,
+        "y": 0.48
+       },
+       "a4": {
+        "x": 0.956,
+        "y": 0.12
+       },
+       "b": {
+        "x": 0.834,
+        "y": 0.295
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.5,
+      "y": 0.02,
+      "w": 0.48,
+      "h": 0.96,
+      "label": ""
+     }
+    ],
+    "miniporterias": [
+     {
+      "x": 0.5,
+      "y": 0.25,
+      "vertical": true
+     },
+     {
+      "x": 0.5,
+      "y": 0.75,
+      "vertical": true
+     }
+    ],
+    "conos": []
+   }
+  },
+  {
+   "id": "bt-baja-y-cambia",
+   "name": "Movilidad 4-0 · Baja y cambia",
+   "category": "Táctica of.",
+   "objective": "Que la jugadora a la que sigue su defensora baje de espaldas para arrastrarla y generar un pico, y que el equipo cambie de lado en diagonal para atacar la espalda contraria; en la paralela, fijar primero y romper después",
+   "desc": "Tres cuartos de pista, 4x4 con porteras y defensa individual. Tras gol o pérdida, quien recupera ataca enseguida la otra portería. Igualdad numérica, sin reglas de toques ni puntuaciones extra. La palanca es el espacio: largo suficiente para que bajar tenga sentido y ancho completo para el cambio de lado. Preguntas: «¿te ha seguido tu defensora?» y «¿quién ha atacado la espalda del otro lado?». Series: 4 x 2'30\" con pausa breve. Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "10",
+   "material": "Petos, conos para los tres cuartos de pista, porterías portátiles",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras en media pista; la sobrante entra en cada serie."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; la que sobra entra por cambios cada 90\"."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y un 3x3 o un 2x2 en paralelo, rotando cada serie."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Dos 4x4 en paralelo (en el segundo, porterías portátiles)."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.49,
+        "y": 0.4
+       },
+       "h2": {
+        "x": 0.49,
+        "y": 0.68
+       },
+       "h3": {
+        "x": 0.63,
+        "y": 0.12
+       },
+       "h4": {
+        "x": 0.63,
+        "y": 0.88
+       },
+       "a1": {
+        "x": 0.56,
+        "y": 0.4
+       },
+       "a2": {
+        "x": 0.56,
+        "y": 0.66
+       },
+       "a3": {
+        "x": 0.679,
+        "y": 0.14
+       },
+       "a4": {
+        "x": 0.686,
+        "y": 0.84
+       },
+       "aP": {
+        "x": 0.952,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.512,
+        "y": 0.445
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.49,
+        "y": 0.4
+       },
+       "h2": {
+        "x": 0.49,
+        "y": 0.68
+       },
+       "h3": {
+        "x": 0.504,
+        "y": 0.14
+       },
+       "h4": {
+        "x": 0.805,
+        "y": 0.6
+       },
+       "a1": {
+        "x": 0.56,
+        "y": 0.4
+       },
+       "a2": {
+        "x": 0.56,
+        "y": 0.66
+       },
+       "a3": {
+        "x": 0.574,
+        "y": 0.17
+       },
+       "a4": {
+        "x": 0.686,
+        "y": 0.84
+       },
+       "aP": {
+        "x": 0.952,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.827,
+        "y": 0.645
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.28,
+      "y": 0.02,
+      "w": 0.7,
+      "h": 0.96,
+      "label": ""
+     }
+    ],
+    "miniporterias": [
+     {
+      "x": 0.28,
+      "y": 0.5,
+      "vertical": true
+     }
+    ],
+    "conos": []
+   }
+  },
+  {
+   "id": "bt-pareja-fija",
+   "name": "Movilidad 4-0 · Pareja fija",
+   "category": "Táctica of.",
+   "objective": "Que parejas estables (una ala y una pívot o falso pívot) entren y jueguen siempre juntas y resuelvan entre ellas pared, paralela o bloqueo leyendo a su defensora, con la diagonal a través del eje como ideal",
+   "desc": "Tres cuartos de pista (28x20), 4x4 con porteras y juego continuo: tras gol o parada, saque rápido. Los cambios se hacen siempre por parejas fijas, rápidos y cada 2'; cada pareja lleva, si es posible, a una con perfil de pívot. Sin consignas de recorrido: la pareja decide leyendo a la rival. Si la defensa roba, contraataca. Igualdad numérica, sin reglas de toques ni puntuaciones extra. Una sola pregunta a la pareja: «¿qué os ha dado vuestra defensora?». Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "12",
+   "material": "Petos de dos colores y numerados por pareja, conos, porterías portátiles",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras, sin cambios; la sobrante entra en cada pausa."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4 y una pareja de cambio (con 9, la sobrante rota)."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y una o dos parejas de cambio que entran cada 2'."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Dos campos en paralelo (4x4 con porteras y 3x3 con porterías portátiles), con cambio de campo por parejas."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "hA",
+      "kind": "home",
+      "label": "A",
+      "gk": false
+     },
+     {
+      "id": "hPv",
+      "kind": "home",
+      "label": "Pv",
+      "gk": false
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.49,
+        "y": 0.6
+       },
+       "h2": {
+        "x": 0.532,
+        "y": 0.88
+       },
+       "hA": {
+        "x": 0.602,
+        "y": 0.14
+       },
+       "hPv": {
+        "x": 0.7,
+        "y": 0.38
+       },
+       "a1": {
+        "x": 0.56,
+        "y": 0.58
+       },
+       "a2": {
+        "x": 0.602,
+        "y": 0.84
+       },
+       "a3": {
+        "x": 0.658,
+        "y": 0.18
+       },
+       "a4": {
+        "x": 0.756,
+        "y": 0.42
+       },
+       "aP": {
+        "x": 0.952,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.624,
+        "y": 0.185
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.49,
+        "y": 0.6
+       },
+       "h2": {
+        "x": 0.532,
+        "y": 0.88
+       },
+       "hA": {
+        "x": 0.826,
+        "y": 0.18
+       },
+       "hPv": {
+        "x": 0.7,
+        "y": 0.3
+       },
+       "a1": {
+        "x": 0.56,
+        "y": 0.58
+       },
+       "a2": {
+        "x": 0.602,
+        "y": 0.84
+       },
+       "a3": {
+        "x": 0.658,
+        "y": 0.18
+       },
+       "a4": {
+        "x": 0.756,
+        "y": 0.42
+       },
+       "aP": {
+        "x": 0.952,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.848,
+        "y": 0.225
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.28,
+      "y": 0.02,
+      "w": 0.7,
+      "h": 0.96,
+      "label": ""
+     }
+    ],
+    "miniporterias": [
+     {
+      "x": 0.28,
+      "y": 0.5,
+      "vertical": true
+     }
+    ],
+    "conos": [],
+    "destacar": [
+     "hA",
+     "hPv"
+    ]
+   }
+  },
+  {
+   "id": "bt-persiguen-o-guardan",
+   "name": "Movilidad 4-0 · ¿Persiguen o guardan?",
+   "category": "Táctica of.",
+   "objective": "Descubrir cómo defiende la rival y elegir: si persiguen (individual), acercarse, fijar y romper; si guardan la zona, corte de la ala y diagonal de primeras al lado contrario",
+   "desc": "Pista entera, 4x4 con porteras. Antes de cada serie, quien defiende acuerda en secreto si espera a media pista en individual o en zona. Quien ataca juega libre en 4-0 y tiene que descubrirlo. Si la defensa roba, contraataca. Tras gol o parada, saque rápido. Los papeles cambian en cada serie. Igualdad numérica, sin reglas de toques ni puntuaciones extra. Una sola pregunta: «¿qué hacían y en qué lo habéis notado?». Series: 4 x 2' con 30\" de pausa. Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "10",
+   "material": "Petos, balones en las dos porterías",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras; la sobrante entra en cada serie."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; con 9, una suplente entra en cada serie."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y 2 suplentes que entran por cambios rápidos cada minuto."
+    },
+    {
+     "rango": "12-14",
+     "txt": "4x4 con cambios rápidos cada minuto (por debajo del 80 % de participación)."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.42,
+        "y": 0.4
+       },
+       "h2": {
+        "x": 0.42,
+        "y": 0.66
+       },
+       "h3": {
+        "x": 0.52,
+        "y": 0.12
+       },
+       "h4": {
+        "x": 0.52,
+        "y": 0.88
+       },
+       "a1": {
+        "x": 0.54,
+        "y": 0.5
+       },
+       "a2": {
+        "x": 0.64,
+        "y": 0.25
+       },
+       "a3": {
+        "x": 0.64,
+        "y": 0.75
+       },
+       "a4": {
+        "x": 0.8,
+        "y": 0.5
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.442,
+        "y": 0.445
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.42,
+        "y": 0.4
+       },
+       "h2": {
+        "x": 0.42,
+        "y": 0.66
+       },
+       "h3": {
+        "x": 0.74,
+        "y": 0.4
+       },
+       "h4": {
+        "x": 0.78,
+        "y": 0.75
+       },
+       "a1": {
+        "x": 0.54,
+        "y": 0.5
+       },
+       "a2": {
+        "x": 0.64,
+        "y": 0.25
+       },
+       "a3": {
+        "x": 0.64,
+        "y": 0.75
+       },
+       "a4": {
+        "x": 0.8,
+        "y": 0.5
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.802,
+        "y": 0.795
+       }
+      }
+     }
+    ],
+    "zonas": [],
+    "miniporterias": [],
+    "conos": []
+   }
+  },
+  {
+   "id": "bt-5x4-premio-al-robo",
+   "name": "Defensa del 5x4 · Premio al robo",
+   "category": "Táctica def.",
+   "objective": "Defender el 5x4 en 1-2-1 con la portera en su portería, y atacar la portería vacía en cuanto se roba",
+   "desc": "Pista entera, con una portería defendida y la otra vacía. Ataque en media pista: 4 más una quinta que hace de portera-jugadora. Defensa: 4 en 1-2-1, saltando a la línea del pase de seguridad y cerrando el lado contrario, con la portera quieta en su portería. Si la defensa roba, ataca la portería vacía y las atacantes repliegan. Tras cada final, sale una nueva quinta. Gol = 1 para cualquiera de los dos. Series: 3 x 4', cambiando de rol en cada bloque. Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "12",
+   "material": "Petos",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3+quinta contra 3 en triángulo con portera; la sobrante es la siguiente quinta."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4+quinta contra 4; con 8, una atacante hace de quinta y se juega 3+quinta contra 4."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4+quinta contra 4; las sobrantes entran como siguiente quinta."
+    },
+    {
+     "rango": "12-14",
+     "txt": "4+quinta contra 4 con cambios volantes (por debajo del 80 % de participación)."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "a5",
+      "kind": "away",
+      "label": "5",
+      "gk": false
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.37,
+        "y": 0.5
+       },
+       "h2": {
+        "x": 0.26,
+        "y": 0.25
+       },
+       "h3": {
+        "x": 0.26,
+        "y": 0.75
+       },
+       "h4": {
+        "x": 0.15,
+        "y": 0.5
+       },
+       "a5": {
+        "x": 0.52,
+        "y": 0.52
+       },
+       "a1": {
+        "x": 0.44,
+        "y": 0.2
+       },
+       "a2": {
+        "x": 0.44,
+        "y": 0.82
+       },
+       "a3": {
+        "x": 0.16,
+        "y": 0.12
+       },
+       "a4": {
+        "x": 0.16,
+        "y": 0.88
+       },
+       "b": {
+        "x": 0.498,
+        "y": 0.565
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.42,
+        "y": 0.36
+       },
+       "h2": {
+        "x": 0.26,
+        "y": 0.25
+       },
+       "h3": {
+        "x": 0.26,
+        "y": 0.75
+       },
+       "h4": {
+        "x": 0.15,
+        "y": 0.5
+       },
+       "a5": {
+        "x": 0.52,
+        "y": 0.52
+       },
+       "a1": {
+        "x": 0.44,
+        "y": 0.2
+       },
+       "a2": {
+        "x": 0.44,
+        "y": 0.82
+       },
+       "a3": {
+        "x": 0.16,
+        "y": 0.12
+       },
+       "a4": {
+        "x": 0.16,
+        "y": 0.88
+       },
+       "b": {
+        "x": 0.418,
+        "y": 0.245
+       }
+      }
+     }
+    ],
+    "zonas": [],
+    "miniporterias": [],
+    "conos": []
+   }
+  },
+  {
+   "id": "bt-rombo-o-cuadrado-5x4",
+   "name": "Defensa del 5x4 · Rombo o cuadrado",
+   "category": "Táctica def.",
+   "objective": "Defender el 5x4 en zona y elegir el dibujo según la portera-jugadora: rombo (1-2-1) si amenaza el tiro, cuadrado si no tira; tras robo, tiro inmediato a portería vacía",
+   "desc": "Tres cuartos de pista, con una portería defendida y la otra vacía. Ataque: 4 más una quinta que hace de portera-jugadora. Defensa: 4 en zona con la portera quieta. La defensa decide sola, en cada posesión, si se coloca en rombo o en cuadrado. Si roba, tira enseguida a la portería vacía y las atacantes repliegan. Tras cada final, sale una nueva quinta. Sin reglas de toques ni puntuaciones extra. Corregir: ¿tira la quinta?, defensa agresiva y no de espera, y doblar a la receptora de la línea de atrás. Series: 4 x 2'30\", cambiando de rol. Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "10",
+   "material": "Petos",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3+quinta contra 3 en triángulo con portera; la sobrante es la siguiente quinta."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4+quinta contra 4; con 8, una atacante hace de quinta."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4+quinta contra 4; las sobrantes entran como siguiente quinta."
+    },
+    {
+     "rango": "12-14",
+     "txt": "4+quinta contra 4 y un 3x3 en paralelo en el espacio libre, rotando cada bloque."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "a5",
+      "kind": "away",
+      "label": "5",
+      "gk": false
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.616,
+        "y": 0.5
+       },
+       "h2": {
+        "x": 0.518,
+        "y": 0.24
+       },
+       "h3": {
+        "x": 0.518,
+        "y": 0.76
+       },
+       "h4": {
+        "x": 0.42,
+        "y": 0.5
+       },
+       "a5": {
+        "x": 0.77,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.672,
+        "y": 0.18
+       },
+       "a2": {
+        "x": 0.672,
+        "y": 0.82
+       },
+       "a3": {
+        "x": 0.42,
+        "y": 0.1
+       },
+       "a4": {
+        "x": 0.42,
+        "y": 0.9
+       },
+       "b": {
+        "x": 0.748,
+        "y": 0.545
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.588,
+        "y": 0.34
+       },
+       "h2": {
+        "x": 0.448,
+        "y": 0.3
+       },
+       "h3": {
+        "x": 0.448,
+        "y": 0.7
+       },
+       "h4": {
+        "x": 0.588,
+        "y": 0.66
+       },
+       "a5": {
+        "x": 0.77,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.672,
+        "y": 0.18
+       },
+       "a2": {
+        "x": 0.672,
+        "y": 0.82
+       },
+       "a3": {
+        "x": 0.42,
+        "y": 0.1
+       },
+       "a4": {
+        "x": 0.42,
+        "y": 0.9
+       },
+       "b": {
+        "x": 0.748,
+        "y": 0.545
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.28,
+      "y": 0.02,
+      "w": 0.7,
+      "h": 0.96,
+      "label": ""
+     }
+    ],
+    "miniporterias": [
+     {
+      "x": 0.28,
+      "y": 0.5,
+      "vertical": true
+     }
+    ],
+    "conos": []
+   }
+  },
+  {
+   "id": "bt-banda-con-cinco",
+   "name": "Defensa del 5x4 · Banda con cinco",
+   "category": "Táctica def.",
+   "objective": "Defender los saques de banda rivales a cualquier altura, también cuando la portera rival sube como quinta, con las líderes de ABP cantando la colocación, y tirar enseguida a portería vacía si se roba",
+   "desc": "Tres cuartos de pista, 4x4 con porteras. Cada secuencia empieza con saque de banda del ataque, alternando la altura: cerca del área, a 10 m y en campo propio. El ataque decide en cada saque si su portera sube como quinta (5x4). Se juega hasta gol o fuera. Si la defensa roba, contraataca hacia la otra portería, vacía si la portera subió. 4 segundos reales. Las líderes de ABP cantan la colocación (zona sobre la frontal o individual). Sin reglas de toques ni puntuaciones extra. Series: 4 x 3', cambiando de rol. Colocar al final de la parte central, con las jugadoras ya cansadas.",
+   "players": "10",
+   "duration": "12",
+   "material": "Petos, conos para los tres cuartos de pista y las tres alturas de saque, porterías portátiles",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras (la portera puede subir como cuarta); la sobrante entra en cada serie."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; con 9, una suplente rota en cada serie."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y 2 suplentes que entran por cambios rápidos cada 90\"."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Dos campos en paralelo (4x4 con porteras y 3x3 con porterías portátiles), rotando cada serie."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.504,
+        "y": 0.22
+       },
+       "h2": {
+        "x": 0.462,
+        "y": 0.45
+       },
+       "h3": {
+        "x": 0.49,
+        "y": 0.7
+       },
+       "h4": {
+        "x": 0.392,
+        "y": 0.55
+       },
+       "aP": {
+        "x": 0.91,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.532,
+        "y": 0.03
+       },
+       "a2": {
+        "x": 0.602,
+        "y": 0.3
+       },
+       "a3": {
+        "x": 0.588,
+        "y": 0.8
+       },
+       "a4": {
+        "x": 0.406,
+        "y": 0.75
+       },
+       "b": {
+        "x": 0.51,
+        "y": 0.075
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.504,
+        "y": 0.22
+       },
+       "h2": {
+        "x": 0.462,
+        "y": 0.45
+       },
+       "h3": {
+        "x": 0.49,
+        "y": 0.7
+       },
+       "h4": {
+        "x": 0.392,
+        "y": 0.55
+       },
+       "aP": {
+        "x": 0.686,
+        "y": 0.55
+       },
+       "a1": {
+        "x": 0.532,
+        "y": 0.03
+       },
+       "a2": {
+        "x": 0.602,
+        "y": 0.3
+       },
+       "a3": {
+        "x": 0.588,
+        "y": 0.8
+       },
+       "a4": {
+        "x": 0.406,
+        "y": 0.75
+       },
+       "b": {
+        "x": 0.664,
+        "y": 0.595
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.28,
+      "y": 0.02,
+      "w": 0.7,
+      "h": 0.96,
+      "label": ""
+     }
+    ],
+    "miniporterias": [
+     {
+      "x": 0.28,
+      "y": 0.5,
+      "vertical": true
+     }
+    ],
+    "conos": []
+   }
+  },
+  {
+   "id": "bt-muerde-a-la-volante",
+   "name": "Defensa del 5x4 · Muerde a la portera adelantada",
+   "category": "Táctica def.",
+   "objective": "Decidir si esperamos o saltamos en 1-3 contra una portera rival que se adelanta con el balón, con una señal reconocida por todas, y elegir tras robar entre el tiro a portería vacía y guardar el balón",
+   "desc": "Pista entera, 4x4 con porteras y juego continuo. Las dos porteras pueden adelantarse con el balón (5x4 natural). Quien defiende decide si espera o salta en 1-3: una cierra el primer pase, con la señal (primer pase o pase a banda) saltan otras dos a cortar las líneas cercanas y la cierre tapa el pase a la pívot. Si roba con la portera fuera, tiro inmediato o guardar el balón según si puede volver. Solo rige el reglamento: 4 segundos de control de la portera en su mitad y un solo toque en campo propio hasta que toque una rival. Sin reglas de toques ni puntuaciones extra. Preguntas: «¿quién ha dado la señal?» y «¿hemos saltado todas a la vez?». Series: 4 x 2'30\" con pausa breve. Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "10",
+   "material": "Petos, porterías portátiles",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras; la sobrante entra en cada serie."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; con 9, una suplente rota en cada serie."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y 2 suplentes que entran por cambios rápidos cada 90\"."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Dos campos 3x3 en paralelo, uno en cada media pista (en el segundo, porterías portátiles con una de campo de portera por turnos), con cambio cada 90\"."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "aPv",
+      "kind": "away",
+      "label": "Pv",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.56,
+        "y": 0.5
+       },
+       "h2": {
+        "x": 0.5,
+        "y": 0.25
+       },
+       "h3": {
+        "x": 0.5,
+        "y": 0.75
+       },
+       "h4": {
+        "x": 0.24,
+        "y": 0.5
+       },
+       "aP": {
+        "x": 0.7,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.66,
+        "y": 0.12
+       },
+       "a2": {
+        "x": 0.66,
+        "y": 0.88
+       },
+       "a3": {
+        "x": 0.4,
+        "y": 0.14
+       },
+       "aPv": {
+        "x": 0.3,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.678,
+        "y": 0.545
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.6,
+        "y": 0.38
+       },
+       "h2": {
+        "x": 0.6,
+        "y": 0.2
+       },
+       "h3": {
+        "x": 0.56,
+        "y": 0.66
+       },
+       "h4": {
+        "x": 0.24,
+        "y": 0.5
+       },
+       "aP": {
+        "x": 0.7,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.66,
+        "y": 0.12
+       },
+       "a2": {
+        "x": 0.66,
+        "y": 0.88
+       },
+       "a3": {
+        "x": 0.4,
+        "y": 0.14
+       },
+       "aPv": {
+        "x": 0.3,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.638,
+        "y": 0.165
+       }
+      }
+     }
+    ],
+    "zonas": [],
+    "miniporterias": [],
+    "conos": []
+   }
+  },
+  {
+   "id": "bt-tercera-4x3-busca-tercera",
+   "name": "Movilidad 4-0 · Busca a la tercera",
+   "category": "Táctica of.",
+   "objective": "Leer quién es la tercera jugadora (ni pasa ni recibe) y liberarla con bloqueo, conducción o engaño, con transición real tras el robo",
+   "desc": "Media pista (20x20), con la portería real en un extremo y una portátil en medio campo, cada una con su portera. Cuatro atacan contra tres. Si la defensa roba, ataca la otra portería con la ayuda de una cuarta que espera en banda y entra; la atacante que perdió el balón sale, así que la transición es un 4x3 inmediato. La jugada termina en gol, tiro o pérdida y reinicia el grupo que defendía. Sin reglas de toques ni puntuaciones extra. Consigna: «¿quién era la tercera?». Series: 5 x 2', rotando los grupos. Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "10",
+   "material": "1 portería portátil, petos",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x2 y entra la tercera al robar; la sobrante rota por series."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x3 y entra la cuarta; con 9, una suplente rota por series."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x3 y entra la cuarta, con 2 suplentes que entran en cada serie."
+    },
+    {
+     "rango": "12-14",
+     "txt": "4x3 y entra la cuarta, con cambios volantes (por debajo del 80 % de participación)."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.524,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.62,
+        "y": 0.35
+       },
+       "h2": {
+        "x": 0.702,
+        "y": 0.62
+       },
+       "h3": {
+        "x": 0.702,
+        "y": 0.12
+       },
+       "h4": {
+        "x": 0.644,
+        "y": 0.85
+       },
+       "aP": {
+        "x": 0.951,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.692,
+        "y": 0.38
+       },
+       "a2": {
+        "x": 0.769,
+        "y": 0.62
+       },
+       "a3": {
+        "x": 0.817,
+        "y": 0.45
+       },
+       "a4": {
+        "x": 0.764,
+        "y": 0.97
+       },
+       "b": {
+        "x": 0.642,
+        "y": 0.395
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.524,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.62,
+        "y": 0.35
+       },
+       "h2": {
+        "x": 0.702,
+        "y": 0.62
+       },
+       "h3": {
+        "x": 0.846,
+        "y": 0.3
+       },
+       "h4": {
+        "x": 0.644,
+        "y": 0.85
+       },
+       "aP": {
+        "x": 0.951,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.692,
+        "y": 0.38
+       },
+       "a2": {
+        "x": 0.769,
+        "y": 0.62
+       },
+       "a3": {
+        "x": 0.817,
+        "y": 0.45
+       },
+       "a4": {
+        "x": 0.764,
+        "y": 0.97
+       },
+       "b": {
+        "x": 0.724,
+        "y": 0.665
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.5,
+      "y": 0.02,
+      "w": 0.48,
+      "h": 0.96,
+      "label": ""
+     }
+    ],
+    "miniporterias": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "vertical": true
+     }
+    ],
+    "conos": [],
+    "destacar": [
+     "h3"
+    ]
+   }
+  },
+  {
+   "id": "bt-rompe-el-cambio-4x4",
+   "name": "Contra cambios · Rompe el cambio",
+   "category": "Táctica of.",
+   "objective": "Leer si la defensa cambia y castigarlo: pared a la espalda si cambian, bloqueo y continuación si no cambian",
+   "desc": "Media pista con portera, 4x4. Ataque en 4-0 con rotación de 4. Defensa individual con nuestras normas: cambio cuando una compañera es superada o ante bloqueo, cantado por la de atrás. Si la defensa roba, contraataca a la otra portería y la jugada termina en gol, tiro o pérdida. Sin reglas de toques ni superioridad. Consigna: ¿han cambiado? Pared a la espalda. ¿No han cambiado? Bloqueo y continuación. Series: 3 x 3' con cambio de roles en cada serie.",
+   "players": "10",
+   "duration": "10",
+   "material": "Petos, una portería portátil en medio campo si no se usa la otra portería",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 en media pista; la sobrante rota por series."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; con 9, una suplente rota por series."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y 2 suplentes que entran en cada serie."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Dos campos 4x4 en paralelo (uno sin portera, con portería portátil)."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "h1": {
+        "x": 0.615,
+        "y": 0.4
+       },
+       "h2": {
+        "x": 0.692,
+        "y": 0.24
+       },
+       "h3": {
+        "x": 0.615,
+        "y": 0.75
+       },
+       "h4": {
+        "x": 0.702,
+        "y": 0.9
+       },
+       "aP": {
+        "x": 0.951,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.673,
+        "y": 0.46
+       },
+       "a2": {
+        "x": 0.75,
+        "y": 0.3
+       },
+       "a3": {
+        "x": 0.682,
+        "y": 0.72
+       },
+       "a4": {
+        "x": 0.769,
+        "y": 0.82
+       },
+       "b": {
+        "x": 0.637,
+        "y": 0.445
+       }
+      }
+     },
+     {
+      "pos": {
+       "h1": {
+        "x": 0.788,
+        "y": 0.25
+       },
+       "h2": {
+        "x": 0.692,
+        "y": 0.24
+       },
+       "h3": {
+        "x": 0.615,
+        "y": 0.75
+       },
+       "h4": {
+        "x": 0.702,
+        "y": 0.9
+       },
+       "aP": {
+        "x": 0.951,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.673,
+        "y": 0.46
+       },
+       "a2": {
+        "x": 0.75,
+        "y": 0.3
+       },
+       "a3": {
+        "x": 0.682,
+        "y": 0.72
+       },
+       "a4": {
+        "x": 0.769,
+        "y": 0.82
+       },
+       "b": {
+        "x": 0.714,
+        "y": 0.285
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.5,
+      "y": 0.02,
+      "w": 0.48,
+      "h": 0.96,
+      "label": ""
+     }
+    ],
+    "miniporterias": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "vertical": true
+     }
+    ],
+    "conos": []
+   }
+  },
+  {
+   "id": "bt-bloquea-y-lee",
+   "name": "Contra cambios · Bloquea y lee",
+   "category": "Táctica of.",
+   "objective": "Usar el bloqueo de la pívot dentro del 4-0 sin pizarra y leer la respuesta: si cambian, balón enseguida a la pívot que ha quedado con una defensora más ligera; si no cambian, continuación",
+   "desc": "Media pista, 4x4 con porteras (portería real y portátil en medio campo). El ataque juega libre en 4-0, con una con perfil de pívot en pista siempre que se pueda. La defensa marca en individual y puede cambiar cuando quiera: la de atrás canta el cambio y, si no hay cambio, se pasa por delante. Si roba, ataca enseguida la otra portería y los roles se invierten sin parar. Igualdad numérica, sin reglas de toques ni puntuaciones extra. Una sola pregunta: «¿ha cambiado? ¿qué has hecho?». Series: 4 x 2'30\" con pausa breve. Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "12",
+   "material": "Petos, porterías portátiles",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras; la sobrante entra en cada serie."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; con 9, una suplente entra por cambios rápidos cada 90\"."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y un 2x2 de bloqueo directo en paralelo en la otra media pista, rotando cada serie."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Dos 4x4 en paralelo, uno en cada media pista (en el segundo, porterías portátiles)."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "hPv",
+      "kind": "home",
+      "label": "Pv",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.524,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.644,
+        "y": 0.42
+       },
+       "hPv": {
+        "x": 0.75,
+        "y": 0.55
+       },
+       "h3": {
+        "x": 0.644,
+        "y": 0.8
+       },
+       "h4": {
+        "x": 0.74,
+        "y": 0.92
+       },
+       "aP": {
+        "x": 0.951,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.702,
+        "y": 0.4
+       },
+       "a2": {
+        "x": 0.807,
+        "y": 0.52
+       },
+       "a3": {
+        "x": 0.706,
+        "y": 0.78
+       },
+       "a4": {
+        "x": 0.807,
+        "y": 0.86
+       },
+       "b": {
+        "x": 0.666,
+        "y": 0.465
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.524,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.74,
+        "y": 0.2
+       },
+       "hPv": {
+        "x": 0.706,
+        "y": 0.55
+       },
+       "h3": {
+        "x": 0.644,
+        "y": 0.8
+       },
+       "h4": {
+        "x": 0.74,
+        "y": 0.92
+       },
+       "aP": {
+        "x": 0.951,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.702,
+        "y": 0.4
+       },
+       "a2": {
+        "x": 0.807,
+        "y": 0.52
+       },
+       "a3": {
+        "x": 0.706,
+        "y": 0.78
+       },
+       "a4": {
+        "x": 0.807,
+        "y": 0.86
+       },
+       "b": {
+        "x": 0.762,
+        "y": 0.245
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.5,
+      "y": 0.02,
+      "w": 0.48,
+      "h": 0.96,
+      "label": ""
+     }
+    ],
+    "miniporterias": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "vertical": true
+     }
+    ],
+    "conos": [],
+    "destacar": [
+     "hPv"
+    ]
+   }
+  },
+  {
+   "id": "bt-dobla-a-la-pivot-4x4",
+   "name": "Defensa de la pívot · Dobla a la pívot",
+   "category": "Táctica def.",
+   "objective": "Defender al hombre con orientación a banda y, cuando el balón entra a la pívot, caer todas a la línea del balón con la ayuda del ala contraria",
+   "desc": "Pista entera, 4x4 con porteras. El ataque juega libre y busca meter el balón a su pívot. Quien defiende marca al hombre orientando a banda y la pívot por detrás. Tras el robo, contraataque directo y los roles se invierten sin parar. Sin reglas de toques ni puntuaciones extra. Corregir: línea rival → yo → portería, todas a la línea del balón cuando entra a la pívot, el ala contraria dobla y la de atrás canta. Series: 3 x 3' con 1' de pausa. Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "11",
+   "material": "Petos",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras; la sobrante entra en cada serie."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; con 9, una suplente rota en cada serie."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y 2 suplentes que entran en cada serie, o una estación paralela si son más de 10."
+    },
+    {
+     "rango": "12-14",
+     "txt": "4x4 con cambios volantes o estación paralela, para acercarse al 80 % de participación."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "aPv",
+      "kind": "away",
+      "label": "Pv",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.44,
+        "y": 0.45
+       },
+       "h2": {
+        "x": 0.38,
+        "y": 0.2
+       },
+       "h3": {
+        "x": 0.36,
+        "y": 0.76
+       },
+       "h4": {
+        "x": 0.17,
+        "y": 0.5
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.52,
+        "y": 0.48
+       },
+       "a2": {
+        "x": 0.45,
+        "y": 0.14
+       },
+       "a3": {
+        "x": 0.45,
+        "y": 0.85
+       },
+       "aPv": {
+        "x": 0.24,
+        "y": 0.48
+       },
+       "b": {
+        "x": 0.428,
+        "y": 0.185
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.33,
+        "y": 0.42
+       },
+       "h2": {
+        "x": 0.29,
+        "y": 0.28
+       },
+       "h3": {
+        "x": 0.27,
+        "y": 0.62
+       },
+       "h4": {
+        "x": 0.17,
+        "y": 0.5
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.52,
+        "y": 0.48
+       },
+       "a2": {
+        "x": 0.45,
+        "y": 0.14
+       },
+       "a3": {
+        "x": 0.45,
+        "y": 0.85
+       },
+       "aPv": {
+        "x": 0.24,
+        "y": 0.48
+       },
+       "b": {
+        "x": 0.218,
+        "y": 0.525
+       }
+      }
+     }
+    ],
+    "zonas": [],
+    "miniporterias": [],
+    "conos": []
+   }
+  },
+  {
+   "id": "bt-oleadas-sin-red",
+   "name": "Transición defensiva · Oleadas sin red",
+   "category": "Transiciones",
+   "objective": "Leer cada transición según la diferencia numérica: atacar la superioridad, temporizar en igualdad si llega una compañera, defender en zona y triángulo en inferioridad, y que la portera decida según la línea de 10 m",
+   "desc": "Pista entera con dos porterías y sus porteras. Dos equipos de 5, uno detrás de cada portería. La portera saca a una atacante, que ataca 1x0. Pase lo que pase, esa jugadora se queda a defender y entran dos rivales: 2x1 hacia la otra portería. Sigue igual (3x2 y 4x3), cambiando de dirección, y del 4x3 se pasa a un 4x4 libre hasta gol o fuera. Se reinicia con la portera que defendió la primera oleada. Si la defensa roba, contraataca. Corregir: ¿quién llega antes, mis compañeras o sus defensoras?; en inferioridad, zona y triángulo hasta que llegue la compañera; la portera adelantada o en la línea según el balón esté antes o después de los 10 m. Series: 3 x 3' con 1' de pausa. Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "12",
+   "material": "Balones en las dos porterías, petos",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "Cadena 1x0 → 2x1 → 3x2 → 3x3; la sobrante entra en la siguiente oleada."
+    },
+    {
+     "rango": "8-9",
+     "txt": "Cadena hasta 4x3 → 4x4 con dos equipos de 4; con 9, una suplente rota en cada serie."
+    },
+    {
+     "rango": "10-11",
+     "txt": "Cadena hasta 4x4 con dos equipos de 5; reinicio rápido para no bajar del 80 % de participación."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Dos equipos de 6 o 7; acortar pausas o usar una estación paralela."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.3,
+        "y": 0.38
+       },
+       "h2": {
+        "x": 0.3,
+        "y": 0.65
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.5,
+        "y": 0.5
+       },
+       "a2": {
+        "x": 0.48,
+        "y": 0.15
+       },
+       "a3": {
+        "x": 0.48,
+        "y": 0.85
+       },
+       "b": {
+        "x": 0.478,
+        "y": 0.545
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.08,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.24,
+        "y": 0.42
+       },
+       "h2": {
+        "x": 0.24,
+        "y": 0.6
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.36,
+        "y": 0.5
+       },
+       "a2": {
+        "x": 0.3,
+        "y": 0.17
+       },
+       "a3": {
+        "x": 0.3,
+        "y": 0.84
+       },
+       "b": {
+        "x": 0.338,
+        "y": 0.545
+       }
+      }
+     }
+    ],
+    "zonas": [],
+    "miniporterias": [],
+    "conos": []
+   }
+  },
+  {
+   "id": "bt-abre-la-lata-bloque-bajo",
+   "name": "Contra bloque bajo · Abre la lata",
+   "category": "Táctica of.",
+   "objective": "Atacar en 4-0 una zona baja: mover a la tercera defensora con la pared que no avanza, usar el 1x1 en banda si la ayuda llega tarde y terminar a menos de 6 m o con tiro exterior tapando a la portera",
+   "desc": "Pista entera, 4+portera contra 4+portera. El equipo A ataca en 4-0 y el B defiende en zona baja, a unos 15 m de su portería. Si B roba, contraataca y A defiende la transición: la más cercana aprieta. Cuando termina la jugada, la portera de B saca y A vuelve a atacar. Sin reglas de toques ni puntuaciones extra. Corregir: la pared que no avanza para que salte la tercera y quede libre la espalda de la ala contraria, el 1x1 en banda, que aparezca la pívot y desde dónde se remata. Series: 4 x 3', cambiando los roles en cada bloque. Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "12",
+   "material": "Petos",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras; la sobrante entra en cada bloque."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; con 9, una suplente rota en cada bloque."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y 2 suplentes que entran por quien pierda el balón o encaje gol."
+    },
+    {
+     "rango": "12-14",
+     "txt": "4x4 y un tercer cuarteto que entra por quien pierda el balón o encaje gol."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.54,
+        "y": 0.38
+       },
+       "h2": {
+        "x": 0.54,
+        "y": 0.64
+       },
+       "h3": {
+        "x": 0.62,
+        "y": 0.1
+       },
+       "h4": {
+        "x": 0.64,
+        "y": 0.9
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.66,
+        "y": 0.48
+       },
+       "a2": {
+        "x": 0.74,
+        "y": 0.24
+       },
+       "a3": {
+        "x": 0.74,
+        "y": 0.74
+       },
+       "a4": {
+        "x": 0.85,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.562,
+        "y": 0.425
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.54,
+        "y": 0.38
+       },
+       "h2": {
+        "x": 0.54,
+        "y": 0.64
+       },
+       "h3": {
+        "x": 0.62,
+        "y": 0.1
+       },
+       "h4": {
+        "x": 0.85,
+        "y": 0.72
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.66,
+        "y": 0.48
+       },
+       "a2": {
+        "x": 0.74,
+        "y": 0.24
+       },
+       "a3": {
+        "x": 0.74,
+        "y": 0.74
+       },
+       "a4": {
+        "x": 0.85,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.872,
+        "y": 0.765
+       }
+      }
+     }
+    ],
+    "zonas": [],
+    "miniporterias": [],
+    "conos": []
+   }
+  },
+  {
+   "id": "bt-gira-o-descarga",
+   "name": "Contra bloque bajo · Gira o descarga",
+   "category": "Táctica of.",
+   "objective": "Que la pívot lea a su defensora al recibir (si va pegada por detrás, gira; si está atenta, descarga a quien llega) y que las demás lleguen a tiempo a la descarga",
+   "desc": "Tres cuartos de pista (28x20), 4x4 con porteras. Quien defiende lo hace en bloque bajo, como plan de partido de una rival. Quien ataca juega libre en 4-0 y, cuando la defensa se cierra, aparece una pívot. Tras gol o pérdida, cambio de rol inmediato y transición hacia la otra portería. Igualdad numérica, sin reglas de toques ni puntuaciones extra. Preguntas en pausas de 20\": a la pívot, «¿dónde estaba tu defensora?»; a la que llega, «¿llegabas a tiempo?». Series: 4 x 2'30\" con pausa breve. Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "10",
+   "material": "Petos, conos para los tres cuartos de pista",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras; la sobrante entra en cada serie."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; con 9, una suplente rota en cada serie."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y 2 suplentes que entran por cambios rápidos cada 2'."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Dos campos 4x4 en paralelo si hay espacio, o 4x4 con cambios rápidos cada 2'."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "hPv",
+      "kind": "home",
+      "label": "Pv",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.588,
+        "y": 0.42
+       },
+       "h2": {
+        "x": 0.574,
+        "y": 0.75
+       },
+       "h3": {
+        "x": 0.665,
+        "y": 0.12
+       },
+       "hPv": {
+        "x": 0.791,
+        "y": 0.56
+       },
+       "aP": {
+        "x": 0.952,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.679,
+        "y": 0.5
+       },
+       "a2": {
+        "x": 0.756,
+        "y": 0.22
+       },
+       "a3": {
+        "x": 0.742,
+        "y": 0.8
+       },
+       "a4": {
+        "x": 0.84,
+        "y": 0.58
+       },
+       "b": {
+        "x": 0.61,
+        "y": 0.465
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.728,
+        "y": 0.38
+       },
+       "h2": {
+        "x": 0.574,
+        "y": 0.75
+       },
+       "h3": {
+        "x": 0.665,
+        "y": 0.12
+       },
+       "hPv": {
+        "x": 0.791,
+        "y": 0.56
+       },
+       "aP": {
+        "x": 0.952,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.679,
+        "y": 0.5
+       },
+       "a2": {
+        "x": 0.756,
+        "y": 0.22
+       },
+       "a3": {
+        "x": 0.742,
+        "y": 0.8
+       },
+       "a4": {
+        "x": 0.84,
+        "y": 0.58
+       },
+       "b": {
+        "x": 0.813,
+        "y": 0.605
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.28,
+      "y": 0.02,
+      "w": 0.7,
+      "h": 0.96,
+      "label": ""
+     }
+    ],
+    "miniporterias": [
+     {
+      "x": 0.28,
+      "y": 0.5,
+      "vertical": true
+     }
+    ],
+    "conos": [],
+    "destacar": [
+     "hPv"
+    ]
+   }
+  },
+  {
+   "id": "bt-llega-tarde",
+   "name": "Contra bloque bajo · Llega tarde",
+   "category": "Finalización",
+   "objective": "Terminar por dentro contra bloque bajo: rematar a uno o dos toques, que una llegue tarde desde la segunda línea para quedar libre en la frontal y que la más adelantada vaya al rechace; si el bloque se cierra, que aparezca la pívot",
+   "desc": "Tres cuartos de pista (28x20), 4x4 con porteras. Un equipo ataca en 4-0 y el otro defiende en bloque bajo, como plan de partido de una rival. Si la defensa roba o su portera para, sale al contraataque sin parar el juego. Tras gol, saque rápido. Igualdad numérica, sin reglas de toques ni puntuaciones extra. La consecuencia es el tiro real. 2 bloques de 5' con 1' de pausa; en el segundo se cambian los papeles. Preguntas: «¿quién llegaba tarde?», «¿a cuántos toques has rematado?» y «¿quién fue al rechace?». Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "12",
+   "material": "Petos, conos para los tres cuartos de pista, balones en las dos porterías, porterías portátiles",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras en media pista; la sobrante entra en cada bloque."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; con 9, una suplente entra por cambios rápidos cada 90\"."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y una pareja que entra por cambios rápidos cada 90\"."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Dos campos en paralelo (4x4 con porteras y 3x3 con porterías portátiles), rotando en la pausa."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.574,
+        "y": 0.5
+       },
+       "h2": {
+        "x": 0.56,
+        "y": 0.8
+       },
+       "h3": {
+        "x": 0.784,
+        "y": 0.1
+       },
+       "h4": {
+        "x": 0.798,
+        "y": 0.68
+       },
+       "aP": {
+        "x": 0.952,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.686,
+        "y": 0.62
+       },
+       "a2": {
+        "x": 0.798,
+        "y": 0.28
+       },
+       "a3": {
+        "x": 0.742,
+        "y": 0.8
+       },
+       "a4": {
+        "x": 0.854,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.806,
+        "y": 0.145
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.742,
+        "y": 0.46
+       },
+       "h2": {
+        "x": 0.56,
+        "y": 0.8
+       },
+       "h3": {
+        "x": 0.784,
+        "y": 0.1
+       },
+       "h4": {
+        "x": 0.882,
+        "y": 0.66
+       },
+       "aP": {
+        "x": 0.952,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.686,
+        "y": 0.62
+       },
+       "a2": {
+        "x": 0.798,
+        "y": 0.28
+       },
+       "a3": {
+        "x": 0.742,
+        "y": 0.8
+       },
+       "a4": {
+        "x": 0.854,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.764,
+        "y": 0.505
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.28,
+      "y": 0.02,
+      "w": 0.7,
+      "h": 0.96,
+      "label": ""
+     }
+    ],
+    "miniporterias": [
+     {
+      "x": 0.28,
+      "y": 0.5,
+      "vertical": true
+     }
+    ],
+    "conos": [],
+    "flechas": [
+     {
+      "x1": 0.742,
+      "y1": 0.46,
+      "x2": 0.985,
+      "y2": 0.46,
+      "tipo": "tiro"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bt-rombo-que-muerde-b2",
+   "name": "Bloque bajo (B2) · Rombo que muerde",
+   "category": "Táctica def.",
+   "objective": "Defender en bloque bajo contenido separando zonas: fuera del rombo se espera y se retrasa; la que recibe dentro del rombo o en zona de tiro recibe presión inmediata",
+   "desc": "Media pista, 4x4 con porteras (portería real y portátil en medio campo). El ataque juega libre. Quien defiende se repliega en rombo 1-2-1: retrasar sin saltar fuera del rombo, la que presiona tapa la visión de la pasadora, el ala contraria cae a doblar sobre la pívot y se salta a la receptora en cuanto controla dentro o en zona de tiro. Tras gol o pérdida, los equipos cambian de rol al momento hacia la otra portería. Sin reglas de toques ni superioridad. Series: 4 x 2'30\" con pausa breve. Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "10",
+   "material": "1 portería portátil, petos",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 en triángulo con porteras; la sobrante entra en cada serie."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; con 9, una suplente rota en cada serie."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y 2 suplentes que entran en cada serie."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Dos campos 4x4 en paralelo, uno en cada media pista (en el segundo, porterías portátiles)."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "aPv",
+      "kind": "away",
+      "label": "Pv",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.951,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.73,
+        "y": 0.5
+       },
+       "h2": {
+        "x": 0.798,
+        "y": 0.26
+       },
+       "h3": {
+        "x": 0.798,
+        "y": 0.74
+       },
+       "h4": {
+        "x": 0.884,
+        "y": 0.52
+       },
+       "aP": {
+        "x": 0.524,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.644,
+        "y": 0.4
+       },
+       "a2": {
+        "x": 0.692,
+        "y": 0.84
+       },
+       "a3": {
+        "x": 0.74,
+        "y": 0.1
+       },
+       "aPv": {
+        "x": 0.798,
+        "y": 0.52
+       },
+       "b": {
+        "x": 0.666,
+        "y": 0.445
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.951,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.73,
+        "y": 0.5
+       },
+       "h2": {
+        "x": 0.798,
+        "y": 0.36
+       },
+       "h3": {
+        "x": 0.798,
+        "y": 0.74
+       },
+       "h4": {
+        "x": 0.846,
+        "y": 0.5
+       },
+       "aP": {
+        "x": 0.524,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.644,
+        "y": 0.4
+       },
+       "a2": {
+        "x": 0.692,
+        "y": 0.84
+       },
+       "a3": {
+        "x": 0.74,
+        "y": 0.1
+       },
+       "aPv": {
+        "x": 0.798,
+        "y": 0.52
+       },
+       "b": {
+        "x": 0.82,
+        "y": 0.565
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.5,
+      "y": 0.02,
+      "w": 0.48,
+      "h": 0.96,
+      "label": ""
+     }
+    ],
+    "miniporterias": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "vertical": true
+     }
+    ],
+    "conos": []
+   }
+  },
+  {
+   "id": "bt-todas-o-ninguna",
+   "name": "Transición defensiva · Todas o ninguna",
+   "category": "Transiciones",
+   "objective": "Que la reacción tras pérdida sea colectiva: o presionamos todas (la primera aprieta, la segunda cierra el pase más fácil y la de balance se mantiene) o temporizamos y replegamos todas hacia el eje, sin mezclar",
+   "desc": "Tres cuartos de pista o pista entera, 4x4 con porteras. Juego continuo: tras gol o parada, la portera saca rápido y se sigue jugando. Al tirar, «triángulo + 1», y si la portera rival bloca, la de balance cierra el saque rápido hacia su lado. Pausas breves para corregir si la reacción fue colectiva o mezclada. Sin reglas de toques ni puntuaciones extra. Progresión: durante 2', quien pierde el balón defiende 4x3 (máximo +1). Series: 3 x 3' con pausa breve. Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "10",
+   "material": "Petos",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras; la sobrante entra en cada serie."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; con 9, una suplente rota en cada serie."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y 2 suplentes que entran en cada serie."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Dos campos 4x4 en paralelo si hay espacio (en el segundo, porterías portátiles), o 4x4 con cambios volantes."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.714,
+        "y": 0.35
+       },
+       "h2": {
+        "x": 0.728,
+        "y": 0.66
+       },
+       "h3": {
+        "x": 0.658,
+        "y": 0.12
+       },
+       "h4": {
+        "x": 0.532,
+        "y": 0.6
+       },
+       "aP": {
+        "x": 0.952,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.819,
+        "y": 0.42
+       },
+       "a2": {
+        "x": 0.77,
+        "y": 0.7
+       },
+       "a3": {
+        "x": 0.714,
+        "y": 0.14
+       },
+       "a4": {
+        "x": 0.616,
+        "y": 0.62
+       },
+       "b": {
+        "x": 0.797,
+        "y": 0.465
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.77,
+        "y": 0.4
+       },
+       "h2": {
+        "x": 0.735,
+        "y": 0.56
+       },
+       "h3": {
+        "x": 0.63,
+        "y": 0.25
+       },
+       "h4": {
+        "x": 0.518,
+        "y": 0.5
+       },
+       "aP": {
+        "x": 0.952,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.819,
+        "y": 0.42
+       },
+       "a2": {
+        "x": 0.77,
+        "y": 0.7
+       },
+       "a3": {
+        "x": 0.714,
+        "y": 0.14
+       },
+       "a4": {
+        "x": 0.616,
+        "y": 0.62
+       },
+       "b": {
+        "x": 0.797,
+        "y": 0.465
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.28,
+      "y": 0.02,
+      "w": 0.7,
+      "h": 0.96,
+      "label": ""
+     }
+    ],
+    "miniporterias": [
+     {
+      "x": 0.28,
+      "y": 0.5,
+      "vertical": true
+     }
+    ],
+    "conos": []
+   }
+  },
+  {
+   "id": "bt-media-y-entera",
+   "name": "Decisión · Media y entera",
+   "category": "Juego",
+   "objective": "Decidir tras recibir orientada, primero en espacio reducido (variedad de acciones) y después en pista entera (intensidad de transiciones), con el mismo objetivo",
+   "desc": "Dos bloques de 6' con el mismo objetivo. Bloque 1: 3x3 con porteras en dos medias pistas en paralelo (20x20); tras gol o pérdida, el juego cambia a la otra portería. Bloque 2: 4x4 con porteras en pista entera, con saque rápido tras gol o parada y «triángulo + 1» al tirar; las que sobran entran por cambios rápidos cada 90\". Todo en igualdad y sin reglas artificiales. Preguntar «¿cómo has recibido?» antes que «¿por qué has pasado ahí?». Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "12",
+   "duration": "12",
+   "material": "2 porterías portátiles, petos",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "Bloque 1, un solo 3x3; bloque 2, 3x3 en pista entera."
+    },
+    {
+     "rango": "8-9",
+     "txt": "Bloque 1, 3x3 y 2x2; bloque 2, 4x4."
+    },
+    {
+     "rango": "10-11",
+     "txt": "Bloque 1, 3x3 y 2x2 con la sobrante rotando; bloque 2, 4x4 con 2 suplentes que entran cada 90\"."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Bloque 1, dos 3x3; bloque 2, 4x4 con cambios rápidos cada 90\"."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "h1": {
+        "x": 0.615,
+        "y": 0.5
+       },
+       "h2": {
+        "x": 0.702,
+        "y": 0.18
+       },
+       "h3": {
+        "x": 0.702,
+        "y": 0.82
+       },
+       "aP": {
+        "x": 0.951,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.682,
+        "y": 0.5
+       },
+       "a2": {
+        "x": 0.769,
+        "y": 0.32
+       },
+       "a3": {
+        "x": 0.769,
+        "y": 0.74
+       },
+       "b": {
+        "x": 0.637,
+        "y": 0.545
+       }
+      }
+     },
+     {
+      "pos": {
+       "h1": {
+        "x": 0.615,
+        "y": 0.5
+       },
+       "h2": {
+        "x": 0.788,
+        "y": 0.22
+       },
+       "h3": {
+        "x": 0.702,
+        "y": 0.82
+       },
+       "aP": {
+        "x": 0.951,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.682,
+        "y": 0.5
+       },
+       "a2": {
+        "x": 0.769,
+        "y": 0.32
+       },
+       "a3": {
+        "x": 0.769,
+        "y": 0.74
+       },
+       "b": {
+        "x": 0.81,
+        "y": 0.265
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.5,
+      "y": 0.02,
+      "w": 0.48,
+      "h": 0.96,
+      "label": "Bloque 1"
+     }
+    ],
+    "miniporterias": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "vertical": true
+     }
+    ],
+    "conos": []
+   }
+  },
+  {
+   "id": "bt-mira-y-cambia",
+   "name": "Decisión · Mira y cambia",
+   "category": "Juego",
+   "objective": "Recibir habiendo mirado antes de que llegue el pase y decidir, en una tarea que cambia un solo condicionante en cada bloque, sin reglas artificiales",
+   "desc": "4x4 con porteras, 6 bloques de 2' con 20\" de pausa. En cada bloque cambia una sola cosa: el tamaño (media pista o tres cuartos), el número (un bloque en 4x3, alternando quién juega con tres; nunca más de +1) o la forma de reanudar (saque de portera o de banda). Tras gol o parada, saque rápido y juego continuo. Sin reglas de toques ni puntuaciones extra. En cada pausa, una sola pregunta: «¿qué viste antes de recibir?». Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "12",
+   "material": "Petos, conos para media pista y tres cuartos, balones en las bandas, porterías portátiles",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras (el bloque de número, en 3x2); la sobrante entra en cada pausa."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; con 9, la sobrante entra en cada pausa."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y 2 o 3 suplentes que entran en cada pausa."
+    },
+    {
+     "rango": "12-14",
+     "txt": "4x4 con porteras y un 3x3 en paralelo en el espacio libre con porterías portátiles, cambiando de campo en cada pausa."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.476,
+        "y": 0.4
+       },
+       "h2": {
+        "x": 0.49,
+        "y": 0.7
+       },
+       "h3": {
+        "x": 0.63,
+        "y": 0.14
+       },
+       "h4": {
+        "x": 0.644,
+        "y": 0.86
+       },
+       "aP": {
+        "x": 0.952,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.56,
+        "y": 0.44
+       },
+       "a2": {
+        "x": 0.574,
+        "y": 0.68
+       },
+       "a3": {
+        "x": 0.714,
+        "y": 0.18
+       },
+       "a4": {
+        "x": 0.728,
+        "y": 0.8
+       },
+       "b": {
+        "x": 0.498,
+        "y": 0.445
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.476,
+        "y": 0.4
+       },
+       "h2": {
+        "x": 0.49,
+        "y": 0.7
+       },
+       "h3": {
+        "x": 0.588,
+        "y": 0.2
+       },
+       "h4": {
+        "x": 0.644,
+        "y": 0.86
+       },
+       "aP": {
+        "x": 0.952,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.56,
+        "y": 0.44
+       },
+       "a2": {
+        "x": 0.574,
+        "y": 0.68
+       },
+       "a3": {
+        "x": 0.714,
+        "y": 0.18
+       },
+       "a4": {
+        "x": 0.728,
+        "y": 0.8
+       },
+       "b": {
+        "x": 0.61,
+        "y": 0.245
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.28,
+      "y": 0.02,
+      "w": 0.7,
+      "h": 0.96,
+      "label": ""
+     }
+    ],
+    "miniporterias": [
+     {
+      "x": 0.28,
+      "y": 0.5,
+      "vertical": true
+     }
+    ],
+    "conos": [],
+    "destacar": [
+     "h3"
+    ]
+   }
+  },
+  {
+   "id": "bt-consigna-solo-en-igualdad",
+   "name": "Decisión · Consigna solo en igualdad",
+   "category": "Juego",
+   "objective": "Mirar antes de recibir y encontrar a la libre, con una consigna corta solo cuando se juega en igualdad y en silencio cuando hay superioridad",
+   "desc": "Media pista (20x20), con porteras. 4 rondas de 2'30\", alternando 4x4 y 4x3. En las de 4x3 descansa una del equipo que defiende, por turnos; nunca más de +1. Antes de cada ronda en igualdad, una sola consigna: «antes de recibir, ¿quién es la libre?». En las de 4x3, el entrenador no dice nada. Juego continuo: tras gol o pérdida, se ataca hacia la otra portería. Sin reglas de toques ni puntuaciones extra. Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "10",
+   "material": "Petos, conos para la media pista, porterías portátiles",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 y 3x2 con porteras; la sobrante entra en cada ronda."
+    },
+    {
+     "rango": "8-9",
+     "txt": "Un campo 4x4 / 4x3; las que sobran entran en cada ronda."
+    },
+    {
+     "rango": "10-11",
+     "txt": "Un campo 4x4 / 4x3 y las sobrantes entran en cada ronda, o un 2x2 en paralelo en la otra media pista."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Dos campos en paralelo, uno en cada media pista (en el segundo, porterías portátiles), con la misma alternancia de rondas."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.524,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.62,
+        "y": 0.35
+       },
+       "h2": {
+        "x": 0.62,
+        "y": 0.72
+       },
+       "h3": {
+        "x": 0.721,
+        "y": 0.1
+       },
+       "h4": {
+        "x": 0.74,
+        "y": 0.88
+       },
+       "aP": {
+        "x": 0.951,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.692,
+        "y": 0.42
+       },
+       "a2": {
+        "x": 0.769,
+        "y": 0.24
+       },
+       "a3": {
+        "x": 0.778,
+        "y": 0.6
+       },
+       "b": {
+        "x": 0.642,
+        "y": 0.395
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.524,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.62,
+        "y": 0.35
+       },
+       "h2": {
+        "x": 0.62,
+        "y": 0.72
+       },
+       "h3": {
+        "x": 0.721,
+        "y": 0.1
+       },
+       "h4": {
+        "x": 0.836,
+        "y": 0.72
+       },
+       "aP": {
+        "x": 0.951,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.692,
+        "y": 0.42
+       },
+       "a2": {
+        "x": 0.769,
+        "y": 0.24
+       },
+       "a3": {
+        "x": 0.778,
+        "y": 0.6
+       },
+       "b": {
+        "x": 0.858,
+        "y": 0.765
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.5,
+      "y": 0.02,
+      "w": 0.48,
+      "h": 0.96,
+      "label": "Ronda 4x3"
+     }
+    ],
+    "miniporterias": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "vertical": true
+     }
+    ],
+    "conos": []
+   }
+  },
+  {
+   "id": "bt-tres-pausas-tres-preguntas",
+   "name": "Decisión · Tres pausas, tres preguntas",
+   "category": "Juego",
+   "objective": "Resolver el criterio del día leyendo el juego, con corrección solo en pausas breves y mediante preguntas, sin consignas durante la jugada",
+   "desc": "Tres cuartos de pista (28x20), 4x4 con porteras. Juego continuo: tras gol o parada, saque rápido. El objetivo del día es uno de los cuatro criterios de libre elección. Durante el juego no se corrige. En cada pausa, una sola pregunta: de recuerdo («¿qué ha pasado cuando…?»), divergente («¿qué otra opción había?») y de valoración («¿qué nos ha funcionado más?»). Igualdad numérica, sin reglas de toques ni puntuaciones extra. Series: 3 x 3'30\" con pausas de 30\". Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "12",
+   "material": "Petos, conos para los tres cuartos de pista, porterías pequeñas",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras; la sobrante entra en cada pausa."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; con 9, una suplente entra en cada pausa."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y 2 suplentes que entran en cada pausa."
+    },
+    {
+     "rango": "12-14",
+     "txt": "4x4 y un 3x3 en paralelo en el espacio libre con porterías pequeñas; cambio de campo en cada pausa."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.504,
+        "y": 0.36
+       },
+       "h2": {
+        "x": 0.504,
+        "y": 0.68
+       },
+       "h3": {
+        "x": 0.616,
+        "y": 0.12
+       },
+       "h4": {
+        "x": 0.616,
+        "y": 0.9
+       },
+       "aP": {
+        "x": 0.952,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.588,
+        "y": 0.38
+       },
+       "a2": {
+        "x": 0.581,
+        "y": 0.72
+       },
+       "a3": {
+        "x": 0.686,
+        "y": 0.16
+       },
+       "a4": {
+        "x": 0.7,
+        "y": 0.8
+       },
+       "b": {
+        "x": 0.526,
+        "y": 0.405
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.588,
+        "y": 0.55
+       },
+       "h2": {
+        "x": 0.504,
+        "y": 0.68
+       },
+       "h3": {
+        "x": 0.616,
+        "y": 0.12
+       },
+       "h4": {
+        "x": 0.742,
+        "y": 0.86
+       },
+       "aP": {
+        "x": 0.952,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.588,
+        "y": 0.38
+       },
+       "a2": {
+        "x": 0.581,
+        "y": 0.72
+       },
+       "a3": {
+        "x": 0.686,
+        "y": 0.16
+       },
+       "a4": {
+        "x": 0.7,
+        "y": 0.8
+       },
+       "b": {
+        "x": 0.526,
+        "y": 0.725
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.28,
+      "y": 0.02,
+      "w": 0.7,
+      "h": 0.96,
+      "label": ""
+     }
+    ],
+    "miniporterias": [
+     {
+      "x": 0.28,
+      "y": 0.5,
+      "vertical": true
+     }
+    ],
+    "conos": []
+   }
+  },
+  {
+   "id": "bt-cada-saque-cuenta",
+   "name": "Estrategia · Cada saque cuenta",
+   "category": "Táctica of.",
+   "objective": "Ejecutar nuestras familias de ABP con libre elección dentro del juego real: la que saca lee a la defensora clave en menos de 4 segundos, y la defensa elige entre zona sobre la frontal o individual",
+   "desc": "Media pista, 4x4 con porteras. Cada vez que el balón sale, se juega el saque de banda o el córner en menos de 4 segundos. La que saca elige la variante de una de nuestras familias (Talavera, Segovia, Abantos, Triángulo, Melilla, Leganés) leyendo a la defensora clave. Si la defensa roba, contraataca y el juego sigue. A mitad de tarea, el equipo que va perdiendo puede pasar a jugar con portera-jugadora (máximo +1). Sin reglas artificiales. Series: 3 x 4' con pausa breve. Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "12",
+   "material": "Petos, balones repartidos por las bandas, porterías portátiles",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras; la sobrante entra en cada serie."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; con 9, una suplente rota en cada serie."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y 2 suplentes que entran en cada serie."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Dos campos en paralelo (4x4 con porteras en una media pista y 3x3 con porterías portátiles en la otra), rotando cada serie."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.524,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.966,
+        "y": 0.97
+       },
+       "h2": {
+        "x": 0.769,
+        "y": 0.72
+       },
+       "h3": {
+        "x": 0.826,
+        "y": 0.4
+       },
+       "h4": {
+        "x": 0.644,
+        "y": 0.4
+       },
+       "aP": {
+        "x": 0.951,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.903,
+        "y": 0.72
+       },
+       "a2": {
+        "x": 0.846,
+        "y": 0.62
+       },
+       "a3": {
+        "x": 0.874,
+        "y": 0.36
+       },
+       "a4": {
+        "x": 0.74,
+        "y": 0.45
+       },
+       "b": {
+        "x": 0.988,
+        "y": 0.97
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.524,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.966,
+        "y": 0.97
+       },
+       "h2": {
+        "x": 0.788,
+        "y": 0.55
+       },
+       "h3": {
+        "x": 0.826,
+        "y": 0.4
+       },
+       "h4": {
+        "x": 0.644,
+        "y": 0.4
+       },
+       "aP": {
+        "x": 0.951,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.903,
+        "y": 0.72
+       },
+       "a2": {
+        "x": 0.846,
+        "y": 0.62
+       },
+       "a3": {
+        "x": 0.874,
+        "y": 0.36
+       },
+       "a4": {
+        "x": 0.74,
+        "y": 0.45
+       },
+       "b": {
+        "x": 0.81,
+        "y": 0.595
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.5,
+      "y": 0.02,
+      "w": 0.48,
+      "h": 0.96,
+      "label": ""
+     }
+    ],
+    "miniporterias": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "vertical": true
+     }
+    ],
+    "conos": [],
+    "flechas": [
+     {
+      "x1": 0.788,
+      "y1": 0.55,
+      "x2": 0.985,
+      "y2": 0.46,
+      "tipo": "tiro"
+     }
+    ],
+    "destacar": [
+     "a2"
+    ]
+   }
+  },
+  {
+   "id": "bt-saca-y-lee",
+   "name": "Estrategia · Saca y lee (saque de centro)",
+   "category": "Táctica of.",
+   "objective": "Convertir el saque de centro en una lectura: si la rival salta, atacar su espalda; si espera atrás, conducir para fijar o bloquear y conducir; en el rol contrario, decidir como equipo si se salta o se espera",
+   "desc": "Pista entera, 4x4 con porteras. Tras cada gol, saca de centro quien lo ha encajado. Si pasan 90\" sin gol, se reanuda también con saque de centro, alternando los equipos. Quien saca elige: espalda si salta, conducción o bloqueo y conducción si espera. Si la defensa roba, contraataca enseguida. Igualdad numérica, sin reglas de toques ni puntuaciones extra. Una sola pregunta: «¿la rival saltó o esperó? ¿qué hicimos?». Series: 2 x 4'30\" con 1' de pausa. Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "10",
+   "material": "Petos, balones en el círculo central y en las dos porterías, porterías portátiles",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras en pista entera; la sobrante entra en cada saque de centro."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; con 9, la sobrante entra en cada saque de centro."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y las suplentes entran por cambio de cuarteto en cada saque de centro."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Dos campos en media pista (en el segundo, porterías portátiles), sacando desde la línea de medio campo de cada uno."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.48,
+        "y": 0.5
+       },
+       "h2": {
+        "x": 0.36,
+        "y": 0.5
+       },
+       "h3": {
+        "x": 0.46,
+        "y": 0.12
+       },
+       "h4": {
+        "x": 0.46,
+        "y": 0.88
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.59,
+        "y": 0.42
+       },
+       "a2": {
+        "x": 0.6,
+        "y": 0.2
+       },
+       "a3": {
+        "x": 0.6,
+        "y": 0.78
+       },
+       "a4": {
+        "x": 0.74,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.502,
+        "y": 0.545
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.48,
+        "y": 0.5
+       },
+       "h2": {
+        "x": 0.36,
+        "y": 0.5
+       },
+       "h3": {
+        "x": 0.74,
+        "y": 0.2
+       },
+       "h4": {
+        "x": 0.46,
+        "y": 0.88
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.54,
+        "y": 0.5
+       },
+       "a2": {
+        "x": 0.6,
+        "y": 0.2
+       },
+       "a3": {
+        "x": 0.6,
+        "y": 0.78
+       },
+       "a4": {
+        "x": 0.74,
+        "y": 0.5
+       },
+       "b": {
+        "x": 0.382,
+        "y": 0.545
+       }
+      }
+     }
+    ],
+    "zonas": [],
+    "miniporterias": [],
+    "conos": []
+   }
+  },
+  {
+   "id": "bt-contra-del-contra",
+   "name": "Contraataque · Contra del contra",
+   "category": "Transiciones",
+   "objective": "Que la que roba mire primero a su compañera antes de salir sola, que el equipo que remata quede colocado para robar en la contra rival y volver a salir, y que la portera relance rápido",
+   "desc": "Tres cuartos de pista, 4x4 con porteras y juego continuo. Tras gol o parada, la portera relanza enseguida con la mano. Si un equipo roba durante la contra rival, sale a la contra sin pausa. Igualdad numérica, sin reglas de toques ni puntuaciones extra. La consecuencia es la propia contra. Preguntas: «¿quién se quedó?» y «¿miraste a la compañera antes de conducir?». Series: 4 x 2'30\" con pausa breve. Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "10",
+   "material": "Petos, balones en las dos porterías, conos para los tres cuartos de pista, porterías portátiles",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras; la sobrante entra en cada serie."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4 con una comodín que se cambia cada 90\"."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y 2 suplentes que entran por cambios rápidos cada 90\"."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Dos 3x3 con porteras en paralelo, en media pista cada uno (en el segundo, porterías portátiles)."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.574,
+        "y": 0.46
+       },
+       "h2": {
+        "x": 0.56,
+        "y": 0.8
+       },
+       "h3": {
+        "x": 0.714,
+        "y": 0.14
+       },
+       "h4": {
+        "x": 0.476,
+        "y": 0.3
+       },
+       "aP": {
+        "x": 0.952,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.623,
+        "y": 0.5
+       },
+       "a2": {
+        "x": 0.63,
+        "y": 0.76
+       },
+       "a3": {
+        "x": 0.77,
+        "y": 0.2
+       },
+       "a4": {
+        "x": 0.798,
+        "y": 0.52
+       },
+       "b": {
+        "x": 0.596,
+        "y": 0.505
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.574,
+        "y": 0.46
+       },
+       "h2": {
+        "x": 0.784,
+        "y": 0.76
+       },
+       "h3": {
+        "x": 0.84,
+        "y": 0.3
+       },
+       "h4": {
+        "x": 0.476,
+        "y": 0.3
+       },
+       "aP": {
+        "x": 0.952,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.623,
+        "y": 0.5
+       },
+       "a2": {
+        "x": 0.63,
+        "y": 0.76
+       },
+       "a3": {
+        "x": 0.77,
+        "y": 0.2
+       },
+       "a4": {
+        "x": 0.798,
+        "y": 0.52
+       },
+       "b": {
+        "x": 0.806,
+        "y": 0.805
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.28,
+      "y": 0.02,
+      "w": 0.7,
+      "h": 0.96,
+      "label": ""
+     }
+    ],
+    "miniporterias": [
+     {
+      "x": 0.28,
+      "y": 0.5,
+      "vertical": true
+     }
+    ],
+    "conos": []
+   }
+  },
+  {
+   "id": "bt-ruptura-primero",
+   "name": "Contraataque · Ruptura primero",
+   "category": "Transiciones",
+   "objective": "Que la que roba busque primero el pase de ruptura y conduzca solo para fijar y soltar enseguida, y que en igualdad el equipo lea quién llega antes para atacar o pausar",
+   "desc": "Pista entera, 4x4 con porteras y juego continuo. Tras gol o parada, la portera saca rápido; cada robo se juega como contra hacia la otra portería. Igualdad numérica, sin reglas de toques ni puntuaciones extra. La consecuencia es la propia contra. Preguntas en dos o tres pausas cortas: «¿había pase de ruptura antes de conducir?» y «¿quién llegaba antes, nosotras o ellas?». Series: 4 x 2'30\" con pausa breve. Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "10",
+   "material": "Petos, balones en las dos porterías, porterías portátiles",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x3 con porteras; la sobrante entra en cada serie."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x4; la que sobra entra por cambios rápidos cada 90\"."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x4 y 2 suplentes que entran por cambios rápidos cada 90\"."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Dos 3x3 en paralelo (en el segundo, porterías portátiles), con cambio cada serie."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.38,
+        "y": 0.42
+       },
+       "h2": {
+        "x": 0.44,
+        "y": 0.14
+       },
+       "h3": {
+        "x": 0.4,
+        "y": 0.82
+       },
+       "h4": {
+        "x": 0.22,
+        "y": 0.55
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.45,
+        "y": 0.46
+       },
+       "a2": {
+        "x": 0.52,
+        "y": 0.22
+       },
+       "a3": {
+        "x": 0.5,
+        "y": 0.74
+       },
+       "a4": {
+        "x": 0.72,
+        "y": 0.52
+       },
+       "b": {
+        "x": 0.402,
+        "y": 0.465
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.38,
+        "y": 0.42
+       },
+       "h2": {
+        "x": 0.76,
+        "y": 0.22
+       },
+       "h3": {
+        "x": 0.68,
+        "y": 0.75
+       },
+       "h4": {
+        "x": 0.22,
+        "y": 0.55
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.45,
+        "y": 0.46
+       },
+       "a2": {
+        "x": 0.64,
+        "y": 0.3
+       },
+       "a3": {
+        "x": 0.6,
+        "y": 0.68
+       },
+       "a4": {
+        "x": 0.72,
+        "y": 0.52
+       },
+       "b": {
+        "x": 0.782,
+        "y": 0.265
+       }
+      }
+     }
+    ],
+    "zonas": [],
+    "miniporterias": [],
+    "conos": []
+   }
+  },
+  {
+   "id": "bt-vuelve-la-cuarta",
+   "name": "Transición defensiva · Vuelve la cuarta",
+   "category": "Transiciones",
+   "objective": "En ataque, aprovechar la transición antes de que la defensa se ordene; en defensa, proteger el centro en zona mientras falta una y pasar a individual cuando llega la cuarta, cantado por la de atrás",
+   "desc": "Pista entera, con porteras. La portera saca rápido y empieza un 4x3. La cuarta defensora sale por detrás del balón y repliega: se convierte en un 4x4 real. Mientras falta una, la defensa cierra el centro en zona; cuando llega, la de atrás canta y cada una coge a la rival más cercana. Si la defensa roba, contraataca. La siguiente repetición sale del otro lado, con los papeles cambiados. Máximo +1, sin reglas de toques ni puntuaciones extra. Preguntas: «¿estaban colocadas?» y «¿quién cantó el cambio a individual?». Series: 4 x 2'30\" con pausa breve. Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "12",
+   "material": "Petos, balones en las dos porterías, porterías portátiles",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x2 con porteras y vuelve la tercera; la sobrante entra en cada serie."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x3 y vuelve la cuarta (con solo 6 o 7 de campo, 3x2 y vuelve la tercera); la que sobra entra por cambios rápidos."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x3 y vuelve la cuarta; con 11, la sobrante entra por cambios rápidos cada 90\"."
+    },
+    {
+     "rango": "12-14",
+     "txt": "Dos campos de 3x2 y vuelve la tercera, uno en cada media pista (en el segundo, porterías portátiles), con cambio cada serie."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "a4",
+      "kind": "away",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.34,
+        "y": 0.5
+       },
+       "h2": {
+        "x": 0.24,
+        "y": 0.32
+       },
+       "h3": {
+        "x": 0.24,
+        "y": 0.68
+       },
+       "h4": {
+        "x": 0.74,
+        "y": 0.35
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.52,
+        "y": 0.5
+       },
+       "a2": {
+        "x": 0.48,
+        "y": 0.15
+       },
+       "a3": {
+        "x": 0.48,
+        "y": 0.85
+       },
+       "a4": {
+        "x": 0.64,
+        "y": 0.62
+       },
+       "b": {
+        "x": 0.498,
+        "y": 0.545
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.04,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.34,
+        "y": 0.5
+       },
+       "h2": {
+        "x": 0.24,
+        "y": 0.32
+       },
+       "h3": {
+        "x": 0.24,
+        "y": 0.68
+       },
+       "h4": {
+        "x": 0.42,
+        "y": 0.36
+       },
+       "aP": {
+        "x": 0.96,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.52,
+        "y": 0.5
+       },
+       "a2": {
+        "x": 0.48,
+        "y": 0.15
+       },
+       "a3": {
+        "x": 0.48,
+        "y": 0.85
+       },
+       "a4": {
+        "x": 0.64,
+        "y": 0.62
+       },
+       "b": {
+        "x": 0.498,
+        "y": 0.545
+       }
+      }
+     }
+    ],
+    "zonas": [],
+    "miniporterias": [],
+    "conos": [],
+    "destacar": [
+     "h4"
+    ]
+   }
+  },
+  {
+   "id": "bt-dos-minutos-con-una-mas",
+   "name": "Expulsión · Dos minutos con una más",
+   "category": "Táctica of.",
+   "objective": "Atacar con una más durante los 2 minutos de una expulsión rival sin precipitarse ni dormirse, terminando en tiro; y defender en inferioridad en zona y en triángulo sabiendo que la rival va a tirar",
+   "desc": "Tres cuartos de pista, 4x3 con porteras, en bloques de 2' que simulan una expulsión. El equipo de cuatro ataca y el de tres defiende en zona y en triángulo. Si el de tres roba, sale a la contra hacia la otra portería y el bloque sigue. Al acabar cada bloque se cambian los roles y entra una jugadora nueva al equipo de tres. Sin reglas de toques ni puntuaciones extra; la consecuencia es el tiro. Una sola pregunta: «¿en qué segundo hemos tirado?». Colocar en la parte central, cuando las porteras acaben su bloque específico.",
+   "players": "10",
+   "duration": "12",
+   "material": "Petos, conos para los tres cuartos de pista, cronómetro, porterías portátiles",
+   "porN": [
+    {
+     "rango": "6-7",
+     "txt": "3x2 con porteras; la sobrante entra en cada bloque."
+    },
+    {
+     "rango": "8-9",
+     "txt": "4x3; las que sobran entran en cada bloque."
+    },
+    {
+     "rango": "10-11",
+     "txt": "4x3 y un 2x2 o 3x3 en paralelo en el espacio libre, rotando en cada bloque."
+    },
+    {
+     "rango": "12-14",
+     "txt": "4x3 y un 3x3 en paralelo en el espacio libre con porterías portátiles, rotando en cada bloque."
+    }
+   ],
+   "ilus": {
+    "tokens": [
+     {
+      "id": "hP",
+      "kind": "home",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "h1",
+      "kind": "home",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "h2",
+      "kind": "home",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "h3",
+      "kind": "home",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "h4",
+      "kind": "home",
+      "label": "4",
+      "gk": false
+     },
+     {
+      "id": "aP",
+      "kind": "away",
+      "label": "P",
+      "gk": true
+     },
+     {
+      "id": "a1",
+      "kind": "away",
+      "label": "1",
+      "gk": false
+     },
+     {
+      "id": "a2",
+      "kind": "away",
+      "label": "2",
+      "gk": false
+     },
+     {
+      "id": "a3",
+      "kind": "away",
+      "label": "3",
+      "gk": false
+     },
+     {
+      "id": "b",
+      "kind": "ball",
+      "label": "",
+      "gk": false
+     }
+    ],
+    "steps": [
+     {
+      "pos": {
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.644,
+        "y": 0.5
+       },
+       "h2": {
+        "x": 0.742,
+        "y": 0.12
+       },
+       "h3": {
+        "x": 0.742,
+        "y": 0.88
+       },
+       "h4": {
+        "x": 0.882,
+        "y": 0.75
+       },
+       "aP": {
+        "x": 0.952,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.742,
+        "y": 0.5
+       },
+       "a2": {
+        "x": 0.84,
+        "y": 0.32
+       },
+       "a3": {
+        "x": 0.833,
+        "y": 0.64
+       },
+       "b": {
+        "x": 0.666,
+        "y": 0.545
+       }
+      }
+     },
+     {
+      "pos": {
+       "hP": {
+        "x": 0.308,
+        "y": 0.5
+       },
+       "h1": {
+        "x": 0.644,
+        "y": 0.5
+       },
+       "h2": {
+        "x": 0.742,
+        "y": 0.12
+       },
+       "h3": {
+        "x": 0.742,
+        "y": 0.88
+       },
+       "h4": {
+        "x": 0.882,
+        "y": 0.75
+       },
+       "aP": {
+        "x": 0.952,
+        "y": 0.5
+       },
+       "a1": {
+        "x": 0.742,
+        "y": 0.5
+       },
+       "a2": {
+        "x": 0.84,
+        "y": 0.32
+       },
+       "a3": {
+        "x": 0.833,
+        "y": 0.64
+       },
+       "b": {
+        "x": 0.764,
+        "y": 0.165
+       }
+      }
+     }
+    ],
+    "zonas": [
+     {
+      "x": 0.28,
+      "y": 0.02,
+      "w": 0.7,
+      "h": 0.96,
+      "label": ""
+     }
+    ],
+    "miniporterias": [
+     {
+      "x": 0.28,
+      "y": 0.5,
+      "vertical": true
+     }
+    ],
+    "conos": []
+   }
+  }
+ ],
+ "sesiones": []
+}
