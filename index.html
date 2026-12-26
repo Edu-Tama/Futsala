@@ -250,7 +250,7 @@
   .hfilas{padding:4px 14px}
   .hfila{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 0;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--text)}
   .hfila:first-child{border-top:0}.hfila i{font-style:normal;font-size:20px;width:26px;text-align:center}.hfila b{display:block;line-height:1.25}.hfila small{display:block;color:var(--muted);font-size:13px}
-  .hfila em{font-style:normal;font-size:12px;font-weight:700;color:var(--foul)}
+  .hfila em{font-style:normal;font-size:13px;font-weight:700;color:var(--foul)}
   .decpq{margin:10px 0 14px}.decpq summary{color:var(--brand);font-weight:700;padding:8px 0;cursor:pointer}.decpq>div{padding:8px 0;border-top:1px solid var(--line)}
   .toast{pointer-events:none;position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:var(--text);color:#04141f;
     font-weight:700;padding:10px 16px;border-radius:999px;z-index:80;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.4);opacity:0;transition:opacity .2s, transform .2s}
@@ -643,28 +643,32 @@ function lecturasSemana(){
     hablar:resp.filter(x=>x.hablar==="Un rato"||x.hablar==="Esta semana"),
     papel:resp.filter(x=>x.papel==="A medias"||x.papel==="No mucho")};
 }
-function lecturasCardHTML(){
-  const X=lecturasSemana(); if(!X) return "";
-  return `<div class="card" id="lecCard"><h2>Lee la jugada · ${esc(X.W.rival)}</h2>
-    ${X.hablar.length?`<div class="muted small">Quieren hablar contigo</div>${X.hablar.map(x=>`<div class="hl-row" data-lecpl="${esc(x.jugadora)}"><span class="pl-dot" style="background:var(--foul)"></span><div class="grow"><b>${esc(x.jugadora)}</b> · ${x.hablar==="Esta semana"?"esta semana, si puede ser":"cuando tengas un rato"}</div><span class="muted">›</span></div>`).join("")}`:""}
-    ${X.cuesta?`<div style="margin:10px 0 0"><div class="muted small">Para repasar en pista</div><b>${esc(X.cuesta.k)}</b> · ${X.cuesta.no.length} de ${X.cuesta.no.length+X.cuesta.bien.length} no lo ven<div class="muted small">${esc(X.cuesta.mi)}</div></div>`:""}
-    <div class="row" style="justify-content:space-between;margin-top:12px"><span>${X.hechas.length?`${X.hechas.length} de ${X.todas.length} la han hecho`:"Todavía no la ha hecho ninguna"}</span><button class="btn sm ghost" id="lecVer">Ver jugadas</button></div></div>`;
-}
 function lecturasSheet(){
-  const X=lecturasSemana(); if(!X) return;
-  const vistas=X.L.map(x=>x.id), sin=Object.values(X.W.jugadas||{}).filter(j=>vistas.indexOf(j.id)<0);
-  modal(`<h2 style="margin-top:0">Lee la jugada · ${esc(X.W.rival)}</h2>
+  const X=lecturasSemana(); if(!X) return; const N=Object.keys(X.W.jugadas||{}).length;
+  const vistas=X.L.map(x=>x.id), hb=n=>X.hablar.find(x=>x.jugadora===n);
+  modal(`<h2 style="margin-top:0">Respuestas · ${esc(X.W.rival)}</h2>
+    ${X.hablar.length?`<div class="psec"><div class="eyebrow">Quieren hablar contigo</div>${X.hablar.map(x=>`<button class="hfila" data-lj="${esc(x.jugadora)}"><span class="grow"><b>${esc(x.jugadora)}</b><small>${x.hablar==="Esta semana"?"Esta semana, si puede ser":"Cuando tengas un rato"}</small></span><span class="muted">›</span></button>`).join("")}</div>`:""}
+    <div class="psec"><div class="eyebrow">Una a una · ${X.hechas.length} de ${X.todas.length}</div>${X.hechas.length?`<div class="tagrow">${X.hechas.map(n=>`<button class="tagbtn" data-lj="${esc(n)}">${esc(n)}</button>`).join("")}</div>`:`<div class="muted small">Todavía no ha contestado ninguna. En cuanto envíen, tocas su nombre y ves qué eligió en cada jugada.</div>`}
+      ${X.hechas.length&&X.faltan.length?`<div class="muted small" style="margin-top:8px">Faltan: ${X.faltan.map(esc).join(", ")}</div>`:""}</div>
+    ${X.cuesta?`<div class="psec"><div class="eyebrow">Para repasar en pista</div><b>${esc(X.cuesta.k)}</b><div>${esc(X.cuesta.mi)}</div></div>`:""}
     ${X.papel.length?`<div class="psec"><div class="eyebrow">No tienen del todo claro su papel</div><div>${X.papel.map(x=>esc(x.jugadora)+(x.papel==="No mucho"?" (no mucho)":"")).join(", ")}</div></div>`:""}
-    ${X.L.map(x=>`<div class="psec"><div class="row" style="justify-content:space-between"><b>${esc(x.k)}</b><span class="muted small">${x.bien.length} de ${x.bien.length+x.no.length} bien</span></div>${x.no.length?`<ul class="plist">${x.no.map(y=>`<li>${esc(y.n)}: ${esc(y.o)}</li>`).join("")}</ul>`:""}</div>`).join("")}
-    ${sin.length?`<div class="psec"><div class="eyebrow">Sin respuestas todavía</div><div class="muted small">${sin.map(j=>esc(j.k)).join(" · ")}</div></div>`:""}
-    ${X.faltan.length?`<div class="psec"><div class="eyebrow">Aún no la han hecho</div><div class="muted small">${X.faltan.map(esc).join(", ")}</div></div>`:""}
+    ${X.L.length?`<div class="psec"><div class="eyebrow">Por jugada</div>${X.L.map(x=>`<div class="row" style="justify-content:space-between;gap:10px;padding:6px 0"><span>${esc(x.k)}${x.no.length?`<div class="muted small">No lo ven: ${x.no.map(y=>esc(y.n)).join(", ")}</div>`:""}</span><span class="muted small" style="white-space:nowrap">${x.bien.length} de ${x.bien.length+x.no.length}</span></div>`).join("")}</div>`:""}
     <div class="muted small" style="margin:12px 0">Es la primera elección de cada una. Sirve para saber qué entrenar y con quién hablar, no para decidir quién juega.</div>
     <button class="btn primary block" id="lecCerrar">Cerrar</button>`);
   document.getElementById("lecCerrar").onclick=closeModal;
+  document.querySelectorAll("[data-lj]").forEach(b=>b.onclick=()=>lecturaDe(b.dataset.lj));
 }
-function bindLecturas(el){
-  const v=el.querySelector("#lecVer"); if(v) v.onclick=lecturasSheet;
-  el.querySelectorAll("[data-lecpl]").forEach(r=>r.onclick=()=>{ const n=rvNorm(r.dataset.lecpl), p=S.roster.find(p=>rvNorm(p.name)===n)||S.roster.find(p=>rvNorm(p.name).split(" ")[0]===n); if(p){ openPlayerId=p.id; rosterEdit=false; tab="roster"; renderTabs(); renderRoster(); } });
+function lecturaDe(n){
+  const W=(BZ["lecturas:actual"]||{}).datos, x=(BZ["lectura:"+W.semana+":"+n]||{}).datos; if(!x) return;
+  const comoLaVio=j=>{ const t=JSON.stringify(j); if(!t.includes(n)) return j; const o=["Raquel","Coro","Sofi","Carmen","Clara","Lucía"].find(z=>!t.includes(z)); return o?JSON.parse(t.split(n).join(o)):j; };
+  const J=(x.r||[]).map(a=>({a,j:(W.jugadas||{})[a.id]})).filter(z=>z.j).map(z=>({a:z.a,j:comoLaVio(z.j)})), T=["Arriesgada","Vale","La mejor"], C=["var(--red)","var(--foul)","var(--goal)"];
+  modal(`<h2 style="margin-top:0">${esc(n)}</h2><div class="muted small" style="margin-bottom:10px">${J.filter(z=>z.a.n===2).length} de ${J.length} a la primera</div>
+    ${x.hablar&&x.hablar!=="Todo bien"?`<div class="psec"><b>Quiere hablar contigo</b><div class="muted small">${x.hablar==="Esta semana"?"Esta semana, si puede ser":"Cuando tengas un rato"}</div></div>`:""}
+    ${x.papel?`<div class="psec"><div class="muted small">¿Tiene claro su papel?</div><b>${esc(x.papel)}</b></div>`:""}
+    ${J.map(({a,j})=>{ const o=j.o||[], b=o.find(y=>y[1]===2)||[]; return `<div class="psec"><div class="row" style="justify-content:space-between;gap:8px"><b>${esc(j.k)}</b><span class="small" style="color:${C[a.n]||C[0]};font-weight:700;white-space:nowrap">${T[a.n]||""}</span></div><div class="muted small">${esc(j.q)}</div><div>${esc((o[a.o]||[])[0]||"")}</div>${a.n!==2?`<div class="small" style="color:var(--goal)">Mejor: ${esc(b[0]||"")}</div>`:""}</div>`; }).join("")}
+    <div class="foot"><button class="btn ghost grow" id="ljV">Volver</button><button class="btn primary grow" id="ljF">Ver su ficha</button></div>`);
+  document.getElementById("ljV").onclick=lecturasSheet;
+  document.getElementById("ljF").onclick=()=>{ closeModal(); const k=rvNorm(n), p=S.roster.find(p=>rvNorm(p.name)===k)||S.roster.find(p=>rvNorm(p.name).split(" ")[0]===k); if(p){ openPlayerId=p.id; rosterEdit=false; tab="roster"; renderTabs(); renderRoster(); } };
 }
 /* ===== La decisión de la semana =====
    Claude la deja en el buzón (decision:<lunes>). Lo que contesta Eduardo se guarda en ajustes (S.decisiones) y de ahí aprende la siguiente. */
@@ -1265,7 +1269,8 @@ function renderHome(){
   const pend=homePending().filter(p=>!/entreno de hoy/.test(p.text));
   const cuando=ds=>{ const n=Math.round((parseYmd(ds)-parseYmd(hoy))/864e5); return n===0?"Hoy":n===1?"Mañana":parseYmd(ds).toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"short"}).replace(/^./,c=>c.toUpperCase()).replace(".",""); };
   const enDias=ds=>Math.round((parseYmd(ds)-parseYmd(hoy))/864e5);
-  const foco = !S.trainSchedule?"config" : nm&&enDias(nm.date)<=0?"partido" : entrenaHoy?"entreno" : pend.length?"pend" : nm&&enDias(nm.date)<=1?"partido" : D&&(!R||decAbierta)?"decision" : quedaEntreno&&(bState==="falta"||bState==="revisar")?"brief" : nd&&(!nm||nd<=nm.date)?"entreno" : nm?"partido" : null;
+  const foco = !S.trainSchedule?"config" : nm&&enDias(nm.date)<=0&&!decAbierta?"partido" : entrenaHoy&&!decAbierta?"entreno" : D&&decAbierta?"decision" : pend.length?"pend" : nm&&enDias(nm.date)<=1?"partido" : D&&!R?"decision" : quedaEntreno&&(bState==="falta"||bState==="revisar")?"brief" : nd&&(!nm||nd<=nm.date)?"entreno" : nm?"partido" : null;
+  const enMarcha=nd&&!sesDe(nd)&&bState==="haciendo"&&trainDatesOf(w).indexOf(nd)>=0;
   const FOCO={
     config:()=>`<div class="nextcard"><div class="lbl">Temporada</div><div class="big" style="text-transform:none">Aún sin calendario</div><div class="hrs">Programa las fechas y los días de entreno.</div><button class="btn primary block" id="hCfg" style="margin-top:12px">Configurar temporada</button></div>`,
     partido:()=>`<div class="nextcard" style="background:linear-gradient(135deg,#0b3a4f,var(--surface));border-color:var(--brand)"><div class="lbl" style="color:#7dd3fc">${enDias(nm.date)===0?"Hoy hay partido":enDias(nm.date)===1?"Mañana hay partido":"Próximo partido"}${nm.comp!=="liga"?" · "+compLabel(nm.comp):""}</div>
@@ -1274,22 +1279,20 @@ function renderHome(){
       <button class="btn primary block" id="hPrepMatch" style="margin-top:12px">Preparar convocatoria</button>
       <div class="row" style="gap:8px;margin-top:8px">${planFor(nm.id)?`<button class="btn ghost grow" id="hPlan">Ver plan</button>`:""}<button class="btn ghost grow" id="hRival">Ficha del rival</button></div></div>`,
     entreno:()=>`<div class="nextcard"><div class="lbl">${nd===hoy?"Hoy entrenáis":"Próximo entreno"}</div><div class="big" style="text-transform:none">${nd===hoy?esc((sessionForDate(nd)||{}).title||"Sin preparar"):cuando(nd)}</div>
-      <div class="hrs">${esc(S.trainSchedule.startTime)}–${esc(S.trainSchedule.endTime)}${sessionForDate(nd)?` · ${presentCount(sessionForDate(nd))} jugadoras`:""}${nd===hoy?"":sesDe(nd)?" · sesión preparada":" · sin preparar"}</div>
-      <button class="btn primary block" id="hPrep" style="margin-top:12px">${sesDe(nd)?"Ver la sesión":"Preparar la sesión"}</button></div>`,
+      <div class="hrs">${esc(S.trainSchedule.startTime)}–${esc(S.trainSchedule.endTime)}${sessionForDate(nd)?` · ${presentCount(sessionForDate(nd))} jugadoras`:""}${nd===hoy?"":sesDe(nd)?" · sesión preparada":enMarcha?"":" · sin preparar"}</div>
+      ${enMarcha?`<div style="margin-top:10px">La sesión se está preparando con tu brief. En menos de una hora la tendrás aquí.</div><button class="btn ghost block" id="hPrep" style="margin-top:12px">Hacerla a mano</button>`:`<button class="btn primary block" id="hPrep" style="margin-top:12px">${sesDe(nd)?"Ver la sesión":"Preparar la sesión"}</button>`}</div>`,
     pend:()=>`<div class="card" style="border-color:var(--foul)"><h2>Te falta</h2><div style="font-size:19px;font-weight:800;line-height:1.25;margin-bottom:12px">${esc(pend[0].text)}</div><button class="btn primary block" data-pend="0">Hacerlo ahora</button></div>`,
-    decision:decisionCardHTML, brief:briefCardHTML };
+    decision:decisionCardHTML, brief:()=>homeBriefCard(w,bState,R) };
   // filas: lo que viene y no es ya la tarjeta grande
   const fila=(id,ic,t,sub,on)=>`<button class="hfila" data-hf="${id}"><i>${ic}</i><span class="grow"><b>${t}</b>${sub?`<small>${sub}</small>`:""}</span>${on||""}<span class="muted">›</span></button>`;
-  const F=[], ac={};
+  const F=[], ac={}, X=lecturasSemana(), abreDec=()=>{ decAbierta=true; renderHome(); window.scrollTo(0,0); };
+  if(D&&!R&&foco!=="decision"){ F.push(fila("dec","🎯","La decisión de la semana",'<em>Sin contestar</em>')); ac.dec=abreDec; }
+  if(foco!=="brief"&&S.trainSchedule&&(quedaEntreno||B)){ const o=(B&&B.objetivos&&B.objetivos[0])||(!B&&D&&D.semana===w&&R&&R.objetivo)||"";
+    F.push(fila("bri","📝",`Brief, semana ${esc(weekLbl(w))}`,{falta:"<em>Sin rellenar</em>",revisar:"<em>Sesiones listas para revisar</em>",listas:"Sesiones en el calendario",haciendo:"Preparando las sesiones"}[bState]+(o?" · "+esc(o):"")));
+    ac.bri=()=>bState==="falta"?openBrief(w):homeMenu(`Semana ${esc(weekLbl(w))}`,[bState==="revisar"?["Revisar e importar las sesiones",()=>prepModal()]:null,["Ver las sesiones",()=>{ openSessionId=null; trainTab="sessions"; tab="train"; calCursor=w.slice(0,7); renderTabs(); renderTrain(); }],["Editar el brief",()=>openBrief(w)],D&&R?["Cambiar la decisión de la semana",abreDec]:null].filter(Boolean)); }
+  if(X){ const nh=X.hablar.length; F.push(fila("lec","💬","Respuestas de las jugadoras",`${X.hechas.length?`Lee la jugada: ${X.hechas.length} de ${X.todas.length}`:"Lee la jugada: aún ninguna"}${nh?` · <em>${nh} ${nh===1?"quiere":"quieren"} hablar</em>`:""}`)); ac.lec=lecturasSheet; }
   if(nd&&foco!=="entreno"){ F.push(fila("ent","📅",`Entreno, ${esc(cuando(nd).toLowerCase())}`,`${esc(S.trainSchedule.startTime)} · ${sesDe(nd)?"sesión preparada":"sin preparar"}`)); ac.ent=()=>homeOpenSession(nd); }
   if(nm&&foco!=="partido"){ F.push(fila("par","⏱️",`${nm.homeAway==="local"?"vs":"@"} ${esc(nm.opponent)}`,`${esc(cuando(nm.date))}${nm.time?" · "+esc(nm.time):""}${planFor(nm.id)?" · plan listo":""}`)); ac.par=()=>homePartido(nm); }
-  if(foco!=="brief"&&S.trainSchedule&&quedaEntreno){ const o=B&&B.objetivos&&B.objetivos[0];
-    F.push(fila("bri","📝",`Semana ${esc(weekLbl(w))}`,{falta:"Brief sin rellenar",revisar:"Sesiones listas para revisar",listas:"Sesiones en el calendario",haciendo:"Preparando las sesiones"}[bState]+(o?" · "+esc(o):"")));
-    ac.bri=()=>bState==="listas"?homeSemana(w):bState==="revisar"?prepModal():openBrief(w); }
-  if(D&&R&&foco!=="decision"&&quedaEntreno&&!(B&&B.guardado)){ F.push(fila("dec","🎯",R.estado==="no"?"Decidido: esta semana, sin cambios":`Decidido: ${esc(R.objetivo)}`,"Toca para cambiarlo")); ac.dec=()=>{ decAbierta=true; renderHome(); window.scrollTo(0,0); }; }
-  if(D&&!R&&foco!=="decision"){ F.push(fila("dec","🎯","La decisión de la semana","Sin contestar")); ac.dec=()=>{ decAbierta=true; renderHome(); window.scrollTo(0,0); }; }
-  const X=lecturasSemana();
-  if(X&&(X.hechas.length||X.hablar.length)){ F.push(fila("lec","👀","Lee la jugada",`${X.hechas.length} de ${X.todas.length} la han hecho`,X.hablar.length?`<em>${X.hablar.length} ${X.hablar.length===1?"quiere":"quieren"} hablar</em>`:"")); ac.lec=()=>homeLecturas(); }
   F.push(fila("riv","🔭","Rivales","")); ac.riv=()=>openRivals();
   // plantilla: solo quien necesita atención
   const L=S.roster.map(p=>({p,st:loadStatus(p.id)})), al=L.filter(x=>x.st.nivel!=="verde").sort((a,b)=>({rojo:0,ambar:1,fuera:2}[a.st.nivel]-{rojo:0,ambar:1,fuera:2}[b.st.nivel])), nv=L.length-al.length;
@@ -1303,11 +1306,11 @@ function renderHome(){
     <div class="card hfilas">${F.join("")}</div>
     ${equipo}`;
 
-  bindBriefCard(el); bindDecision(el);
+  bindDecision(el);
   const q=(i,fn)=>{ const b=el.querySelector(i); if(b) b.onclick=fn; };
   q("#hPrepMatch",()=>{ tab="match"; renderTabs(); prepareFixture(nm.id); });
   q("#hPlan",()=>{ const P=planFor(nm.id); if(P) planSheet(P); });
-  q("#hRival",()=>homeRival(nm));
+  q("#hRival",()=>homeRival(nm)); q("#hBrief",()=>openBrief(w)); q("#hBriefImp",()=>prepModal()); q("#hDec",abreDec);
   q("#hLogout",()=>{ if(confirm("¿Cerrar sesión en este dispositivo? Los datos siguen en la nube; para volver a sincronizar tendrás que iniciar sesión de nuevo.")) cloudLogout(); });
   q("#hCfg",()=>{ openSessionId=null; trainTab="sessions"; tab="train"; renderTabs(); renderTrain(); calConfig(); });
   q("#hPrep",()=>homeOpenSession(nd));
@@ -1320,9 +1323,12 @@ function homeRival(nm){ const R=rivalList().find(R=>rivalMatchesFor(R).some(m=>m
 function homeMenu(t,L){ modal(`<h3>${t}</h3>${L.map((x,i)=>`<button class="btn ${i?"":"primary"} block" data-hm="${i}" style="margin-bottom:8px">${x[0]}</button>`).join("")}<button class="btn ghost block" onclick="closeModal()">Cerrar</button>`);
   document.querySelectorAll("[data-hm]").forEach(b=>b.onclick=()=>{ closeModal(); L[+b.dataset.hm][1](); }); }
 function homePartido(nm){ const P=planFor(nm.id); homeMenu(`${nm.homeAway==="local"?"vs":"@"} ${esc(nm.opponent)}`,[["Preparar convocatoria",()=>{ tab="match"; renderTabs(); prepareFixture(nm.id); }]].concat(P?[["Ver el plan",()=>planSheet(P)]]:[],[["Ficha del rival",()=>homeRival(nm)]])); }
-function homeSemana(w){ homeMenu(`Semana ${esc(weekLbl(w))}`,[["Ver las sesiones",()=>{ openSessionId=null; trainTab="sessions"; tab="train"; calCursor=w.slice(0,7); renderTabs(); renderTrain(); }],["Editar el brief",()=>openBrief(w)]]); }
-function homeLecturas(){ modal(lecturasCardHTML().replace('class="card" id="lecCard"','id="lecCard"')+`<button class="btn ghost block" onclick="closeModal()" style="margin-top:12px">Cerrar</button>`);
-  const m=document.querySelector(".sheet"); bindLecturas(m); m.querySelectorAll("[data-lecpl]").forEach(x=>{ const f=x.onclick; x.onclick=()=>{ closeModal(); f(); }; }); }
+function homeBriefCard(w,st,R){ const m=matchInWeek(w), ob=R&&R.objetivo&&decisionActual()&&decisionActual().semana===w?R.objetivo:"";
+  return `<div class="nextcard"><div class="lbl">Ahora toca el brief · ${esc(weekLbl(w))}</div>
+    <div class="big" style="text-transform:none">${st==="revisar"?"Sesiones listas para revisar":m?`Prepara la semana de ${esc(m.opponent)}`:"Prepara la semana"}</div>
+    <div class="hrs">${st==="revisar"?"Ya tienes sesiones tuyas esos días: míralas antes de importarlas.":`Las sesiones del ${esc(trainDaysTxt(w))} se preparan solas cuando lo guardes.`}</div>
+    ${ob?`<div class="row" style="justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)"><div><div class="muted small">Objetivo principal, ya puesto</div><b>${esc(ob)}</b></div><button class="btn sm ghost" id="hDec">Cambiar</button></div>`:""}
+    <button class="btn primary block" id="${st==="revisar"?"hBriefImp":"hBrief"}" style="margin-top:12px">${st==="revisar"?"Revisar e importar":"Rellenar el brief"}</button>${st==="revisar"?`<button class="btn ghost block" id="hBrief" style="margin-top:8px">Editar el brief</button>`:""}</div>`; }
 
 /* ---------- PARTIDO ---------- */
 function renderMatch(){
