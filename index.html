@@ -661,6 +661,41 @@ function bindLecturas(el){
   const v=el.querySelector("#lecVer"); if(v) v.onclick=lecturasSheet;
   el.querySelectorAll("[data-lecpl]").forEach(r=>r.onclick=()=>{ const n=rvNorm(r.dataset.lecpl), p=S.roster.find(p=>rvNorm(p.name)===n)||S.roster.find(p=>rvNorm(p.name).split(" ")[0]===n); if(p){ openPlayerId=p.id; rosterEdit=false; tab="roster"; renderTabs(); renderRoster(); } });
 }
+/* ===== La decisión de la semana =====
+   Claude la deja en el buzón (decision:<lunes>). Lo que contesta Eduardo se guarda en ajustes (S.decisiones) y de ahí aprende la siguiente. */
+const DEC_PQ={cambio:["Hay algo más urgente","No me encaja con este rival","Ya lo tenemos"],no:["Ya lo tenemos","No me encaja con este rival","Falta gente","Prefiero descansar la cabeza"],si:["Lo veía igual","No lo había visto","Por el rival"]};
+function decisionActual(){ const hoy=mondayStr(new Date()); return Object.keys(BZ).filter(k=>k.indexOf("decision:")===0&&k.slice(9)>=hoy).sort().map(k=>(BZ[k]||{}).datos).filter(d=>d&&d.semana&&d.objetivo)[0]||null; }
+function decisionDe(w){ return (S.decisiones||{})[w]||null; }
+function decisionCardHTML(){
+  const D=decisionActual(); if(!D) return ""; const R=decisionDe(D.semana);
+  if(R) return `<div class="card" id="decCard"><div class="row" style="justify-content:space-between;gap:10px"><div><div class="muted small">Tu decisión, semana ${esc(weekLbl(D.semana))}</div><b>${R.estado==="no"?"Esta semana, sin cambios":esc(R.objetivo)}</b>${R.estado!=="no"&&!((S.briefs||{})[D.semana]||{}).guardado?'<div class="muted small">Ya está puesta como objetivo principal en el brief.</div>':""}</div><button class="btn sm ghost" id="decVer">Cambiar</button></div></div>`;
+  return `<div class="card" id="decCard" style="border-color:var(--club)"><h2>La decisión de la semana</h2>
+    <div style="font-size:19px;font-weight:800;line-height:1.25;margin-bottom:10px">${esc(D.titulo)}</div>
+    ${(D.porque||[]).map(x=>`<div style="padding:7px 0;border-top:1px solid var(--line)"><div class="muted small">${esc(x.t)}</div>${esc(x.txt)}</div>`).join("")}
+    ${D.paso?`<div style="padding:9px 0 12px;border-top:1px solid var(--line)"><div class="muted small">Qué haría</div>${esc(D.paso)}</div>`:""}
+    <button class="btn primary block" id="decSi">Sí, vamos con esto</button>
+    <div class="row" style="gap:8px;margin-top:8px"><button class="btn ghost grow" id="decCam">Prefiero otra cosa</button><button class="btn ghost grow" id="decNo">Esta semana no</button></div></div>`;
+}
+function decisionGuarda(D,estado,objetivo,porque){
+  S.decisiones=S.decisiones||{}; S.decisiones[D.semana]={estado,objetivo:objetivo||null,propuesta:D.objetivo,porque:porque||"",t:new Date().toISOString()};
+  save(); closeModal(); renderHome(); const B=(S.briefs||{})[D.semana];
+  toast(estado==="no"?"Apuntado":B&&B.guardado?"Apuntado. El brief ya estaba hecho: ábrelo para cambiarlo":"Apuntado. Saldrá en el brief");
+}
+function decisionSheet(D,estado){
+  let obj=estado==="si"?D.objetivo:null, pq="";
+  modal(`<h3>${{si:"Vamos con esto",cambio:"¿Qué prefieres?",no:"Esta semana no"}[estado]}</h3>
+    ${estado==="cambio"?`${BRIEF_OBJ.map(([g,L])=>`<div class="eyebrow" style="margin:8px 0 6px">${g}</div><div class="tagrow">${L.filter(x=>x!==D.objetivo).map(x=>`<button class="tagbtn" data-do="${esc(x)}">${esc(x)}</button>`).join("")}</div>`).join("")}`:""}
+    <div class="muted small" style="margin:14px 0 8px">¿Por qué? Puedes dejarlo en blanco, pero es lo que me enseña cómo decides.</div>
+    <div class="tagrow">${DEC_PQ[estado].map(x=>`<button class="tagbtn" data-dq="${esc(x)}">${esc(x)}</button>`).join("")}</div>
+    <textarea id="decTxt" rows="2" placeholder="O con tus palabras" style="width:100%;margin-top:10px"></textarea>
+    <div class="foot"><button class="btn ghost grow" onclick="closeModal()">Volver</button><button class="btn primary grow" id="decOk">Guardar</button></div>`);
+  document.querySelectorAll("[data-do]").forEach(b=>b.onclick=()=>{ obj=b.dataset.do; document.querySelectorAll("[data-do]").forEach(x=>x.classList.toggle("on",x===b)); });
+  document.querySelectorAll("[data-dq]").forEach(b=>b.onclick=()=>{ pq=pq===b.dataset.dq?"":b.dataset.dq; document.querySelectorAll("[data-dq]").forEach(x=>x.classList.toggle("on",x.dataset.dq===pq)); });
+  document.getElementById("decOk").onclick=()=>{ if(estado==="cambio"&&!obj){ toast("Elige qué prefieres"); return; } decisionGuarda(D,estado,obj,[pq,document.getElementById("decTxt").value.trim()].filter(Boolean).join(". ")); };
+}
+function bindDecision(el){ const D=decisionActual(); if(!D) return; const q=(i,f)=>{ const b=el.querySelector(i); if(b) b.onclick=f; };
+  q("#decSi",()=>decisionSheet(D,"si")); q("#decCam",()=>decisionSheet(D,"cambio")); q("#decNo",()=>decisionSheet(D,"no"));
+  q("#decVer",()=>{ delete S.decisiones[D.semana]; save(); renderHome(); }); }
 function planFor(mid){ const x=BZ["plan:"+mid]; return x&&x.datos||null; }
 /* Jugadoras que solo pueden venir ciertos días (p. ej. Coro, solo viernes): p.diasEntreno = [5] */
 function trainsOn(p,ds){ return !p || !p.diasEntreno || !p.diasEntreno.length || p.diasEntreno.indexOf(parseYmd(ds).getDay())>=0; }
@@ -727,7 +762,7 @@ function stateToDocs(s){
   (s.plays||[]).forEach(x=>{ const k=docId("play",x.id); d[k]={id:k,tipo:"play",datos:x}; });
   (s.scouts||[]).forEach(x=>{ const k=docId("scout",x.id); d[k]={id:k,tipo:"scout",datos:x}; });
   Object.keys(s.briefs||{}).forEach(w=>{ const k=docId("brief",w); d[k]={id:k,tipo:"brief",datos:s.briefs[w]}; });
-  d["ajustes"]={id:"ajustes",tipo:"ajustes",datos:{season:s.season,live:s.live,trainTodayCount:s.trainTodayCount,trainSchedule:s.trainSchedule,calOverrides:s.calOverrides,cardLimit:s.cardLimit,draftCall:s.draftCall,videoCats:s.videoCats||{},claudeImports:s.claudeImports||{},ropaDia:s.ropaDia||{},limpiezas:s.limpiezas||[],turnoAviso:s.turnoAviso==null?7:s.turnoAviso}};
+  d["ajustes"]={id:"ajustes",tipo:"ajustes",datos:{season:s.season,live:s.live,trainTodayCount:s.trainTodayCount,trainSchedule:s.trainSchedule,calOverrides:s.calOverrides,cardLimit:s.cardLimit,draftCall:s.draftCall,videoCats:s.videoCats||{},claudeImports:s.claudeImports||{},ropaDia:s.ropaDia||{},limpiezas:s.limpiezas||[],turnoAviso:s.turnoAviso==null?7:s.turnoAviso,decisiones:s.decisiones||{}}};
   return d;
 }
 function docsToState(map){
@@ -1267,6 +1302,7 @@ function renderHome(){
   el.innerHTML=`
     <div class="home-hero"><div class="row" style="align-items:flex-start"><div class="grow"><div class="hi">${saludo}</div><div class="sub">${esc(fecha)}</div></div>${authToken?`<button class="btn sm ghost" id="hLogout" style="opacity:.65;font-size:12px">Salir</button>`:""}</div></div>
     ${nextMatchHTML}
+    ${decisionCardHTML()}
     ${lecturasCardHTML()}
     ${briefCardHTML()}
     ${nextHTML}
@@ -1277,7 +1313,7 @@ function renderHome(){
     ${balance}`;
 
   bindBriefCard(el);
-  bindLecturas(el);
+  bindLecturas(el); bindDecision(el);
   const pm=el.querySelector("#hPrepMatch"); if(pm) pm.onclick=()=>{ tab="match"; renderTabs(); prepareFixture(nm.id); };
   const hp=el.querySelector("#hPlan"); if(hp) hp.onclick=()=>{ const P=planFor(nm.id); if(P) planSheet(P); };
   const hr=el.querySelector("#hRival"); if(hr) hr.onclick=()=>{ const R=rivalList().find(R=>rivalMatchesFor(R).some(m=>m.id===nm.id)); openRivals(R?R.slug:null); };
@@ -3241,7 +3277,7 @@ function newBriefDraft(w){
   if(m){ B.rival=m.opponent; B.dia=m.date; B.hora=m.time||""; B.campo=m.homeAway==="local"?"En casa":"Fuera"; }
   else { B.rival=""; B.dia=""; B.hora=""; B.campo=""; }
   if(B.ultimo && !B.corregir) B.corregir=B.ultimo;
-  B.objetivos=B.objetivos||[]; B.jugadas=B.jugadas||[]; B.carga=B.carga||"Normal";
+  B.objetivos=B.objetivos||[]; { const R=decisionDe(w); if(!old.guardado&&!B.objetivos.length&&R&&R.objetivo) B.objetivos=[R.objetivo]; } B.jugadas=B.jugadas||[]; B.carga=B.carga||"Normal";
   B.asistencia=B.asistencia||{}; B.porteria=B.porteria||{};
   trainDatesOf(w).forEach(ds=>{
     if(!B.asistencia[ds]){
