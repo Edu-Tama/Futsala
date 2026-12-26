@@ -836,11 +836,15 @@ function agendaJugadoras(){
   const ev=agendaEventos(), hoy=ymd(new Date()), desde=diaMas(hoy,-4), jug={};
   S.roster.forEach(p=>{ const no=ev.filter(e=>p.status==="baja"||(e.tipo==="entreno"&&!trainsOn(p,e.fecha))).map(e=>e.id);
     const ses=S.sessions.filter(s=>s.date&&s.date>=desde&&s.date<=hoy&&!s.suspendida&&(s.date<hoy||isTrainingDay(s.date))&&(s.absent||[]).indexOf(p.id)<0&&p.status!=="baja"&&!(s.rpe||{})[p.id]).map(s=>s.date).sort();
-    jug[jugKey(p.name)]={no,rpe:ses,dato:datoPositivo(p)}; });
+    jug[jugKey(p.name)]={no,rpe:ses,dato:datoPositivo(p),les:p.status==="lesionada"}; });
   return {v:1,eventos:ev,jug};
 }
 function respuestas(){ return Object.keys(BZ).filter(k=>k.indexOf("resp:")===0).map(k=>(BZ[k]||{}).datos).filter(Boolean); }
 function respDe(p){ const k=jugKey(p.name); return respuestas().find(x=>jugKey(x.jugadora||"")===k)||null; }
+/* Entrenos: vienen por defecto; solo cuenta quien avisa de que no, o quien está lesionada y no dice que irá */
+function motivoDe(p,ev){ const x=respDe(p), a=x&&x.asis&&x.asis[ev]; return a&&a.v==="no"&&a.m?a.m:""; }
+function asisEnt(p,ev){ const v=asisDe(p,ev); return v==="no"?"no":p.status==="lesionada"&&v!=="si"?"les":"si"; }
+function noVienen(ds){ return S.roster.filter(p=>p.status!=="baja"&&trainsOn(p,ds)&&asisDe(p,ds)==="no"); }
 function asisDe(p,ev){ const x=respDe(p); const a=x&&x.asis&&x.asis[ev]; return a?a.v:null; }
 /* Pasa las respuestas nuevas a la sesión y al brief. Cada respuesta se aplica una sola vez:
    si después lo cambias tú a mano, manda lo tuyo hasta que ella vuelva a contestar. */
@@ -867,10 +871,10 @@ function quienVieneHTML(){
   if(!respuestas().length) return "";
   const A=agendaJugadoras(), L=A.eventos.filter(e=>!e.susp).slice(0,3); if(!L.length) return "";
   return `<div class="card" id="qvCard"><h2>¿Quién viene?</h2>${L.map((e,i)=>{
-    const P=S.roster.filter(p=>A.jug[jugKey(p.name)].no.indexOf(e.id)<0), g=v=>P.filter(p=>asisDe(p,e.id)===v), nm=a=>a.map(p=>esc(p.name)).join(", ");
+    const P=S.roster.filter(p=>A.jug[jugKey(p.name)].no.indexOf(e.id)<0), en=e.tipo==="entreno", g=v=>P.filter(p=>(en?asisEnt(p,e.id):asisDe(p,e.id))===v), nm=a=>a.map(p=>esc(p.name)+(motivoDe(p,e.id)?` (${esc(motivoDe(p,e.id))})`:"")).join(", "), le=en?g("les"):[];
     const si=g("si"), no=g("no"), du=g("duda"), fa=g(null);
     return `<div style="padding:10px 0;${i?"border-top:1px solid var(--line)":""}"><div class="row" style="justify-content:space-between"><b>${esc(citaTxt(e).replace(/^./,c=>c.toUpperCase()))}</b><b style="color:var(--goal);white-space:nowrap">${si.length} ${si.length===1?"viene":"vienen"}</b></div>
-      ${no.length?`<div class="small"><span style="color:var(--red)">No pueden:</span> ${nm(no)}</div>`:""}${du.length?`<div class="small"><span style="color:var(--foul)">No lo saben:</span> ${nm(du)}</div>`:""}
+      ${no.length?`<div class="small"><span style="color:var(--red)">No pueden:</span> ${nm(no)}</div>`:en?`<div class="muted small">Nadie ha avisado de que falte.</div>`:""}${le.length?`<div class="muted small">Lesionadas: ${nm(le)}</div>`:""}${du.length?`<div class="small"><span style="color:var(--foul)">No lo saben:</span> ${nm(du)}</div>`:""}
       ${fa.length?`<div class="row" style="justify-content:space-between;gap:8px;margin-top:4px"><span class="muted small">Sin contestar: ${nm(fa)}</span><button class="btn sm ghost" data-qvmsg="${i}">Recordar</button></div>`:""}</div>`; }).join("")}</div>`;
 }
 function bindQuienViene(el){
@@ -1478,8 +1482,9 @@ function renderHome(){
     ac.bri=()=>bState==="falta"?openBrief(w):homeMenu(`Semana ${esc(weekLbl(w))}`,[bState==="revisar"?["Revisar e importar las sesiones",()=>prepModal()]:null,["Ver las sesiones",()=>{ openSessionId=null; trainTab="sessions"; tab="train"; calCursor=w.slice(0,7); renderTabs(); renderTrain(); }],["Editar el brief",()=>openBrief(w)],D&&R?["Cambiar la decisión de la semana",abreDec]:null].filter(Boolean)); }
   const mo=molestias(); if(mo.length){ F.push(fila("mol","🩹",mo.length===1?"Una molestia":`${mo.length} molestias`,`<em>${mo.map(x=>esc(x.p.name)+", "+esc(x.m.zona.toLowerCase())).join(" · ")}</em>`)); ac.mol=molestiasSheet; }
   const pp=portadaPend(); if(pp){ F.push(fila("por","📸","Portada de las jugadoras",`<em>Toca cambiarla: ${esc(pp.opponent)}</em>`)); ac.por=portadaSheet; }
-  if(!X){ F.push(fila("lec","💬","App de las jugadoras","")); ac.lec=lecturasSheet; }
-  if(X){ const nh=X.hablar.length; F.push(fila("lec","💬","Respuestas de las jugadoras",`${X.hechas.length?`Lee la jugada: ${X.hechas.length} de ${X.todas.length}`:"Lee la jugada: aún ninguna"}${nh?` · <em>${nh} ${nh===1?"quiere":"quieren"} hablar</em>`:""}`)); ac.lec=lecturasSheet; }
+  const fal=nd&&respuestas().length?noVienen(nd):[], falT=fal.length?`<em>${fal.length===1?"No viene":"No vienen"}: ${fal.map(p=>esc(p.name)).join(", ")}</em>`:"";
+  if(!X){ F.push(fila("lec","💬","App de las jugadoras",falT)); ac.lec=lecturasSheet; }
+  if(X){ const nh=X.hablar.length; F.push(fila("lec","💬","Respuestas de las jugadoras",`${falT?falT+" · ":""}${X.hechas.length?`Lee la jugada: ${X.hechas.length} de ${X.todas.length}`:"Lee la jugada: aún ninguna"}${nh?` · <em>${nh} ${nh===1?"quiere":"quieren"} hablar</em>`:""}`)); ac.lec=lecturasSheet; }
   if(nd&&foco!=="entreno"){ F.push(fila("ent","📅",`Entreno, ${esc(cuando(nd).toLowerCase())}`,`${esc(S.trainSchedule.startTime)} · ${sesDe(nd)?"sesión preparada":"sin preparar"}`)); ac.ent=()=>homeOpenSession(nd); }
   if(nm&&foco!=="partido"){ F.push(fila("par","⏱️",`${nm.homeAway==="local"?"vs":"@"} ${esc(nm.opponent)}`,`${esc(cuando(nm.date))}${nm.time?" · "+esc(nm.time):""}${planFor(nm.id)?" · plan listo":""}`)); ac.par=()=>homePartido(nm); }
   F.push(fila("riv","🔭","Rivales","")); ac.riv=()=>openRivals();
@@ -3476,7 +3481,7 @@ function renderBrief(el){
     const anyRed=ds.some(d=>(B.asistencia[d].reducida||[]).indexOf(p.id)>=0);
     return `<div class="avr">
       <div class="avn"><b>${esc(p.number)} · ${esc(p.name)}</b>${isGK(p)?'<span class="gkt">🧤 Portera</span>':""}
-        <div class="small muted">${p.status&&p.status!=="ok"?`<span class="stt ${stCls[p.status]}">${esc(statusLabel(p.status))}</span> `:""}${(()=>{ const r=sig.reasons.filter(x=>!(x==="está tocada"&&p.status==="tocada")&&!(x==="lesión activa"&&p.status==="lesionada")); return r.length?`<span class="warnc">⚠ ${esc(r.join(" · "))}</span>`:""; })()}${respuestas().length?ds.filter(d=>asisDe(p,d)).map(d=>` <span>${dayShort(d)}: ${{si:"viene",no:"no puede",duda:"no lo sabe"}[asisDe(p,d)]}</span>`).join(" ·"):""}</div></div>
+        <div class="small muted">${p.status&&p.status!=="ok"?`<span class="stt ${stCls[p.status]}">${esc(statusLabel(p.status))}</span> `:""}${(()=>{ const r=sig.reasons.filter(x=>!(x==="está tocada"&&p.status==="tocada")&&!(x==="lesión activa"&&p.status==="lesionada")); return r.length?`<span class="warnc">⚠ ${esc(r.join(" · "))}</span>`:""; })()}${respuestas().length?ds.filter(d=>asisDe(p,d)).map(d=>` <span>${dayShort(d)}: ${{si:"viene",no:"no puede"+(motivoDe(p,d)?" ("+esc(motivoDe(p,d))+")":""),duda:"no lo sabe"}[asisDe(p,d)]}</span>`).join(" ·"):""}</div></div>
       ${ds.map(d=>{ const out=B.asistencia[d].fuera.indexOf(p.id)>=0; return `<button type="button" class="avb ${out?"off":"on"}" data-att="${d}|${p.id}" aria-label="${esc(p.name)} ${dayShort(d)}">${out?"✕":"✓"}</button>`; }).join("")}
       <button type="button" class="avb red ${anyRed?"on":""}" data-red="${p.id}" title="Carga reducida">${anyRed?"↓":"·"}</button>
     </div>`;
