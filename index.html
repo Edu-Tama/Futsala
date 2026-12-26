@@ -596,6 +596,41 @@ async function loadBuzon(){
     const a=await r.json(); const m={}; a.forEach(x=>{ m[x.id]=x; }); BZ=m; localStorage.setItem(BZ_KEY, JSON.stringify(m)); }catch(e){}
 }
 function fichaOf(pid){ const x=BZ["ficha:"+pid]; return x&&x.datos||null; }
+/* «Lee la jugada»: lecturas de juego que hacen las jugadoras en su app. Llegan al buzón como lectura:<semana>:<jugadora>. */
+function lecturasSemana(){
+  const W=(BZ["lecturas:actual"]||{}).datos; if(!W||!W.semana||!W.asignacion) return null;
+  const todas=Object.keys(W.asignacion), resp=todas.map(n=>(BZ["lectura:"+W.semana+":"+n]||{}).datos).filter(Boolean);
+  const hechas=resp.map(x=>x.jugadora), J={};
+  resp.forEach(x=>(x.r||[]).forEach(a=>{ const j=(W.jugadas||{})[a.id]; if(!j) return; const o=J[a.id]||(J[a.id]={id:a.id,k:j.k,mi:j.mi||"",bien:[],no:[]}); (a.n===2?o.bien:o.no).push({n:x.jugadora,o:((j.o||[])[a.o]||[])[0]||""}); }));
+  const L=Object.values(J).sort((a,b)=>b.no.length/(b.no.length+b.bien.length)-a.no.length/(a.no.length+a.bien.length)||b.no.length-a.no.length);
+  return {W,todas,hechas,faltan:todas.filter(n=>hechas.indexOf(n)<0),L,
+    cuesta:L.find(x=>x.no.length>=2&&x.no.length>=x.bien.length),
+    hablar:resp.filter(x=>x.hablar==="Un rato"||x.hablar==="Esta semana"),
+    papel:resp.filter(x=>x.papel==="A medias"||x.papel==="No mucho")};
+}
+function lecturasCardHTML(){
+  const X=lecturasSemana(); if(!X) return "";
+  return `<div class="card" id="lecCard"><h2>Lee la jugada · ${esc(X.W.rival)}</h2>
+    ${X.hablar.length?`<div class="muted small">Quieren hablar contigo</div>${X.hablar.map(x=>`<div class="hl-row" data-lecpl="${esc(x.jugadora)}"><span class="pl-dot" style="background:var(--foul)"></span><div class="grow"><b>${esc(x.jugadora)}</b> · ${x.hablar==="Esta semana"?"esta semana, si puede ser":"cuando tengas un rato"}</div><span class="muted">›</span></div>`).join("")}`:""}
+    ${X.cuesta?`<div style="margin:10px 0 0"><div class="muted small">Para repasar en pista</div><b>${esc(X.cuesta.k)}</b> · ${X.cuesta.no.length} de ${X.cuesta.no.length+X.cuesta.bien.length} no lo ven<div class="muted small">${esc(X.cuesta.mi)}</div></div>`:""}
+    <div class="row" style="justify-content:space-between;margin-top:12px"><span>${X.hechas.length?`${X.hechas.length} de ${X.todas.length} la han hecho`:"Todavía no la ha hecho ninguna"}</span><button class="btn sm ghost" id="lecVer">Ver jugadas</button></div></div>`;
+}
+function lecturasSheet(){
+  const X=lecturasSemana(); if(!X) return;
+  const vistas=X.L.map(x=>x.id), sin=Object.values(X.W.jugadas||{}).filter(j=>vistas.indexOf(j.id)<0);
+  modal(`<h2 style="margin-top:0">Lee la jugada · ${esc(X.W.rival)}</h2>
+    ${X.papel.length?`<div class="psec"><div class="eyebrow">No tienen del todo claro su papel</div><div>${X.papel.map(x=>esc(x.jugadora)+(x.papel==="No mucho"?" (no mucho)":"")).join(", ")}</div></div>`:""}
+    ${X.L.map(x=>`<div class="psec"><div class="row" style="justify-content:space-between"><b>${esc(x.k)}</b><span class="muted small">${x.bien.length} de ${x.bien.length+x.no.length} bien</span></div>${x.no.length?`<ul class="plist">${x.no.map(y=>`<li>${esc(y.n)}: ${esc(y.o)}</li>`).join("")}</ul>`:""}</div>`).join("")}
+    ${sin.length?`<div class="psec"><div class="eyebrow">Sin respuestas todavía</div><div class="muted small">${sin.map(j=>esc(j.k)).join(" · ")}</div></div>`:""}
+    ${X.faltan.length?`<div class="psec"><div class="eyebrow">Aún no la han hecho</div><div class="muted small">${X.faltan.map(esc).join(", ")}</div></div>`:""}
+    <div class="muted small" style="margin:12px 0">Es la primera elección de cada una. Sirve para saber qué entrenar y con quién hablar, no para decidir quién juega.</div>
+    <button class="btn primary block" id="lecCerrar">Cerrar</button>`);
+  document.getElementById("lecCerrar").onclick=closeModal;
+}
+function bindLecturas(el){
+  const v=el.querySelector("#lecVer"); if(v) v.onclick=lecturasSheet;
+  el.querySelectorAll("[data-lecpl]").forEach(r=>r.onclick=()=>{ const n=rvNorm(r.dataset.lecpl), p=S.roster.find(p=>rvNorm(p.name)===n)||S.roster.find(p=>rvNorm(p.name).split(" ")[0]===n); if(p){ openPlayerId=p.id; rosterEdit=false; tab="roster"; renderTabs(); renderRoster(); } });
+}
 function planFor(mid){ const x=BZ["plan:"+mid]; return x&&x.datos||null; }
 /* Jugadoras que solo pueden venir ciertos días (p. ej. Coro, solo viernes): p.diasEntreno = [5] */
 function trainsOn(p,ds){ return !p || !p.diasEntreno || !p.diasEntreno.length || p.diasEntreno.indexOf(parseYmd(ds).getDay())>=0; }
@@ -1185,6 +1220,7 @@ function renderHome(){
   el.innerHTML=`
     <div class="home-hero"><div class="row" style="align-items:flex-start"><div class="grow"><div class="hi">${saludo}</div><div class="sub">${esc(fecha)}</div></div>${authToken?`<button class="btn sm ghost" id="hLogout" style="opacity:.65;font-size:12px">Salir</button>`:""}</div></div>
     ${nextMatchHTML}
+    ${lecturasCardHTML()}
     ${briefCardHTML()}
     ${nextHTML}
     ${shortcuts}
@@ -1194,6 +1230,7 @@ function renderHome(){
     ${balance}`;
 
   bindBriefCard(el);
+  bindLecturas(el);
   const pm=el.querySelector("#hPrepMatch"); if(pm) pm.onclick=()=>{ tab="match"; renderTabs(); prepareFixture(nm.id); };
   const hp=el.querySelector("#hPlan"); if(hp) hp.onclick=()=>{ const P=planFor(nm.id); if(P) planSheet(P); };
   const hr=el.querySelector("#hRival"); if(hr) hr.onclick=()=>{ const R=rivalList().find(R=>rivalMatchesFor(R).some(m=>m.id===nm.id)); openRivals(R?R.slug:null); };
@@ -3446,6 +3483,7 @@ function importPack(pack,opts){
   });
   if(pack.semana){ S.claudeImports=S.claudeImports||{}; S.claudeImports[pack.semana]=pack.generado||new Date().toISOString(); }
   save();
+  if(opts.auto&&!(pack.sesiones||[]).length){ const n=(pack.ejercicios||[]).length; toast(`${n} ejercicio${n===1?"":"s"} en la biblioteca`); if(tab==="train") renderTrain(); return "ok"; }
   if(opts.auto){ toast(`Sesiones de la semana del ${weekLbl(pack.semana)} listas en el calendario`); if(tab==="train") renderTrain(); return "ok"; }
   closeModal(); openSessionId=null; renderSessions();
   toast(`${added} ${added===1?"sesión importada":"sesiones importadas"}${skipped?` · ${skipped} sin tocar`:""}`);
