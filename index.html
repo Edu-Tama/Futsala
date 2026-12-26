@@ -846,7 +846,6 @@ async function syncNow(){
 /* Limpiezas puntuales de datos, acordadas con Eduardo. Cada una se aplica una sola vez. */
 function runCleanups(){
   S.limpiezas=S.limpiezas||[];
-  if(S.limpiezas.indexOf("j5-fuera")<0){ const v=S.matches.find(m=>m.finished&&m.date==="2026-12-02"&&/legan/i.test(m.opponent||"")); if(v){ v.homeAway="visitante"; } S.limpiezas.push("j5-fuera"); save(); } // la J5 se jugó en La Cantera
   if(S.limpiezas.indexOf("temporada-2627")<0){ if(/2025.2026/.test(S.season||"")) S.season="Temporada 2026–2027 · 1ª Autonómica"; const l=document.getElementById("seasonLabel"); if(l) l.textContent=S.season; S.limpiezas.push("temporada-2627"); save(); }
   if(S.limpiezas.indexOf("sept-2026")<0){
     // sesiones duplicadas (11 y 23 sept, RPE de relleno) y vacías (2 y 25 sept)
