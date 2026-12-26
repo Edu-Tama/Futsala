@@ -217,7 +217,37 @@
   .sheet .foot{display:flex;gap:8px;margin-top:14px}
 
   .empty{color:var(--muted);font-size:14px;text-align:center;padding:24px 8px}
-  .toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:var(--text);color:#04141f;
+  /* Partido en directo: todo a mano, sin cabecera ni menú */
+  body.vivo header,body.vivo nav{display:none}
+  body.vivo{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+  body.vivo .wrap{padding-top:calc(8px + env(safe-area-inset-top))}
+  .vtop{display:flex;align-items:center;gap:8px;margin-bottom:8px}.vtop b{flex:1;text-align:center;font-size:15px}
+  .vtop .btn{min-width:84px}
+  .vboard{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px}
+  .vmar{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;text-align:center;gap:6px;margin-bottom:10px}
+  .vmar small{display:block;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vmar>div{min-width:0}.vmar .n{font-size:40px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+  .vboard .clock{font-size:42px;line-height:1.1}
+  .vctl{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vctl .btn{min-height:54px;font-size:18px}
+  .vfal{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;background:var(--surface-2);border:2px solid transparent;font-weight:700;font-size:14px;flex-wrap:wrap}
+  .vfal .d{display:flex;gap:4px}.vfal .d i{width:11px;height:11px;border-radius:50%;background:var(--line)}.vfal .d i.on{background:var(--foul)}
+  .vfal.warn{border-color:var(--foul)}.vfal.dbl{border-color:var(--red);color:var(--red)}
+  .vh{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 6px}.vh b{color:var(--club-2)}.vh span{color:var(--muted);font-size:13px}
+  .vgr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .vj{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:66px;padding:4px 2px;border-radius:12px;border:2px solid var(--line);background:var(--surface-2);color:var(--text)}
+  .vj .nm{font-size:13px;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .vj .t{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}.vj small{font-size:11px;color:var(--muted)}
+  .vgr.on .vj{border-color:var(--brand)}.vgr.on .vj.largo{border-color:var(--foul);background:#33270c}.vj.largo .t{color:var(--foul)}
+  .vgr.elige .vj{border-style:dashed;border-color:var(--goal)}
+  .vj.sel{background:var(--goal);border-color:var(--goal);color:#04140a}.vj.sel small{color:#04140a}
+  .vbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+  .vbar>div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  body.vivo .plancard{padding:0;border:0;background:none}body.vivo .plancard .pnow{margin:0 0 6px}
+  .vbar .act{margin:0;min-height:68px;padding:4px 0;font-size:12px;gap:2px}.vbar .act i{font-style:normal;font-size:22px;line-height:1.1}
+  body.vivo .toast{bottom:calc(100px + env(safe-area-inset-bottom))}
+  .vdes{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top));transform:translateX(-50%);width:min(536px,calc(100% - 20px));z-index:30;display:flex;align-items:center;gap:10px;background:var(--text);color:#04141f;border-radius:14px;padding:8px 8px 8px 16px;font-weight:700;box-shadow:0 8px 24px #0008}
+  .vdes span{flex:1}.vdes button{min-height:44px;padding:0 16px;border-radius:10px;background:#0b1220;color:#fff;font-weight:700}
+  .toast{pointer-events:none;position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:var(--text);color:#04141f;
     font-weight:700;padding:10px 16px;border-radius:999px;z-index:80;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.4);opacity:0;transition:opacity .2s, transform .2s}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(-4px)}
   .hr{height:1px;background:var(--line);margin:12px 0;border:0}
@@ -697,7 +727,7 @@ function stateToDocs(s){
   (s.plays||[]).forEach(x=>{ const k=docId("play",x.id); d[k]={id:k,tipo:"play",datos:x}; });
   (s.scouts||[]).forEach(x=>{ const k=docId("scout",x.id); d[k]={id:k,tipo:"scout",datos:x}; });
   Object.keys(s.briefs||{}).forEach(w=>{ const k=docId("brief",w); d[k]={id:k,tipo:"brief",datos:s.briefs[w]}; });
-  d["ajustes"]={id:"ajustes",tipo:"ajustes",datos:{season:s.season,live:s.live,trainTodayCount:s.trainTodayCount,trainSchedule:s.trainSchedule,calOverrides:s.calOverrides,cardLimit:s.cardLimit,draftCall:s.draftCall,videoCats:s.videoCats||{},claudeImports:s.claudeImports||{},ropaDia:s.ropaDia||{},limpiezas:s.limpiezas||[]}};
+  d["ajustes"]={id:"ajustes",tipo:"ajustes",datos:{season:s.season,live:s.live,trainTodayCount:s.trainTodayCount,trainSchedule:s.trainSchedule,calOverrides:s.calOverrides,cardLimit:s.cardLimit,draftCall:s.draftCall,videoCats:s.videoCats||{},claudeImports:s.claudeImports||{},ropaDia:s.ropaDia||{},limpiezas:s.limpiezas||[],turnoAviso:s.turnoAviso==null?7:s.turnoAviso}};
   return d;
 }
 function docsToState(map){
@@ -1012,6 +1042,7 @@ function endHalf(){
   if(m.half===1 && m.elapsed<REG_HALF_SEC*0.75 && !confirm(`El reloj marca ${fmt(m.elapsed)} en esta parte. ¿Seguro que ha terminado?`)) return;
   // cerrar stints abiertos de esta parte al tiempo actual
   m.stints.forEach(st=>{ if(st.half===m.half && st.outSec===null) st.outSec=m.elapsed; });
+  quitaDes();
   if(m.half===1){
     m.half=2; m.elapsed=0; m.running=false;
     // las que están en pista continúan: abrir stints a 0 de la 2ª
@@ -1021,8 +1052,21 @@ function endHalf(){
   save(); renderMatch();
 }
 
+/* Deshacer lo último: foto del partido antes del toque. El reloj nunca vuelve atrás. */
+let _des=null,_desT=null;
+function guardaDes(txt){ const m=S.live; if(!m) return; const {elapsed,running,runBase,runStart,...f}=m; _des={id:m.id,half:m.half,txt,foto:JSON.stringify(f)}; clearTimeout(_desT); _desT=setTimeout(quitaDes,8000); }
+function quitaDes(){ _des=null; clearTimeout(_desT); const e=document.getElementById("vDes"); if(e) e.remove(); }
+function pintaDes(){ const v=document.getElementById("vDes"); if(v) v.remove(); if(!_des||!S.live||tab!=="match") return;
+  const e=document.createElement("div"); e.id="vDes"; e.className="vdes"; e.setAttribute("role","status"); e.innerHTML=`<span>${esc(_des.txt)}</span><button>Deshacer</button>`; e.querySelector("button").onclick=deshacer; document.body.appendChild(e); }
+function deshacer(){ const m=S.live, d=_des; quitaDes(); if(!m||!d||d.id!==m.id||d.half!==m.half) return; Object.assign(m,JSON.parse(d.foto)); selectedIn=null; save(); renderMatch(); }
+/* Tiempo de este turno (en pista) y descansando (banquillo), en la parte actual y con el reloj del partido */
+function tramo(m,pid,enPista){ const L=m.stints.filter(s=>s.pid===pid&&s.half===m.half);
+  if(enPista){ const a=L.find(s=>s.outSec===null); return a?Math.max(0,m.elapsed-a.inSec):0; }
+  return Math.max(0,m.elapsed-L.reduce((x,s)=>Math.max(x,s.outSec||0),0)); }
+function turnoLargo(m,p){ const a=S.turnoAviso==null?7:+S.turnoAviso; return a>0&&!isGK(p)&&tramo(m,p.id,true)>=a*60; }
 function doSub(outId, inId){
   const m=S.live; if(!m) return;
+  guardaDes(`Entra ${playerById(inId).name}, sale ${playerById(outId).name}`);
   m.elapsed=clockNow(m); const t = m.elapsed;
   if(!m.running) toast("Ojo: el reloj está parado");
   const st = m.stints.find(s=>s.pid===outId && s.half===m.half && s.outSec===null);
@@ -1030,11 +1074,12 @@ function doSub(outId, inId){
   m.stints.push({pid:inId, half:m.half, inSec:t, outSec:null});
   m.onCourt = m.onCourt.map(id=>id===outId?inId:id);
   selectedIn=null; save(); renderMatch();
-  toast(playerById(inId).name+" entra · "+fmt(t));
 }
 
 function addEvent(type, pid, assist){
   const m=S.live; if(!m) return;
+  const quien=pid&&playerById(pid)?" de "+playerById(pid).name:"";
+  guardaDes({goal:"Gol"+quien,goal_rival:"Gol rival",foul:`Falta ${m.fouls[m.half]+1}${m.fouls[m.half]+1>FOUL_LIMIT?": doble penalti":" de "+FOUL_LIMIT}`,yellow:"Amarilla"+quien.replace(" de "," a "),red:"Roja"+quien.replace(" de "," a ")}[type]||"Jugada apuntada");
   m.elapsed=clockNow(m);
   m.events.unshift({id:uid(), type, half:m.half, sec:m.elapsed, pid:pid||null, assist:assist||null});
   if(type==="goal"){ m.score.us++; }
@@ -1045,7 +1090,7 @@ function addEvent(type, pid, assist){
 function removeEvent(eid){
   const m=S.live; if(!m) return;
   const idx=m.events.findIndex(e=>e.id===eid); if(idx<0) return;
-  const e=m.events[idx];
+  const e=m.events[idx]; quitaDes();
   if(e.type==="goal") m.score.us=Math.max(0,m.score.us-1);
   if(e.type==="goal_rival") m.score.them=Math.max(0,m.score.them-1);
   if(e.type==="foul") m.fouls[e.half]=Math.max(0,m.fouls[e.half]-1);
@@ -1058,7 +1103,7 @@ function finishMatch(){
   if(m.elapsed<REG_HALF_SEC*0.75 && !confirm(`El reloj de la ${m.half}ª parte marca ${fmt(m.elapsed)}. Si no corrió durante la parte, los minutos no serán fiables. ¿Finalizar igualmente?`)) return;
   m.stints.forEach(st=>{ if(st.outSec===null) st.outSec=m.elapsed; });
   m.finished=true; m.running=false;
-  S.matches.unshift(m); S.live=null; matchView="home";
+  S.matches.unshift(m); S.live=null; quitaDes(); matchView="home";
   save(); tab="season"; renderTabs(); render();
   toast("Partido guardado en la temporada");
 }
@@ -1111,7 +1156,9 @@ function show(tabName){
   document.getElementById("view-train").classList.toggle("hidden", tab!=="train");
   document.getElementById("view-board").classList.toggle("hidden", tab!=="board");
   if(tab==="home") renderHome();
+  modoVivo();
 }
+function modoVivo(){ document.body.classList.toggle("vivo",tab==="match"&&!!S.live); if(tab!=="match"){ const e=document.getElementById("vDes"); if(e) e.remove(); } }
 function renderTabs(){
   document.querySelectorAll("nav button").forEach(b=>{
     b.setAttribute("aria-current", b.dataset.tab===tab ? "true":"false");
@@ -1250,7 +1297,7 @@ function renderHome(){
 /* ---------- PARTIDO ---------- */
 function renderMatch(){
   const el=document.getElementById("view-match");
-  const m=S.live;
+  const m=S.live; modoVivo();
   if(!m){
     if(matchView==="call"){ renderCall(el); return; }
     if(matchView==="quick"){ el.innerHTML = matchSetupHTML(); bindSetup(); return; }
@@ -1258,105 +1305,45 @@ function renderMatch(){
   }
 
   const f=m.fouls[m.half];
-  const foulCls = f>FOUL_LIMIT ? "dbl" : (f===FOUL_LIMIT ? "warn":"");
-  const dpen = f>FOUL_LIMIT ? '<span class="dpen">Doble penalti</span>'
-            : (f===FOUL_LIMIT ? '<span class="dpen" style="color:var(--foul)">Última sin doble</span>':'');
-  let pips=""; for(let i=0;i<6;i++) pips+=`<span class="pip ${i<f?'on':''}"></span>`;
-
+  const foulCls = f>FOUL_LIMIT ? "dbl" : (f>=FOUL_LIMIT-1 ? "warn":"");
   const squadPool = (m.squad && m.squad.length)? S.roster.filter(p=>m.squad.includes(p.id)) : S.roster;
   const bench = squadPool.filter(p=>!m.onCourt.includes(p.id));
+  if(selectedIn && !bench.some(p=>p.id===selectedIn)) selectedIn=null;
+  const nos=`<div><small>Villaverde</small><div class="n">${m.score.us}</div></div>`, riv=`<div><small>${esc(m.opponent)}</small><div class="n">${m.score.them}</div></div>`;
+  const P=planFor(m.id);
+  const ficha=(p,on)=>`<button class="vj${selectedIn===p.id?" sel":""}${on&&turnoLargo(m,p)?" largo":""}" data-vj="${p.id}" data-on="${on?1:0}"><span class="nm">${esc(p.name)}</span><span class="t">${fmt(tramo(m,p.id,on))}</span><small>total ${Math.floor(minutesFor(m,p.id)/60)}'</small></button>`;
   el.innerHTML = `
-    <div class="board">
-      <div class="scoreline">
-        <div class="team"><div class="t">${m.homeAway==="local"?"Villaverde":esc(m.opponent)}</div></div>
-        <div class="num">${m.homeAway==="local"?m.score.us:m.score.them}</div>
-        <div class="sep">·</div>
-        <div class="num">${m.homeAway==="local"?m.score.them:m.score.us}</div>
-        <div class="team"><div class="t">${m.homeAway==="local"?esc(m.opponent):"Villaverde"}</div></div>
-      </div>
-      <div class="clock ${m.running?'run':''}" id="clockEl">${fmt(m.elapsed)}</div>
-      <div class="half">${m.half===1?"1ª parte":"2ª parte"} · tiempo de juego (corre solo)</div>
-      <div class="clock-ctrls">
-        <button class="btn primary bigplay" id="btnClock">${m.running?"⏸ Pausa":"▶ Marcha"}</button>
-        <button class="btn" id="btnHalf">${m.half===1?"Fin 1ª":"🏁 Finalizar"}</button>
-      </div>
-      <div class="fouls ${foulCls}">
-        <span class="lbl">Faltas equipo</span>
-        <div class="pips">${pips}</div>
-        <div>${dpen||'<span class="muted small">'+f+'/5</span>'}</div>
-      </div>
+    <div class="vtop"><button class="btn sm ghost" id="vSalir">‹ Banquillo</button><b>${m.half===1?"1ª parte":"2ª parte"}</b><button class="btn sm ghost" id="vMas">Más</button></div>
+    <div class="vboard">
+      <div class="vmar">${m.homeAway==="local"?nos:riv}<div class="clock ${m.running?'run':''}" id="clockEl">${fmt(m.elapsed)}</div>${m.homeAway==="local"?riv:nos}</div>
+      <div class="vctl"><button class="btn primary" id="btnClock">${m.running?"⏸ Pausa":"▶ Marcha"}</button>
+        <div class="vfal ${foulCls}">${f>FOUL_LIMIT?`Doble penalti · ${f}`:`Faltas <span class="d">${[0,1,2,3,4].map(i=>`<i class="${i<f?"on":""}"></i>`).join("")}</span> ${f}`}</div></div>
     </div>
-
-    ${planCardLiveHTML(m)}
-
-    <div class="card">
-      <h2>En pista${m.onCourt.length<5?` · faltan ${5-m.onCourt.length}`:''}</h2>
-      <div class="court-grid" id="courtGrid"></div>
-      <div class="legend">${selectedIn?`Entra <b>${esc(playerById(selectedIn).name)}</b> — toca a quién sustituye`:`Toca una del banquillo para hacer un cambio`}</div>
-      <h2 style="margin-top:6px">Banquillo</h2>
-      <div class="court-grid" id="benchGrid"></div>
-    </div>
-
-    <div class="card">
-      <h2>Registrar</h2>
-      <div class="action-grid">
-        <button class="act goal" id="aGoal">⚽ Gol<small>nuestra</small></button>
-        <button class="act rival" id="aGoalR">⚽ Gol<small>rival</small></button>
-        <button class="act foul" id="aFoul">✋ Falta<small>de equipo</small></button>
-        <button class="act card" id="aCard">🟨 Tarjeta<small>amarilla / roja</small></button>
-        <button class="act" id="aAbp" style="grid-column:1/-1">🎯 Estrategia<small>jugada de ABP sin gol</small></button>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Sucesos</h2>
-      ${m.events.length? `<ul class="feed">${m.events.map(feedItem).join("")}</ul>`
-        : `<div class="empty">Sin sucesos todavía.</div>`}
-    </div>
-
-    <div class="card">
-      <div class="row">
-        <button class="btn ghost grow" id="btnSummary">Ver resumen</button>
-        <button class="btn primary grow" id="btnFinish">Finalizar y guardar</button>
-      </div>
-    </div>
-  `;
-
-  // pintar jugadoras
-  const cg=el.querySelector("#courtGrid"), bg=el.querySelector("#benchGrid");
-  m.onCourt.forEach(id=>cg.appendChild(chip(playerById(id), m, "court")));
-  bench.forEach(p=>bg.appendChild(chip(p, m, "bench")));
-
+    ${P?`<div class="card plancard" style="margin-bottom:0"><div id="planNow">${planNowHTML(m,P)}</div></div>`:""}
+    <div class="vh"><b>En pista${m.onCourt.length<5?` · faltan ${5-m.onCourt.length}`:""}</b><span>${selectedIn?"toca a quién sustituye":"tiempo de este turno"}</span></div>
+    <div class="vgr on ${selectedIn?"elige":""}">${m.onCourt.map(id=>playerById(id)).filter(Boolean).map(p=>ficha(p,true)).join("")}</div>
+    <div class="vh"><b>Banquillo</b><span>${selectedIn?`entra ${esc(playerById(selectedIn).name)}`:"tiempo descansando"}</span></div>
+    <div class="vgr">${bench.map(p=>ficha(p,false)).join("")}</div>
+    <div class="card" style="margin-top:14px"><h2>Sucesos</h2>${m.events.length? `<ul class="feed">${m.events.map(feedItem).join("")}</ul>` : `<div class="muted small">Aquí irá saliendo lo que apuntes.</div>`}</div>
+    <div class="vbar"><div>
+      <button class="act goal" id="aGoal"><i>⚽</i>Gol</button><button class="act rival" id="aGoalR"><i>🥅</i>Gol rival</button><button class="act foul" id="aFoul"><i>✋</i>Falta</button><button class="act card" id="aCard"><i>🟨</i>Tarjeta</button><button class="act" id="aAbp"><i>🎯</i>Estrategia</button>
+    </div></div>`;
+  el.querySelectorAll("[data-vj]").forEach(b=>b.onclick=()=>{ const id=b.dataset.vj;
+    if(b.dataset.on==="1"){ if(selectedIn) doSub(id,selectedIn); else toast("Toca primero a la que entra"); }
+    else { selectedIn=selectedIn===id?null:id; renderMatch(); } });
+  pintaDes();
   // binds
   el.querySelector("#btnClock").onclick=toggleClock;
-  el.querySelector("#btnHalf").onclick=()=>{ if(m.half===1) endHalf(); else confirmFinish(); };
+  el.querySelector("#vSalir").onclick=()=>{ tab="home"; renderTabs(); };
+  el.querySelector("#vMas").onclick=()=>masVivo(m);
   el.querySelector("#aGoal").onclick=()=>goalFlow();
   el.querySelector("#aGoalR").onclick=()=>{ addEvent("goal_rival"); originPicker(S.live.events[0], ORIG_CON); };
   el.querySelector("#aAbp").onclick=()=>abpFlow();
   el.querySelector("#aFoul").onclick=()=>addEvent("foul");
   el.querySelector("#aCard").onclick=()=>cardFlow();
-  el.querySelector("#btnFinish").onclick=()=>confirmFinish();
-  el.querySelector("#btnSummary").onclick=()=>matchSummarySheet(m);
-  const bp=el.querySelector("#btnPlan"); if(bp) bp.onclick=()=>{ const P=planFor(m.id); if(P) planSheet(P); };
   el.querySelectorAll(".feed .x").forEach(x=>x.onclick=()=>removeEvent(x.dataset.e));
 }
 
-function chip(p, m, where){
-  const d=document.createElement("button");
-  const onc = where==="court";
-  d.className="chip"+(onc?" oncourt":"")+(isGK(p)?" gk":"")+(selectedIn===p.id?" sel-in":"");
-  if(selectedIn && where==="bench" && selectedIn!==p.id) d.classList.add("dim");
-  const mins=minutesFor(m,p.id);
-  d.innerHTML=`<span class="mini">${fmt(mins)}</span><span class="dorsal">#${esc(p.number)}</span><span class="nm">${esc(p.name)}</span>`;
-  d.onclick=()=>{
-    if(where==="bench"){ selectedIn = (selectedIn===p.id?null:p.id); renderMatch(); }
-    else { // court
-      if(selectedIn){ doSub(p.id, selectedIn); }
-      else { /* tocar en pista sin selección: nada / futuro: marcar saliente */ }
-    }
-  };
-  return d;
-}
 
 /* ---- Plan de partido (lo escribe Claude en el buzón: plan:<id del partido>) ---- */
 const MP_LBL={inicio:"Inicio",tras_marcar:"Tras marcar",tras_encajar:"Tras encajar",ganando_final:"Ganando al final",empate_final:"Empate al final",perdiendo_final:"Perdiendo al final",faltas:"Faltas acumuladas",expulsion:"Expulsión"};
@@ -1376,16 +1363,28 @@ function planNowItems(m,P){
   if(over.length) out.push({t:"Minutos", txt:over.map(id=>`${pname(id)} lleva ${Math.floor(minutesFor(m,id)/60)}' (plan ${P.minutos[id]}')`).join(" · ")});
   return out;
 }
+function masVivo(m){
+  const av=S.turnoAviso==null?7:+S.turnoAviso;
+  modal(`<h3>Partido</h3>
+    ${planFor(m.id)?`<button class="btn block" id="mvPlan" style="margin-bottom:8px">Ver el plan completo</button>`:""}
+    <button class="btn block" id="mvRes" style="margin-bottom:8px">Ver el resumen</button>
+    <div class="muted small" style="margin:12px 0 8px">Avisar cuando un turno pase de…</div>
+    <div class="tagrow">${[5,6,7,8,10,0].map(x=>`<button class="tagbtn ${x===av?"on":""}" data-av="${x}">${x?x+" min":"Sin aviso"}</button>`).join("")}</div>
+    <div class="muted small" style="margin:8px 0 16px">Cuenta el reloj del partido, que corre sin parar. Las porteras no avisan.</div>
+    <button class="btn primary block" id="mvFin">${m.half===1?"Terminar la 1ª parte":"Finalizar el partido"}</button>
+    <button class="btn ghost block" id="mvNo" style="margin-top:8px">Seguir</button>`);
+  const q=i=>document.getElementById(i);
+  if(q("mvPlan")) q("mvPlan").onclick=()=>{ closeModal(); planSheet(planFor(m.id)); };
+  q("mvRes").onclick=()=>{ closeModal(); matchSummarySheet(m); };
+  q("mvNo").onclick=closeModal;
+  q("mvFin").onclick=()=>{ closeModal(); if(m.half===1) endHalf(); else confirmFinish(); };
+  document.querySelectorAll("[data-av]").forEach(b=>b.onclick=()=>{ S.turnoAviso=+b.dataset.av; save(); closeModal(); renderMatch(); toast(S.turnoAviso?`Aviso a los ${S.turnoAviso} minutos`:"Sin aviso de turno"); });
+}
 function planNowHTML(m,P){
   const it=planNowItems(m,P);
   return it.length? it.map(x=>`<div class="pnow"><b>${esc(x.t)}</b><span>${esc(x.txt)}</span></div>`).join("") : `<div class="muted small">${esc(P.idea||"")}</div>`;
 }
 function updatePlanNow(){ const el=document.getElementById("planNow"); const m=S.live; if(!el||!m) return; const P=planFor(m.id); if(P) el.innerHTML=planNowHTML(m,P); }
-function planCardLiveHTML(m){
-  const P=planFor(m.id); if(!P) return "";
-  return `<div class="card plancard"><div class="row" style="align-items:center"><h2 class="grow" style="margin:0">📋 Plan · ahora</h2><button class="btn sm ghost" id="btnPlan">Plan completo</button></div>
-    <div id="planNow" style="margin-top:8px">${planNowHTML(m,P)}</div></div>`;
-}
 function planSheet(P){
   const sec=(t,h)=>h?`<div class="psec"><div class="eyebrow">${t}</div>${h}</div>`:"";
   const list=a=>(a&&a.length)?`<ul class="plist">${a.map(x=>`<li>${typeof x==="string"?esc(x):`<b>${esc(x.t||x.cuando||"")}</b> ${esc(x.txt||x.msg||"")}`}</li>`).join("")}</ul>`:"";
@@ -4415,8 +4414,12 @@ function toast(msg){
   clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),1800);
 }
 let _planTick=-1;
+let _turnoTick=-1;
+function pintaTurnos(){ const m=S.live; if(!m) return; document.querySelectorAll("[data-vj]").forEach(b=>{ const p=playerById(b.dataset.vj); if(!p) return; const on=b.dataset.on==="1";
+  b.querySelector(".t").textContent=fmt(tramo(m,p.id,on)); b.querySelector("small").textContent="total "+Math.floor(minutesFor(m,p.id)/60)+"'"; b.classList.toggle("largo",on&&turnoLargo(m,p)); }); }
 function paintClock(){
   const c=document.getElementById("clockEl"); if(c && S.live) c.textContent=fmt(S.live.elapsed);
+  if(S.live){ const k=Math.floor(S.live.elapsed); if(k!==_turnoTick){ _turnoTick=k; pintaTurnos(); } }
   if(S.live){ const k=Math.floor(S.live.elapsed/5); if(k!==_planTick){ _planTick=k; updatePlanNow(); } }
 }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m])); }
