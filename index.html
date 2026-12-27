@@ -698,6 +698,8 @@ function molestiasSheet(){ modal(`<h2 style="margin-top:0">Molestias</h2>${moles
 function jfichaHTML(p,fi){ const J=jficha(p); if(!J||(!J.objetivo&&!J.molestia)) return ""; const o=J.objetivo&&JOBJ[J.objetivo.k], m=J.molestia, tuyo=fi&&fi.objetivo, igual=o&&tuyo&&o[1].test(rvNorm(tuyo));
   return `<div class="card"><h2>Lo que dice ella</h2>${o?`<div class="muted small">Quiere mejorar en</div><div style="font-size:17px;font-weight:800">${esc(o[0])}</div>${tuyo?`<div class="small" style="color:${igual?"var(--goal)":"var(--foul)"}">${igual?"Coincide con el que trabajáis":`Vosotros trabajáis: ${esc(tuyo.toLowerCase())}. Buen tema para hablarlo`}</div>`:""}`:""}${m?`<div class="muted small" style="margin-top:${o?12:0}px">Tiene una molestia desde el ${esc(diaCorto(m.desde))}</div><div style="font-size:17px;font-weight:800">${esc(m.zona)}: ${JGRA[m.g]||""}</div>${m.nota?`<div>«${esc(m.nota)}»</div>`:""}`:""}</div>`; }
 
+/* Color de camiseta de cada portera: el suyo, no el del equipo. Se puede guardar otro en p.color */
+function gkCol(p){ return p&&(p.color||{linar:"#EE6FA8",nuria:"#9AA4B4"}[jugKey(p.name)])||"#EE6FA8"; }
 /* ===== Portada de la app de las jugadoras =====
    Futsala calcula los números y los publica con equipo_publicar (solo con sesión). Cada una lee lo suyo con su código. */
 function ligaJugada(){ return playedMatches().filter(m=>m.comp==="liga").sort((a,b)=>matchWhen(a).localeCompare(matchWhen(b))); }
@@ -722,7 +724,7 @@ function tuLinea(p,m){ if(!m) return null; const g=m.events.filter(e=>e.type==="
   if(g&&a) return `${T[g]||g+" goles"} y ${A[a]||a+" pases de gol"}. Tú.`; if(g) return g===1?"Uno de los goles fue tuyo":`${T[g]||g+" goles"} fueron tuyos`; if(a) return a===1?"Uno de los goles fue pase tuyo":`${(A[a]||a+" pases de gol").replace(/^./,c=>c.toUpperCase())} fueron tuyos`;
   return convocadas(m).has(p.id)?"Y tú estabas allí":null; }
 function portadaDatos(){ const P=S.portada, m=P&&S.matches.find(x=>x.id===P.m), L=ligaJugada(), C=(BZ["clasificacion"]||{}).datos, yo=C&&C.tabla&&C.tabla.find(x=>x.nosotras), pts=L.reduce((a,x)=>a+(x.score.us>x.score.them?3:x.score.us===x.score.them?1:0),0), jug={};
-  S.roster.forEach(p=>jug[jugKey(p.name)]={tu:tuLinea(p,m),yo:suyoDatos(p),gk:isGK(p),rpe:S.sessions.filter(x=>x.date&&!x.suspendida&&+(x.rpe||{})[p.id]).sort((a,b)=>a.date.localeCompare(b.date)).slice(-6).map(x=>[x.date,+x.rpe[p.id]])});
+  S.roster.forEach(p=>jug[jugKey(p.name)]={n:p.number==null||p.number===""?null:p.number,col:isGK(p)?gkCol(p):undefined,tu:tuLinea(p,m),yo:suyoDatos(p),gk:isGK(p),rpe:S.sessions.filter(x=>x.date&&!x.suspendida&&+(x.rpe||{})[p.id]).sort((a,b)=>a.date.localeCompare(b.date)).slice(-6).map(x=>[x.date,+x.rpe[p.id]])});
   return {v:1,historia:P?{t:P.t,r:P.r,ini:P.ini,goles:P.goles,fin:P.fin,foto:P.foto||null}:null,
     meta:S.metas?{puntos:pts,metas:S.metas.p,grada:Object.assign(gradaDatos(),{x:S.metas.gx,n:S.metas.gn})}:null,
     equipo:L.length?{n:(yo?[[yo.pos+"ª","en la liga"]]:[]).concat([[pts,"puntos"],[L.reduce((a,x)=>a+x.score.us,0),"goles"]]),forma:L.slice(-5).map(resDe)}:null, jug}; }
