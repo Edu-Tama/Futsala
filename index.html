@@ -619,7 +619,7 @@ body.vivo .plancard{margin:0 -14px}.pnow{background:#16223A;margin:0!important;p
   <div class="loginbox card">
     <div style="text-align:center;margin-bottom:12px"><img id="loginLogo" class="brandlogo" style="width:56px;height:56px" alt=""></div>
     <h2 style="text-align:center;margin:0">Cuerpo técnico</h2>
-    <p class="muted small" style="text-align:center;margin:4px 0 16px">Futsala Villaverde · acceso del equipo</p>
+    <p class="muted small" style="text-align:center;margin:4px 0 16px">Esto es Villaverde <svg viewBox="0 0 24 22" width="17" height="15" style="vertical-align:-2px" role="img" aria-label="corazón verde"><path fill="#2FA866" d="M12 21.500 2.600 12.200A6.100 6.100 0 0 1 11.200 3.500l.8.8.8-.8a6.100 6.100 0 0 1 8.600 8.700z"/></svg></p>
     <label class="fld"><span>Correo del equipo</span><input id="loginEmail" type="email" autocomplete="username" placeholder="cuerpotecnico@…"></label>
     <label class="fld"><span>Contraseña</span><input id="loginPass" type="password" autocomplete="current-password"></label>
     <div id="loginErr" class="small" style="color:var(--red);min-height:18px;margin:2px 0 4px"></div>
@@ -827,6 +827,7 @@ function historiaDe(m){ const E=m.events.map((e,i)=>({e,i})).filter(x=>x.e.type=
   const ok=u===m.score.us&&t===m.score.them, rem=ok&&pk>=0&&m.score.us>=m.score.them&&!E.slice(pk+1).some(e=>e.type==="goal_rival"), N=E.filter(e=>e.type==="goal"), nm=N.map(e=>e.pid?pname(e.pid):"Gol"), W=m.score.us-m.score.them;
   const n=rem?m.score.us-pu:W>0?Math.min(4,nm.length):0, d=parseYmd(m.date).toLocaleDateString("es-ES",{weekday:"long"}), F=W>=0&&n?{ini:[m.score.us-n,m.score.them],goles:nm.slice(-n)}:{ini:[m.score.us,m.score.them],goles:[]};
   const f=rem&&W>0?[["¿Os acordáis del "+d+"?","Nunca nos deis por perdidas"],["Cuando ya nadie lo veía","Lo visteis vosotras"],["Esto no se entrena","Se lleva dentro"]]:W>0?[["Qué bien lo pasasteis","Y eso se nota en la pista"],["Así, sí","Todas a una"],["Vaya "+d,"A por la siguiente"]]:W===0?[["No fue suerte","Fue no rendirse"],["Un punto peleado","De los que luego cuentan"]]:[["De esta también salimos","Juntas"],["Perder duele","Porque os importa"],["Lo bueno de este equipo","Que siempre vuelve"]];
+  f.push([W>0?"Lo hicisteis juntas":W===0?"Hasta el final":"En las buenas y en las malas","Esto es Villaverde"]); // la frase del equipo, siempre a mano
   return Object.assign({m:m.id,r:rivalCorto(m),frases:f},F); }
 let FT=null;
 function portadaSheet(){ const m=ultimoJugado(); if(!m){ toast("Aún no hay partidos"); return; } const mismo=S.portada&&S.portada.m===m.id, H=historiaDe(m), P=mismo?S.portada:null; FT=null;
@@ -1952,7 +1953,7 @@ function shareCall(){
   const txt=`📋 Convocatoria ${d.homeAway==="visitante"?"@":"vs"} ${d.opponent||"rival"}\n\n`+
     `▶ Cinco inicial:\n${titulares.length?titulares.join("\n"):"—"}\n\n`+
     `🔁 Suplentes:\n${supl.length?supl.join("\n"):"—"}\n\n`+
-    `❌ No convocadas:\n${fuera.length?fuera.join("\n"):"—"}`;
+    `❌ No convocadas:\n${fuera.length?fuera.join("\n"):"—"}\n\nEsto es Villaverde 💚`;
   modal(`<h3>Compartir convocatoria</h3>
     <textarea id="callTxt" style="min-height:220px;font-size:13px">${esc(txt)}</textarea>
     <div class="foot"><button class="btn ghost grow" id="callClose">Cerrar</button><button class="btn primary grow" id="callCopy">Copiar texto</button></div>`);
