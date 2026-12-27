@@ -812,6 +812,8 @@ function directoVale(m){ return !!m&&!m.sinDirecto&&m.date===ymd(new Date())&&(m
 function directo(latido){ const m=S.live;
   if(!directoVale(m)){ if(dirId&&(!m||m.id===dirId)){ dirId=dirK=null; dirPon({off:true}); } return; }
   const d=directoDatos(m), k=JSON.stringify(Object.assign({},d,{s:d.run?0:d.s})); dirId=m.id; if(k===dirK&&!latido) return; dirK=k; dirPon(d); }
+/* Al abrir: si el último directo es de un partido que ya no existe (borrado aquí o en otro móvil), a ellas se les quita */
+function directoRepasa(){ const d=((BZ["directo"]||{}).datos)||{}; if(!d.id||d.off||dirPend||S.live&&S.live.id===d.id||S.matches.some(m=>m.id===d.id)) return; BZ["directo"].datos={off:true}; dirPon({off:true}); }
 /* Si borras un partido que ya salió en directo, a ellas también se les quita */
 function directoBorra(id){ if(localStorage.getItem("fsv_dirU")===id){ localStorage.removeItem("fsv_dirU"); dirPon({off:true}); } }
 function directoFin(m){ if(!m||m.sinDirecto||(dirId!==m.id&&m.date!==ymd(new Date()))) return; dirId=dirK=null; try{ localStorage.setItem("fsv_dirU",m.id); }catch(e){} dirPon(directoDatos(m,true)); }
@@ -1104,7 +1106,7 @@ async function syncNow(){
     setSync("ok");
   }catch(e){ setSync("error"); }
   syncBusy=false;
-  if(syncState==="ok"){ const n0=(S.limpiezas||[]).length; runCleanups(); const nr=aplicarRespuestas(); mandaPortada(); if(((S.limpiezas||[]).length!==n0||nr) && !document.querySelector(".sheet")) render(); maybeAutoImport(); }
+  if(syncState==="ok"){ const n0=(S.limpiezas||[]).length; runCleanups(); const nr=aplicarRespuestas(); mandaPortada(); directoRepasa(); if(((S.limpiezas||[]).length!==n0||nr) && !document.querySelector(".sheet")) render(); maybeAutoImport(); }
 }
 /* Limpiezas puntuales de datos, acordadas con Eduardo. Cada una se aplica una sola vez. */
 function runCleanups(){
