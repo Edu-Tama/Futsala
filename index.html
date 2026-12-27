@@ -568,6 +568,13 @@ body.vivo .plancard{margin:0 -14px}.pnow{background:#16223A;margin:0!important;p
 @media (prefers-reduced-motion:reduce){.vpista.elige .vj.pi .do{animation:none}}
 .vfal{flex-wrap:nowrap!important;white-space:nowrap;gap:7px!important}@media (max-width:380px){.vfal .d i{width:14px}.act{font-size:12px!important}}
 .item .inm>.row:first-child{padding-left:30px}.item .inm>.row b{padding-left:0}.item .ih{margin-left:0}
+/* La sesión se rehace */
+.rhb{display:block;width:100%;text-align:left;background:#1257D6;color:#fff;border:0;padding:13px 14px;margin:0 0 12px;font:inherit}.rhb b{display:block;font:800 25px/1.1 var(--disp)}.rhb span{display:block;font-size:16px;margin:3px 0 6px}.rhb em{font-style:normal;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.home-hero.con~.rhb{margin-left:-14px;margin-right:-14px;width:calc(100% + 28px)}
+.rhh{background:#1257D6;margin:-16px -16px 14px;padding:18px 16px 14px}.rhh h3{margin:0;font-size:34px}.rhh p{margin:4px 0 0;font-size:16px}.rhi{font-size:17px;line-height:1.4;margin:0 0 6px}.sheet h4{font:800 23px var(--disp);color:var(--club-2);margin:18px 0 8px}
+.rhc{background:var(--surface-2);padding:12px;margin-bottom:5px}.rhc>b{font-size:17px;display:block}.rhc s{display:block;color:var(--muted);font-size:15px;margin-top:4px}.rhc p{margin:4px 0 0;font-size:16px;font-weight:600;color:#fff}.rhc small{display:block;font-size:15px;color:#C3CFE0;margin-top:4px}.rhc .btn{margin-top:10px}
+.rhq{display:flex;gap:5px;margin-top:8px}.rhq div{flex:1;background:var(--surface);padding:0 0 9px;text-align:center;font-size:16px;line-height:1.5}.rhq i{display:block;font:800 18px/30px var(--disp);color:#0B1220;margin-bottom:6px}
+.rho{display:block;width:100%;text-align:left;background:var(--surface-2);border:0;color:var(--club-2);font:700 15px var(--sans);padding:12px;margin-bottom:5px}.rho span{display:block;color:#fff;font-size:16px;font-weight:500;margin-top:3px}
 </style>
 </head>
 <body>
@@ -923,7 +930,7 @@ function aplicarRespuestas(){
       const s=sessionForDate(ds), B=(S.briefs||{})[mondayStr(parseYmd(ds))], at=B&&B.asistencia&&B.asistencia[ds];
       if(!s&&!at) return;
       const pon=L=>{ const i=L.indexOf(p.id); if(a.v==="no"&&i<0) L.push(p.id); if(a.v==="si"&&i>=0&&p.status!=="lesionada"&&p.status!=="baja") L.splice(i,1); };
-      if(s&&!s.suspendida){ s.absent=s.absent||[]; pon(s.absent); }
+      if(s&&!s.suspendida){ s.absent=s.absent||[]; const an=presIds(s), k0=an.length; pon(s.absent); if(presIds(s).length!==k0) rhMarca(s,an); }
       if(at){ at.fuera=at.fuera||[]; pon(at.fuera); if(a.v==="no") at.reducida=(at.reducida||[]).filter(z=>z!==p.id);
         if(B.resumen&&B.resumen[ds]){ const q=attSummary(B,ds); B.resumen[ds]={total:q.total,porteras:q.porteras,reducida:q.reducida.map(z=>z.pos||"jugadora")}; } }
       T[k]=a.t; n++; });
@@ -1566,7 +1573,7 @@ function renderHome(){
 
   el.innerHTML=`
     <div class="home-hero${fotoB()?" con":""}">${fotoB()?`<img src="${fotoB()}" alt="La foto de la portada de las jugadoras">`:""}<div class="row" style="align-items:flex-end"><div class="grow"><div class="hi">${saludo}</div><div class="sub">${esc(fecha)}</div></div>${authToken?`<button class="btn sm ghost" id="hLogout" style="opacity:.65;font-size:12px">Salir</button>`:""}</div></div>
-    ${susp}${foco?FOCO[foco]():""}
+    ${susp}${foco?FOCO[foco]():""}${nd&&sesDe(nd)?rhAviso(sessionForDate(nd)):""}
     <div class="card hfilas">${F.join("")}</div>
     ${equipo}`;
 
@@ -1577,7 +1584,7 @@ function renderHome(){
   q("#hRival",()=>homeRival(nm)); q("#hBrief",()=>openBrief(w)); q("#hBriefImp",()=>prepModal()); q("#hDec",abreDec);
   q("#hLogout",()=>{ if(confirm("¿Cerrar sesión en este dispositivo? Los datos siguen en la nube; para volver a sincronizar tendrás que iniciar sesión de nuevo.")) cloudLogout(); });
   q("#hCfg",()=>{ openSessionId=null; trainTab="sessions"; tab="train"; renderTabs(); renderTrain(); calConfig(); });
-  q("#hPrep",()=>homeOpenSession(nd));
+  q("#hPrep",()=>homeOpenSession(nd)); rhBind(el,()=>renderHome());
   q("#hEquipo",()=>{ openPlayerId=null; tab="roster"; renderTabs(); renderRoster(); });
   el.querySelectorAll("[data-hf]").forEach(b=>b.onclick=()=>ac[b.dataset.hf]());
   el.querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>{ openPlayerId=b.dataset.pl; rosterEdit=false; tab="roster"; renderTabs(); renderRoster(); });
@@ -2892,7 +2899,84 @@ function adaptFor(ex,n){
   if(!ex||!Array.isArray(ex.porN)||n==null||isNaN(n)) return null;
   return ex.porN.find(a=>{ const r=parsePlayers(a.rango); return r && n>=r.min && n<=r.max; })||null;
 }
-function adaptHTML(ex,n){ const a=adaptFor(ex,n); return a?`<div class="adapt">Con ${n}: ${esc(a.txt)}</div>`:""; }
+/* Cómo se hace la tarea hoy: lo que escribiste tú, o la variante del ejercicio para las que vienen (o para las que venían, si la dejaste como estaba) */
+function varTxt(it,ex,n){ if(it&&it.variante) return it.variante; return varPara(ex,n); }
+function adaptHTML(ex,n,it,s){ const m=s&&s.nFijo||n, t=varTxt(it,ex,m); return t?`<div class="adapt">${it&&it.variante?"Hoy":"Con "+m+" de campo"}: ${esc(t)}</div>`:""; }
+
+/* ===== La sesión se rehace sola =====
+   Al cambiar quién viene a un entreno ya preparado se guarda para quiénes estaba hecho (s.rehacer.de).
+   Con eso se propone qué cambia. No se aplica nada hasta que lo aceptas. */
+/* Las variantes (porN) cuentan jugadoras de campo: las porteras van aparte */
+function presCampo(s){ return S.roster.filter(p=>(s.absent||[]).indexOf(p.id)<0&&!isGK(p)).length; }
+/* En las notas de la semana, el trozo «con 7 y 2 porteras: …» dice cómo se hace la tarea ese día */
+const RH_NOTA=/^con (\d{1,2})(?: y (?:\d|una|dos) porteras?)?: *(.+)$/i;
+function notaComo(it){ const x=String(it.note||"").split(" · ").map(t=>t.trim().match(RH_NOTA)).find(Boolean); return x?{n:+x[1],t:x[2]}:null; }
+function notaPon(it,n,t){ it.note=String(it.note||"").split(" · ").map(z=>RH_NOTA.test(z.trim())?`con ${n}: ${t.charAt(0).toLowerCase()+t.slice(1).replace(/\.$/,"")}`:z).join(" · "); }
+/* Variante para n de campo. Si el texto trae su propio caso («con 6, 3 contra P+3»), ese manda; si habla de una séptima y no la hay, sobra */
+const RH_ORD={sexta:6,"séptima":7,octava:8,novena:9,"décima":10};
+function varPara(ex,n){ const a=adaptFor(ex,n); if(!a) return ""; const m=a.txt.match(new RegExp("con "+n+", ([^).;]+)","i")); if(m&&/\dx\d|\d contra/.test(m[1])) return m[1].trim().replace(/^./,c=>c.toUpperCase())+".";
+  return a.txt.replace(/ y la (sexta|séptima|octava|novena|décima)\b[^.;]*/gi,(z,o)=>RH_ORD[o.toLowerCase()]>n?"":z); }
+/* Cuántas de campo pide un texto: «4x3» son 7, «dos campos 2x2» son 8. Null si no se sabe */
+function pideDe(t){ const x=String(t||"").replace(/\(.*?\)/g,"").split(/[.;]/)[0]; let n=0; x.split(/ y otr[oa] | y una? /i).forEach(q=>{ const v=(q.match(/\d *x *\d/g)||[]).map(z=>+z[0]+ +z[z.length-1]), c=q.match(/(\d)(?: en [\d-]+)? contra (?:P\+)?(\d)/i); let k=v.length?Math.max(...v):c?+c[1]+ +c[2]+(/sacadora \+/i.test(q)?1:0):0; if(/dos (campos|estaciones|grupos)/i.test(q)) k*=2; n+=k; }); return n||null; }
+const mayus=t=>String(t).replace(/^./,c=>c.toUpperCase());
+function presIds(s){ return S.roster.filter(p=>(s.absent||[]).indexOf(p.id)<0).map(p=>p.id); }
+function rhMarca(s,antes){
+  if(!s||s.suspendida||!s.date||s.date<ymd(new Date())||!sessionCount(s)) return;
+  const ah=presIds(s); if(!s.rehacer) s.rehacer={de:antes,n:s.nFijo||antes.map(playerById).filter(p=>p&&!isGK(p)).length};
+  const de=s.rehacer.de; if(de.length===ah.length&&de.every(x=>ah.indexOf(x)>=0)) delete s.rehacer;
+}
+/* Quita a las que faltan, mete a las que vuelven y, si queda descompensado, mueve a quien haga falta. Lo demás no se toca */
+function rhEquipos(T,ids,nuevas){
+  const L=T.map(t=>({color:t.color,hex:t.hex,ids:(t.ids||[]).filter(x=>ids.indexOf(x)>=0)})), dentro=[].concat(...L.map(t=>t.ids));
+  const menor=()=>L.reduce((a,b)=>b.ids.length<a.ids.length?b:a), mayor=()=>L.reduce((a,b)=>b.ids.length>a.ids.length?b:a);
+  nuevas.filter(x=>dentro.indexOf(x)<0).forEach(x=>menor().ids.push(x));
+  for(let k=0;k<12&&mayor().ids.length-menor().ids.length>1;k++){ const a=mayor(), b=menor(), c=a.ids.filter(x=>!isGK(playerById(x)||{})); if(!c.length) break; const q=c[c.length-1]; a.ids.splice(a.ids.indexOf(q),1); b.ids.push(q); }
+  return L.filter(t=>t.ids.length);
+}
+function rhPlan(s){
+  const R=s&&s.rehacer; if(!R||s.suspendida||s.date<ymd(new Date())) return null;
+  const ah=presIds(s), P=ids=>ids.map(playerById).filter(Boolean), gk=ids=>P(ids).filter(isGK).length;
+  const o={salen:P(R.de.filter(x=>ah.indexOf(x)<0)),entran:P(ah.filter(x=>R.de.indexOf(x)<0)),n0:R.n,n1:presCampo(s),gk0:gk(R.de),gk1:gk(ah),total:0,cambios:[],ver:[],equipos:[]};
+  (s.blocks||[]).forEach(b=>b.items.forEach(it=>{ const ex=S.exercises.find(e=>e.id===it.exerciseId); if(!ex) return; o.total++;
+    if(it.teams&&it.teams.length){ const t=rhEquipos(it.teams,ah,o.entran.map(p=>p.id)), k=x=>JSON.stringify(x.map(y=>y.ids)); if(k(t)!==k(it.teams)) o.equipos.push({it,ex,teams:t}); }
+    if(b.paralelo||/porter/i.test(ex.category||"")){ if(o.gk1!==o.gk0) o.ver.push({it,ex,por:o.gk1===0?"No viene ninguna portera":o.gk1===1?"Solo viene una portera":`Vienen ${o.gk1} porteras`}); return; }
+    if(o.n1===o.n0) return;
+    const no=notaComo(it), de=it.variante||(no?no.t:varPara(ex,o.n0)), a=varPara(ex,o.n1), pd=pideDe(a), f=fitsCount(ex.players,o.n1);
+    if(a&&pd>o.n1) o.ver.push({it,ex,de,por:`Su variante pide ${pd} de campo`});
+    else if(a){ if(rvNorm(a)!==rvNorm(de)) o.cambios.push({it,ex,de,a}); }
+    else if(it.variante||no||(ex.porN||[]).length) o.ver.push({it,ex,de,por:`No tiene variante escrita para ${o.n1}`});
+    else if(f&&f.k!=="ok") o.ver.push({it,ex,por:`Está pensada para ${ex.players}`}); }));
+  return o.cambios.length||o.ver.length||o.equipos.length?o:null;
+}
+const juntaY=L=>L.length<2?L.join(""):L.slice(0,-1).join(", ")+" y "+L[L.length-1];
+function rhTitulo(o){ const n=L=>juntaY(L.map(p=>p.name)), a=o.salen.length?`${n(o.salen)} no ${o.salen.length>1?"vienen":"viene"}`:"", b=o.entran.length?`${a?"sí":"Al final"} ${o.entran.length>1?"vienen":"viene"} ${n(o.entran)}`:""; return a&&b?`${a}, ${b}`:a||b; }
+const nTar=n=>n===1?"una tarea":`${n} tareas`;
+function rhResumen(o){ const L=[]; if(o.cambios.length) L.push(`${o.cambios.length===1?"Cambia":"Cambian"} ${nTar(o.cambios.length)}`); if(o.equipos.length) L.push(L.length?"los equipos":"Cambian los equipos"); let t=juntaY(L); if(o.ver.length) t+=`${t?". ":""}${o.ver.length===1?"Hay una":"Hay "+o.ver.length} para que ${o.ver.length===1?"la":"las"} mires tú`; return t+"."; }
+function rhAviso(s){ const o=rhPlan(s); return o?`<button class="rhb" data-rh="${s.id}"><b>${esc(rhTitulo(o))}</b><span>${esc(rhResumen(o))}</span><em>Ver la propuesta</em></button>`:""; }
+function rhBind(el,fin){ el.querySelectorAll("[data-rh]").forEach(b=>b.onclick=()=>rhSheet(S.sessions.find(x=>x.id===b.dataset.rh),fin)); }
+function rhSheet(s,fin,E){
+  const o=s&&rhPlan(s); if(!o) return; E=E||{};
+  const mot=o.salen.map(p=>motivoDe(p,s.date)?`${o.salen.length>1?p.name+": ":""}${motivoDe(p,s.date)}`:"").filter(Boolean).join(". "), pl=(n,a,b)=>`${n} ${n===1?a:b}`;
+  const fila=(x,cu)=>`<div class="rhc"><b>${esc(x.ex.name)}</b>${E[x.it.id]!=null?`${x.de?`<s>${esc(mayus(x.de))}</s>`:""}<p>${esc(E[x.it.id])}</p>`:cu}<button class="btn sm ghost" data-rhe="${x.it.id}">${x.a||E[x.it.id]!=null?"Cambiar":"Escribir cómo se hace"}</button></div>`;
+  modal(`<div class="rhh"><h3>${esc(rhTitulo(o))}</h3>${mot?`<p>${esc(mot)}</p>`:""}</div>
+    <p class="rhi">${o.n1+o.gk1===1?"Viene":"Vienen"} ${o.n1+o.gk1}: ${o.n1} de campo y ${o.gk1?pl(o.gk1,"portera","porteras").replace(/^1 /,"una "):"ninguna portera"}. ${o.ver.length>4&&!o.cambios.length?"<b>Casi nada encaja con tan pocas: quizá te salga mejor otra sesión.</b> ":""} ${o.cambios.length?`<b>${o.cambios.length===1?"Cambia":"Cambian"} ${nTar(o.cambios.length)} de ${o.total}.</b> `:""}Los minutos, igual.</p>
+    ${o.cambios.length?`<h4>Lo que cambia</h4>${o.cambios.map(x=>fila(x,`${x.de?`<s>${esc(mayus(x.de))}</s>`:""}<p>${esc(x.a)}</p>`)).join("")}`:""}
+    ${o.ver.length?`<h4>Mira tú ${o.ver.length===1?"esta":"estas"}</h4>${o.ver.map(x=>fila(x,`<small>${esc(x.por)}.${x.de?` Era: ${esc(x.de.replace(/\.$/,""))}`:""}</small>`)).join("")}`:""}
+    ${o.equipos.length?`<h4>Equipos nuevos</h4>${o.equipos.map(x=>`<div class="rhc"><b>${esc(x.ex.name)}</b><div class="rhq">${x.teams.map(t=>`<div><i style="background:${esc(t.hex)}">${esc(t.color.replace(/ \(camiseta\)/,""))}</i>${t.ids.map(id=>esc((playerById(id)||{}).name||"")).join("<br>")}</div>`).join("")}</div></div>`).join("")}`:""}
+    <button class="btn primary block" id="rhSi" style="margin-top:14px">Usar la sesión nueva</button>
+    <div class="row" style="gap:6px;margin-top:6px"><button class="btn ghost grow" id="rhNo">Dejarla como estaba</button><button class="btn ghost grow" id="rhLuego">Ahora no</button></div>`);
+  const acaba=t=>{ delete s.rehacer; save(); closeModal(); fin&&fin(); toast(t); }, q=id=>document.getElementById(id);
+  q("rhLuego").onclick=closeModal;
+  q("rhSi").onclick=()=>{ delete s.nFijo; o.cambios.forEach(x=>{ delete x.it.variante; }); [...o.cambios,...o.ver].forEach(x=>{ const t=E[x.it.id]!=null?E[x.it.id]:x.a; if(!t) return; if(t!==x.a) x.it.variante=t; if(notaComo(x.it)) notaPon(x.it,o.n1,t); }); o.equipos.forEach(x=>{ x.it.teams=x.teams; }); acaba("Sesión cambiada"); };
+  /* Como estaba: las variantes se quedan en las de antes; de los equipos solo sale quien no viene */
+  q("rhNo").onclick=()=>{ s.nFijo=o.n0; const ah=presIds(s); o.equipos.forEach(x=>{ x.it.teams=x.it.teams.map(t=>Object.assign({},t,{ids:t.ids.filter(i=>ah.indexOf(i)>=0)})).filter(t=>t.ids.length); }); acaba("La sesión se queda como estaba"); };
+  document.querySelectorAll("[data-rhe]").forEach(b=>b.onclick=()=>{ const x=[...o.cambios,...o.ver].find(z=>z.it.id===b.dataset.rhe), ya=E[x.it.id]!=null?E[x.it.id]:x.a||"";
+    modal(`<h3>${esc(x.ex.name)}</h3><p class="rhi">Cómo se hace con ${o.n1} de campo.</p>${[...new Set([x.a,x.de].filter(Boolean))].map(t=>`<button class="rho" data-rho="${esc(t)}">${t===x.a?"La propuesta":"Como estaba"}<span>${esc(mayus(t))}</span></button>`).join("")}
+      <label class="fld" style="margin-top:10px"><span>O escríbelo tú</span><textarea id="rhT" rows="3" maxlength="300">${esc(ya)}</textarea></label>
+      <div class="foot"><button class="btn ghost grow" id="rhV">Volver</button><button class="btn primary grow" id="rhG">Guardar</button></div>`);
+    const v=t=>{ if(t!=null){ t=t.trim(); if(!t||t===x.a) delete E[x.it.id]; else E[x.it.id]=t; } rhSheet(s,fin,E); };
+    document.querySelectorAll("[data-rho]").forEach(z=>z.onclick=()=>v(z.dataset.rho)); q("rhV").onclick=()=>v(null); q("rhG").onclick=()=>v(q("rhT").value); });
+}
 
 function renderTrain(){
   const el=document.getElementById("view-train");
@@ -3801,7 +3885,7 @@ function duplicateSession(id){
   const s=S.sessions.find(x=>x.id===id); if(!s) return;
   const copy=JSON.parse(JSON.stringify(s));
   copy.id=uid(); copy.date=new Date().toISOString().slice(0,10);
-  copy.title=(s.title||"Sesión")+" (copia)"; copy.notes=""; copy.absent=[];
+  copy.title=(s.title||"Sesión")+" (copia)"; copy.notes=""; copy.absent=[]; delete copy.rehacer; delete copy.nFijo;
   copy.blocks.forEach(b=>{ b.id=uid(); b.items.forEach(i=>i.id=uid()); });
   S.sessions.push(copy); save(); openSessionId=copy.id; renderSessions(); toast("Sesión duplicada");
 }
@@ -3910,6 +3994,7 @@ function renderSessionEditor(body){
         <button class="btn sm ghost grow" id="attAll">Vienen todas</button>
       </div>
     </div>
+    ${rhAviso(s)}
 
     ${(()=>{ const B=(S.briefs||{})[mondayStr(new Date(s.date+"T00:00"))]; const r=B&&B.asistencia&&B.asistencia[s.date]&&B.asistencia[s.date].reducida||[]; const n=r.map(id=>playerById(id)).filter(Boolean).map(p=>p.name); return n.length?`<div class="redline">↓ Carga reducida: ${esc(n.join(", "))}</div>`:""; })()}
     <div class="totbar">${totbarHTML(s)}</div>
@@ -3923,6 +4008,7 @@ ${SU?"":`    <div class="card"><h2>RPE · esfuerzo 1-10</h2>
     ${!SU?`<button class="btn ghost block danger" id="seSusp" style="margin-top:10px">Suspender este entreno</button>`:""}
     ${isPattern&&!SU?`<button class="btn ghost block" id="seCancelDay" style="margin-top:6px">No hay entreno este día (festivo, descanso…)</button>`:""}`;
 
+  rhBind(body,()=>renderSessionEditor(body));
   body.querySelector("#seBack").onclick=()=>{ sessionCtxCount=null; openSessionId=null; renderSessions(); };
   body.querySelector("#seDup").onclick=()=>duplicateSession(s.id);
   body.querySelector("#seDel").onclick=()=>{ if(confirm("¿Eliminar esta sesión?")){ S.sessions=S.sessions.filter(x=>x.id!==s.id); save(); sessionCtxCount=null; openSessionId=null; renderSessions(); } };
@@ -3951,13 +4037,13 @@ ${SU?"":`    <div class="card"><h2>RPE · esfuerzo 1-10</h2>
     const b=document.createElement("button");
     b.className="att"+(out?" out":""); b.textContent="#"+r.number+" "+r.name;
     b.onclick=()=>{
-      const i=s.absent.indexOf(r.id);
+      const i=s.absent.indexOf(r.id), an=presIds(s);
       if(i>=0) s.absent.splice(i,1); else s.absent.push(r.id);
-      save(); renderSessionEditor(body);
+      rhMarca(s,an); save(); renderSessionEditor(body);
     };
     att.appendChild(b);
   });
-  body.querySelector("#attAll").onclick=()=>{ s.absent=[]; save(); renderSessionEditor(body); };
+  body.querySelector("#attAll").onclick=()=>{ const an=presIds(s); s.absent=[]; rhMarca(s,an); save(); renderSessionEditor(body); };
 
   // RPE (solo presentes)
   const rl=body.querySelector("#rpeList");
@@ -3992,7 +4078,7 @@ ${SU?"":`    <div class="card"><h2>RPE · esfuerzo 1-10</h2>
             ${ex&&ex.objective?`<div class="iobj">${esc(ex.objective)}</div>`:""}
             ${illusHTML(ex,300)}
             ${ex&&(ex.desc||ex.material)?`<details class="idesc"><summary>Desarrollo</summary>${ex.desc?`<div class="idtxt">${esc(ex.desc)}</div>`:""}${ex.material?`<div class="muted small" style="margin-top:4px"><b>Material:</b> ${esc(ex.material)}</div>`:""}</details>`:""}
-            ${ex?adaptHTML(ex,sessionCtxCount):""}
+            ${ex?adaptHTML(ex,presCampo(s),it,s):""}
             <input class="inote" value="${esc(it.note||'')}" data-note="${it.id}" placeholder="ajuste / nota (opcional)">
             <button class="btn sm ghost teambtn" data-teams="${bl.id}|${it.id}">${it.teams&&it.teams.length?"Equipos":"Hacer equipos"}</button>
             ${teamsSummaryHTML(it)}</div>
@@ -4058,7 +4144,7 @@ function sessionView(s){
             ${ex.objective?`<div class="muted small" style="margin-top:2px">${esc(ex.objective)}</div>`:""}
             ${illusHTML(ex,560,"ilus big")}
             ${ex.desc?`<div class="small" style="margin-top:4px;white-space:pre-wrap">${esc(ex.desc)}</div>`:""}
-            ${adaptHTML(ex,nPres)}
+            ${adaptHTML(ex,presCampo(s),it,s)}
             ${ex.material?`<div class="muted small" style="margin-top:4px">${esc(ex.material)}</div>`:""}
             ${(ex.boardId && S.plays.find(pl=>pl.id===ex.boardId))?`<button class="btn sm ghost" data-play="${ex.boardId}" style="margin-top:6px">Ver jugada</button>`:""}
             ${it.note?`<div class="small" style="margin-top:4px;color:var(--brand)">✎ ${esc(it.note)}</div>`:""}
@@ -4089,7 +4175,7 @@ function printSession(s){
           ${ex.ilus?`<div class="pextra"><img src="${illusDataURL(ex.ilus,520)}" style="width:260px;border-radius:6px"></div>`:""}
           ${ex.desc?`<div class="pd">${esc(ex.desc)}</div>`:""}
           ${ex.material?`<div class="pextra"><b>Material:</b> ${esc(ex.material)}</div>`:""}
-          ${(()=>{ const n=presentCount(s), a=adaptFor(ex,n); return a?`<div class="pextra"><b>Con ${n}:</b> ${esc(a.txt)}</div>`:""; })()}
+          ${(()=>{ const n=s.nFijo||presCampo(s), t=varTxt(it,ex,n); return t?`<div class="pextra"><b>${it.variante?"Hoy":"Con "+n+" de campo"}:</b> ${esc(t)}</div>`:""; })()}
           ${it.note?`<div class="pextra"><b>Nota:</b> ${esc(it.note)}</div>`:""}
           ${it.teams&&it.teams.length?`<div class="pextra"><b>Equipos:</b> ${it.teams.map(t=>esc(t.color)+" ("+t.ids.map(id=>{const p=playerById(id);return p?("#"+p.number):"";}).filter(Boolean).join(", ")+")").join(" · ")}</div>`:""}
         </div>`;}).join("")}
