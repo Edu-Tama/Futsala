@@ -812,7 +812,9 @@ function directoVale(m){ return !!m&&!m.sinDirecto&&m.date===ymd(new Date())&&(m
 function directo(latido){ const m=S.live;
   if(!directoVale(m)){ if(dirId&&(!m||m.id===dirId)){ dirId=dirK=null; dirPon({off:true}); } return; }
   const d=directoDatos(m), k=JSON.stringify(Object.assign({},d,{s:d.run?0:d.s})); dirId=m.id; if(k===dirK&&!latido) return; dirK=k; dirPon(d); }
-function directoFin(m){ if(!m||m.sinDirecto||(dirId!==m.id&&m.date!==ymd(new Date()))) return; dirId=dirK=null; dirPon(directoDatos(m,true)); }
+/* Si borras un partido que ya salió en directo, a ellas también se les quita */
+function directoBorra(id){ if(localStorage.getItem("fsv_dirU")===id){ localStorage.removeItem("fsv_dirU"); dirPon({off:true}); } }
+function directoFin(m){ if(!m||m.sinDirecto||(dirId!==m.id&&m.date!==ymd(new Date()))) return; dirId=dirK=null; try{ localStorage.setItem("fsv_dirU",m.id); }catch(e){} dirPon(directoDatos(m,true)); }
 function dirPon(d){ dirPend=d; try{ localStorage.setItem("fsv_dir",JSON.stringify(d)); }catch(e){} dirManda(); }
 async function dirManda(){ if(dirBusy||!dirPend||!authToken) return; dirBusy=true; let d=dirPend; dirPend=null; if(S.live&&d.id===S.live.id&&d.p!=="fin") d=directoDatos(S.live); let ok=false; try{ ok=await equipoPublica("directo",d); }catch(e){} dirBusy=false;
   if(ok){ dirT=Date.now(); if(dirPend) dirManda(); else try{ localStorage.removeItem("fsv_dir"); }catch(e){} } else if(!dirPend) dirPend=d; }
@@ -2309,7 +2311,7 @@ function secPartidos(ms){
     <button class="btn ghost block" id="seasonClaude" style="margin-bottom:12px">Copiar temporada para Claude</button>${dataCard()}`;
 }
 function partidoMenu(m){
-  homeMenu(`${m.homeAway==="local"?"vs":"@"} ${esc(m.opponent)}, ${m.score.us}-${m.score.them}`,[["Ver el resumen",()=>matchSummarySheet(m)],["Editar",()=>editMatch(m)],["Eliminar",()=>{ if(confirm(`¿Eliminar el partido ${m.homeAway==="local"?"vs":"@"} ${m.opponent} (${m.score.us}–${m.score.them})? No se puede deshacer.`)){ S.matches=S.matches.filter(x=>x.id!==m.id); save(); renderSeason(); } }]]);
+  homeMenu(`${m.homeAway==="local"?"vs":"@"} ${esc(m.opponent)}, ${m.score.us}-${m.score.them}`,[["Ver el resumen",()=>matchSummarySheet(m)],["Editar",()=>editMatch(m)],["Eliminar",()=>{ if(confirm(`¿Eliminar el partido ${m.homeAway==="local"?"vs":"@"} ${m.opponent} (${m.score.us}–${m.score.them})? No se puede deshacer.`)){ directoBorra(m.id); S.matches=S.matches.filter(x=>x.id!==m.id); save(); renderSeason(); } }]]);
 }
 function renderSeason(){
   const el=document.getElementById("view-season"), played=playedMatches(), comps=["liga","copa","amistoso"].filter(c=>played.some(m=>m.comp===c));
