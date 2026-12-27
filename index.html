@@ -619,7 +619,7 @@ body.vivo .plancard{margin:0 -14px}.pnow{background:#16223A;margin:0!important;p
   <div class="loginbox card">
     <div style="text-align:center;margin-bottom:12px"><img id="loginLogo" class="brandlogo" style="width:56px;height:56px" alt=""></div>
     <h2 style="text-align:center;margin:0">Cuerpo técnico</h2>
-    <p class="muted small" style="text-align:center;margin:4px 0 16px">Esto es Villaverde <svg viewBox="0 0 24 22" width="17" height="15" style="vertical-align:-2px" role="img" aria-label="corazón verde"><path fill="#2FA866" d="M12 21.500 2.600 12.200A6.100 6.100 0 0 1 11.200 3.500l.8.8.8-.8a6.100 6.100 0 0 1 8.600 8.700z"/></svg></p>
+    <p class="muted small" style="text-align:center;margin:4px 0 16px"><svg viewBox="0 0 24 22" width="17" height="15" style="vertical-align:-2px" aria-hidden="true"><path fill="#2FA866" d="M12 21.500 2.600 12.200A6.100 6.100 0 0 1 11.200 3.500l.8.8.8-.8a6.100 6.100 0 0 1 8.600 8.700z"/></svg> Esto es Villaverde <svg viewBox="0 0 24 22" width="17" height="15" style="vertical-align:-2px" aria-hidden="true"><path fill="#2FA866" d="M12 21.500 2.600 12.200A6.100 6.100 0 0 1 11.200 3.500l.8.8.8-.8a6.100 6.100 0 0 1 8.600 8.700z"/></svg></p>
     <label class="fld"><span>Correo del equipo</span><input id="loginEmail" type="email" autocomplete="username" placeholder="cuerpotecnico@…"></label>
     <label class="fld"><span>Contraseña</span><input id="loginPass" type="password" autocomplete="current-password"></label>
     <div id="loginErr" class="small" style="color:var(--red);min-height:18px;margin:2px 0 4px"></div>
@@ -1957,7 +1957,7 @@ function shareCall(){
   const txt=`📋 Convocatoria ${d.homeAway==="visitante"?"@":"vs"} ${d.opponent||"rival"}\n\n`+
     `▶ Cinco inicial:\n${titulares.length?titulares.join("\n"):"—"}\n\n`+
     `🔁 Suplentes:\n${supl.length?supl.join("\n"):"—"}\n\n`+
-    `❌ No convocadas:\n${fuera.length?fuera.join("\n"):"—"}\n\nEsto es Villaverde 💚`;
+    `❌ No convocadas:\n${fuera.length?fuera.join("\n"):"—"}\n\n💚 Esto es Villaverde 💚`;
   modal(`<h3>Compartir convocatoria</h3>
     <textarea id="callTxt" style="min-height:220px;font-size:13px">${esc(txt)}</textarea>
     <div class="foot"><button class="btn ghost grow" id="callClose">Cerrar</button><button class="btn primary grow" id="callCopy">Copiar texto</button></div>`);
