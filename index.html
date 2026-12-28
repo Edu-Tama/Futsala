@@ -256,6 +256,8 @@
   .tform{display:flex;gap:5px;margin:14px 0 6px}.tform span,.tres{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:7px;font-size:13px;font-weight:800;color:#04140a;flex:none}.tform.s{display:inline-flex;margin:0;gap:3px}.tform.s span{width:24px;height:24px;font-size:12px}
   .tform .V,.tres.V{background:var(--goal)}.tform .E,.tres.E{background:var(--foul)}.tform .D,.tres.D{background:var(--red)}
   .tt{width:100%;border-collapse:collapse}.tt th{font-size:12px;font-weight:600;color:var(--muted);text-transform:none;letter-spacing:0;padding:6px 4px;text-align:left;vertical-align:bottom;font-family:inherit}.tt td{padding:10px 4px;border-top:1px solid var(--line);font-size:15px;line-height:1.25;font-family:inherit}
+  .rx-v{display:flex;gap:3px;overflow-x:auto;padding-bottom:4px}.rx-v>div{flex:1 0 32px;text-align:center;font-size:12px;color:var(--muted);line-height:1.25}.rx-v .tres{width:100%;height:32px;margin-bottom:4px}.rx-v b{display:block;color:var(--text);font-size:14px;font-variant-numeric:tabular-nums}
+  .rx-aqui{background:color-mix(in srgb,var(--club) 34%,transparent)}.rx-ay{display:block;font-size:13px;color:var(--club-2)}
   .tt .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.tt th.n{white-space:normal}.tt td b{font-size:17px}.tt td:first-child.n{width:26px;text-align:left;color:var(--muted)}
   .tt tr.yo td{background:color-mix(in srgb,var(--club) 26%,transparent);font-weight:700}.tt tr.corte+tr td{border-top:2px solid var(--club)}
   .tj td:first-child{font-weight:700}.tj td:first-child i{display:block;height:3px;border-radius:3px;background:var(--brand);margin-top:5px}.tj tr[data-pl]{cursor:pointer}
@@ -3521,6 +3523,36 @@ function rivalList(){
 function scoutsFor(slug){ return (S.scouts||[]).filter(x=>x.rival===slug).sort((a,b)=>(b.fecha||"").localeCompare(a.fecha||"")); }
 function openRivals(slug){ rivalOpen=true; rivalSlug=slug||null; scoutDraft=null; tab="home"; renderTabs(); renderHome(); window.scrollTo(0,0); }
 function closeRivals(){ rivalOpen=null; rivalSlug=null; scoutDraft=null; renderHome(); window.scrollTo(0,0); }
+/* ---- Radiografía del rival: sale de los resultados de toda la liga (buzón «liga»: partidos [jornada, local, visitante, gl, gv] y goleadoras) ---- */
+const RX_YO="villaverde";
+function rxPartidos(slug){ const L=(BZ["liga"]||{}).datos; return ((L&&L.partidos)||[]).filter(x=>x[1]===slug||x[2]===slug).map(x=>{ const c=x[1]===slug, gf=c?x[3]:x[4], gc=c?x[4]:x[3]; return {j:x[0],casa:c,vs:c?x[2]:x[1],gf,gc,r:gf>gc?"V":gf<gc?"D":"E"}; }).sort((a,b)=>a.j-b.j); }
+function rxNombre(slug){ if(slug===RX_YO) return "Villaverde"; const R=rivalList().find(x=>x.slug===slug), n=R&&R.nombre!==slug?rivalCorto({opponent:R.nombre}):""; return n||slug.split("-").map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(" "); }
+const rxSum=(L,k)=>L.reduce((a,x)=>a+x[k],0), rxN=(L,r)=>L.filter(x=>x.r===r).length, rxPts=L=>rxN(L,"V")*3+rxN(L,"E");
+function rxFrases(P,enCasa){
+  const F=[], u=P[P.length-1]; let n=0; for(let i=P.length-1;i>=0&&P[i].r===u.r;i--) n++;
+  if(enCasa!=null){ const A=P.filter(x=>x.casa===enCasa), B=P.filter(x=>x.casa!==enCasa);
+    if(A.length>2&&B.length>2&&Math.abs(rxPts(A)/A.length-rxPts(B)/B.length)>=1){ const w=rxN(A,"V"), z=rxN(B,"V"), t=(v,L)=>v?`han ganado ${v} de ${L.length}`:`no han ganado ninguno de ${L.length}`;
+      F.push(enCasa?`En su pista ${t(w,A)}; fuera, ${z?`${z} de ${B.length}`:"ninguno"}. Os toca allí.`:`Fuera de casa ${t(w,A)}; en su pista, ${z} de ${B.length}. Vienen a la vuestra.`); } }
+  if(n>2){ const L=P.slice(-n); F.push(`Llegan con ${n} ${u.r==="V"?"victorias":u.r==="D"?"derrotas":"empates"} seguid${u.r==="E"?"o":"a"}s: ${rxSum(L,"gf")} goles a favor y ${rxSum(L,"gc")} en contra.`); }
+  return F;
+}
+function rxHTML(R,ms){
+  const P=rxPartidos(R.slug), L=(BZ["liga"]||{}).datos; if(P.length<3) return "";
+  const nx=ms.filter(m=>!m.finished&&m.date&&m.date>=ymd(new Date()))[0], enCasa=nx?nx.homeAway!=="local":null, F=rxFrases(P,enCasa);
+  const todos=[...new Set(L.partidos.flatMap(x=>[x[1],x[2]]))], pj=s=>rxPartidos(s), rk=(k,d)=>todos.map(s=>({s,v:rxSum(pj(s),k)/pj(s).length})).sort((a,b)=>d*(a.v-b.v)).findIndex(x=>x.s===R.slug)+1;
+  const fila=(t,A,aqui)=>`<tr class="${aqui?"rx-aqui":""}"><td>${t}${aqui?'<span class="rx-ay">Aquí jugáis</span>':""}</td><td class="n"><b>${rxN(A,"V")}-${rxN(A,"E")}-${rxN(A,"D")}</b></td><td class="n">${rxSum(A,"gf")}-${rxSum(A,"gc")}</td></tr>`;
+  const G=((L.goleadoras||{})[R.slug]||[]), gt=rxSum(P,"gf"), gs=G.reduce((a,g)=>a+g[1],0);
+  const N=rxPartidos(RX_YO), com=P.filter(x=>x.vs!==RX_YO).map(x=>({x,y:N.find(y=>y.vs===x.vs)})).filter(c=>c.y), pc=rxPts(com.map(c=>c.x)), pn=rxPts(com.map(c=>c.y));
+  const res=x=>`<b style="color:${x.r==="V"?"var(--goal)":x.r==="D"?"var(--red)":"var(--foul)"}">${x.gf}-${x.gc}</b> <span class="muted small">${x.casa?"casa":"fuera"}</span>`;
+  return `<div class="card tcab">${(F.length?F:[`${rxN(P,"V")} ${rxN(P,"V")===1?"victoria":"victorias"} en ${P.length} partidos.`]).map((f,i)=>i?`<div class="muted">${esc(f)}</div>`:`<div class="tfr">${esc(f)}</div>`).join("")}
+      ${nums([[rk("gf",-1)+"º","ataque"],[rk("gc",1)+"ª","defensa"],[rxPts(P),"puntos"]])}</div>
+    <div class="card"><h2>Cómo llegan</h2><div class="rx-v">${P.slice(-8).map(x=>`<div><span class="tres ${x.r}">${x.r}</span><b>${x.gf}-${x.gc}</b>${x.casa?"casa":"fuera"}</div>`).join("")}</div>
+      <table class="tt" style="margin-top:8px"><thead><tr><th></th><th class="n">G-E-P</th><th class="n">Goles</th></tr></thead><tbody>${fila("En su pista",P.filter(x=>x.casa),enCasa===true)}${fila("Fuera",P.filter(x=>!x.casa),enCasa===false)}</tbody></table></div>
+    ${G.length?`<div class="card"><h2>Quién marca</h2><div class="muted">${G.length>1?`Entre ${G.length===2?"dos":"tres"} suman`:"Suma"} ${gs} de sus ${gt} goles.</div>${G.map(g=>`<div class="tbar"><span>${esc(g[0])}</span><b>${g[1]}</b><i><u style="width:${g[1]/gt*100}%;background:var(--red)"></u></i></div>`).join("")}</div>`:""}
+    ${com.length>2?`<div class="card"><h2>Contra los mismos rivales</h2><div class="muted">En ${com.length} rivales comunes, ellas ${pc} puntos y vosotras ${pn}.</div>
+      <table class="tt"><thead><tr><th></th><th class="n">Ellas</th><th class="n">Vosotras</th></tr></thead><tbody>${com.map(c=>`<tr><td>${esc(rxNombre(c.x.vs))}</td><td class="n">${res(c.x)}</td><td class="n">${res(c.y)}</td></tr>`).join("")}</tbody></table>
+      <div class="muted small tpie">${esc(L.fuente||"")}, hasta la ${esc(L.hasta||"")}.</div></div>`:""}`;
+}
 function renderRivals(el){
   if(scoutDraft) return renderScoutForm(el);
   const L=rivalList(); const today=ymd(new Date());
@@ -3532,6 +3564,7 @@ function renderRivals(el){
       <div class="card"><h2>Rivales</h2>
       ${rows.map(x=>`<div class="rvrow" data-rv="${esc(x.R.slug)}"><div class="grow"><b>${esc(x.R.nombre)}</b>
         <div class="muted small">${x.nx?`Próximo: ${esc(fmtMatchDay(x.nx))} · ${x.nx.homeAway==="local"?"en casa":"fuera"}`:"Sin partidos pendientes"}${x.sc.length?` · ${x.sc.length} observación${x.sc.length>1?"es":""}`:""}</div>
+        ${(q=>q.length?`<div class="tform s" style="margin-top:6px">${q.map(y=>`<span class="${y.r}">${y.r}</span>`).join("")}</div>`:"")(rxPartidos(x.R.slug).slice(-5))}
         ${x.pend?`<span class="pend">${x.pend} pendiente${x.pend>1?"s":""} de procesar</span>`:""}</div><span class="muted">›</span></div>`).join("")||'<div class="muted small">Sincroniza la app para cargar las fichas.</div>'}
       </div>`;
     el.querySelector("#rvBack").onclick=closeRivals;
@@ -3548,6 +3581,7 @@ function renderRivals(el){
       ${R.nivel?`<div class="muted small" style="margin-top:4px">Nivel: ${esc(R.nivel)}${R.resumen?" · "+esc(R.resumen):""}</div>`:""}
       ${R.actualizado?`<div class="muted small">Ficha actualizada el ${esc(new Date(R.actualizado).toLocaleDateString("es-ES"))}</div>`:""}
     </div>
+    ${rxHTML(R,ms)}
     ${(R.paraNosotras||[]).length?`<div class="card plancard"><h2>Para nosotras</h2><ul class="plist">${R.paraNosotras.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
     ${(M.ataque||M.defensa||M.transiciones||M.abpFavor||M.abpContra||M.cinco)?`<div class="card"><h2>Cómo juegan</h2>
       ${sec("Ataque",M.ataque)}${sec("Defensa y presión",M.defensa)}${sec("Transiciones",M.transiciones)}${sec("Su balón parado (en contra nuestra)",M.abpContra)}${sec("Cuando defienden balón parado",M.abpFavor)}${sec("5x4",M.cinco)}</div>`:""}
