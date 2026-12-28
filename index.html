@@ -3811,7 +3811,21 @@ async function maybeAutoImport(){
       try{ const r=await fetch((w.archivo||("semanas/"+w.semana+".json"))+"?t="+Date.now(),{cache:"no-store"}); if(!r.ok) continue;
         const pack=await r.json(); pack.generado=pack.generado||w.generado; importPack(pack,{auto:true}); }catch(e){}
     }
+    importTareasBuzon();
   }finally{ autoBusy=false; if(tab==="home") renderHome(); }
+}
+/* Tareas de la bitácora: llegan al buzón de una en una (tipo «tarea»). Cada una entra una sola vez, así no pisa retoques ni vuelve si se borra. */
+function importTareasBuzon(){
+  S.claudeImports=S.claudeImports||{};
+  const L=Object.values(BZ||{}).filter(x=>x&&x.tipo==="tarea"&&x.datos&&/^bt-/.test(x.datos.id||"")&&x.datos.name&&!S.claudeImports["tarea:"+x.datos.id]);
+  if(!L.length) return 0;
+  let n=0;
+  L.forEach(x=>{ const e=x.datos;
+    if(!S.exercises.find(y=>y.id===e.id)){ S.exercises.push(Object.assign({category:"Táctica of.",objective:"",desc:"",material:"",players:"",duration:"",variants:"",boardId:null},e)); n++; }
+    S.claudeImports["tarea:"+e.id]=new Date().toISOString(); });
+  save();
+  if(n){ toast(n===1?`Tarea nueva en la biblioteca: ${L[0].datos.name}`:`${n} tareas nuevas en la biblioteca`); if(tab==="train") renderTrain(); }
+  return n;
 }
 async function drawPrepBanner(){
   await loadPrepIndex();
