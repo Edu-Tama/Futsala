@@ -261,6 +261,7 @@
   .ru-f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:baseline;padding:8px 0}.ru-f>b{font:800 22px/1 var(--disp);font-variant-numeric:tabular-nums}.ru-b{grid-column:1/-1;height:13px;background:var(--surface-2);display:flex}.ru-b u{height:100%;background:var(--club-2)}.ru-b i{height:100%;background:var(--club-2);opacity:.32}.ru-g{color:var(--red);font-weight:700;font-size:15px}
   .ru-a{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:10px 0}.ru-a>div{flex:1;min-width:0}.ru-a .muted{font-size:14px}.ru-a button{width:44px;height:44px;border:0;background:var(--surface-2);color:var(--text);font:800 24px/1 var(--disp);flex:none}.ru-a strong{font:800 30px/1 var(--disp);width:50px;text-align:center;font-variant-numeric:tabular-nums;flex:none}
   .ru-m{background:var(--club);margin:0 -14px 4px;padding:12px 14px}.ru-m b{display:block;font:800 25px/1.05 var(--disp)}.ru-m span{display:block;margin-top:4px;color:#E3F5EA}.ru-s{border-top:1px solid var(--line);padding-top:12px}.ru-s b{font:800 22px/1 var(--disp)}.ru-d summary{padding:12px 0;font-weight:700;color:var(--club-2);cursor:pointer}.ru-v{padding:6px 0;color:var(--muted);line-height:1.4}.ru-v b{color:var(--text)}
+  .pl-c{font:800 25px/1.12 var(--disp);color:#fff}.pl-h{display:flex;gap:5px;margin:12px 0 6px}.pl-h span{flex:1;height:36px;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--surface-2);color:var(--muted)}.pl-h .B{background:var(--club);color:#fff}.pl-h .R{background:var(--foul);color:#0B1220}.pl-h .M{background:#B3283A;color:#fff}.pl-s{color:var(--club-2);font-weight:700;margin-top:8px}.pl-d{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);color:var(--muted)}.pl-l{border-top:1px solid var(--line);padding:14px 0}.pl-l:first-of-type{border-top:0}.pl-l .pl-n{color:var(--muted);font-weight:600;margin-bottom:3px}
   .ru-t{display:flex;gap:10px;border-top:1px solid var(--line);padding:9px 0;align-items:baseline}.ru-t b{font:800 21px/1 var(--disp);width:40px;flex:none;font-variant-numeric:tabular-nums}.ru-t div{flex:1;min-width:0;line-height:1.3}.ru-t .nv{color:var(--foul);font-weight:700;font-size:14px}.ru-l{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0 2px;font-size:14px;color:var(--muted)}.ru-l span::before{content:"";display:inline-block;width:12px;height:12px;background:var(--club-2);margin-right:6px;vertical-align:-1px}.ru-l span+span::before{opacity:.32}
   .tt .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.tt th.n{white-space:normal}.tt td b{font-size:17px}.tt td:first-child.n{width:26px;text-align:left;color:var(--muted)}
   .tt tr.yo td{background:color-mix(in srgb,var(--club) 26%,transparent);font-weight:700}.tt tr.corte+tr td{border-top:2px solid var(--club)}
@@ -2322,6 +2323,7 @@ function secJugadoras(ms){
 }
 function secObjetivos(){
   const L=S.roster.map(p=>({p,f:fichaOf(p.id)})).filter(x=>x.f&&x.f.objetivo); if(!L.length) return `<div class="card"><div class="muted">Los objetivos salen de las fichas que se rellenan con el registro del partido.</div></div>`;
+  if(L.some(x=>planDe(x.p.id))){ const C=L.filter(x=>planDe(x.p.id)), N=L.filter(x=>!planDe(x.p.id)); return `<div class="card"><h2>Una cosa cada una</h2>${C.map(({p})=>`<div class="pl-l" data-pl="${p.id}"><div class="pl-n">${esc(p.name)}</div>${planHTML(p,1)}</div>`).join("")}</div>${N.length?`<div class="card"><h2>Por concretar</h2><table class="tt"><tbody>${N.map(({p,f})=>`<tr data-pl="${p.id}"><td>${esc(p.name)}</td><td class="n">${esc(f.objetivo)}</td></tr>`).join("")}</tbody></table></div>`:""}`; }
   return `<div class="card"><table class="tt"><thead><tr><th>Jugadora</th><th class="n">Últimos partidos</th></tr></thead><tbody>${L.map(({p,f})=>`<tr data-pl="${p.id}"><td>${esc(p.name)}<div class="muted small">${esc(f.objetivo)}</div></td><td class="n"><span class="tform s">${(f.valoraciones||[]).filter(v=>/[BRM]/.test(v.v)).slice(-5).map(v=>`<span class="${{B:"V",R:"E",M:"D"}[v.v]}" title="${esc(v.rival||"")}">${v.v}</span>`).join("")||"–"}</span></td></tr>`).join("")}</tbody></table><div class="muted small tpie">Tu valoración del objetivo de cada una: B, bien; R, regular; M, mal. La más reciente, a la derecha.</div></div>`;
 }
 function secPartidos(ms){
@@ -2744,10 +2746,10 @@ function renderPlayerCard(el){
   const fi=fichaOf(p.id);
   const fichaHTML = fi ? `<div class="card">
       <h2>Objetivo individual</h2>
-      <div style="font-size:17px;font-weight:800">${esc(fi.objetivo||"—")}</div>
+      ${planDe(p.id)?planHTML(p)+`<div class="pl-d">Tema: ${esc(fi.objetivo||"")}</div>`:`<div style="font-size:17px;font-weight:800">${esc(fi.objetivo||"—")}</div>`}
       ${fi.objetivoNota?`<div class="muted small">${esc(fi.objetivoNota)}</div>`:""}
       ${(fi.valoraciones||[]).length?`<div class="racha">${fi.valoraciones.map(v=>`<span class="${esc(v.v)}" title="${esc((v.rival||"")+(v.nota?" · "+v.nota:""))}">${esc(v.v)}<small>${esc(v.j||"")}</small></span>`).join("")}</div>
-        <div class="muted small" style="margin-top:6px">Por partido: B bien · R regular · M mal · — no jugó</div>`:`<div class="muted small" style="margin-top:6px">Aún sin valoraciones de partido: se añaden tras cada registro post-partido.</div>`}
+        <div class="muted small" style="margin-top:6px">${planDe(p.id)?"Todos los partidos: B casi siempre o bien · R a veces o regular · M casi nunca o mal":"Por partido: B bien · R regular · M mal · — no jugó"}</div>`:planDe(p.id)?"":`<div class="muted small" style="margin-top:6px">Aún sin valoraciones de partido: se añaden tras cada registro post-partido.</div>`}
       <div class="fkv">
         ${fi.posicion?`<span class="k">Posición</span><span>${esc(fi.posicion)}</span>`:""}
         ${fi.fuertes?`<span class="k">Puntos fuertes</span><span>${esc(fi.fuertes)}</span>`:""}
@@ -3559,6 +3561,16 @@ function secEntrenos(){
       <div class="muted small tpie">Desde el ${ruDia(ruDatos().desde)}. Aparte, ${M.d.PO||0} minutos de rondo y posesión y ${M.juego} de partido.${M.sin?` ${M.sin} minutos de tareas nuevas, todavía sin clasificar.`:""}</div></div>
     <div class="card"><h2>Lo que lleváis tiempo sin tocar</h2><table class="tt"><thead><tr><th></th><th class="n">Última vez como principal</th></tr></thead><tbody>${L.slice().sort((a,b)=>(M.u[a]||"").localeCompare(M.u[b]||"")).slice(0,5).map(k=>`<tr><td>${esc(RU_N[k])}</td><td class="n">${M.u[k]?esc(ruDia(M.u[k])):"Nada en este tiempo"}</td></tr>`).join("")}</tbody></table></div>`;
 }
+/* ---- Plan individual: una conducta visible por jugadora. Buzón «planes»: planes {id: {conducta, cod, desde, luego[], tema}}. Las valoraciones siguen en la ficha: B casi siempre, R a veces, M casi nunca ---- */
+const PL_V={B:"Casi siempre",R:"A veces",M:"Casi nunca"}, PL_N=5, PL_OK=4;
+function planDe(pid){ const x=(((BZ["planes"]||{}).datos||{}).planes||{})[pid]; return x&&x.conducta?x:null; }
+function planVals(pid){ const P=planDe(pid), f=fichaOf(pid); return P&&f?(f.valoraciones||[]).filter(v=>/[BRM]/.test(v.v)&&(v.fecha||"")>=P.desde).slice(-PL_N):[]; }
+function planHTML(p,corto){ const P=planDe(p.id); if(!P) return ""; const V=planVals(p.id), ok=V.filter(v=>v.v==="B").length, W=ruSemana(briefWeek()), B=(S.briefs||{})[briefWeek()], R=B&&B.reparto, mn=P.cod?(R?R[RU_N[P.cod]]:W&&W.reparto[P.cod])||0:0;
+  return `<div class="pl-c">${esc(P.conducta)}</div>
+    <div class="pl-h" aria-label="${ok} de ${PL_OK}">${Array.from({length:PL_N},(_,i)=>{ const v=V[i]; return `<span class="${v?v.v:""}">${v?esc(v.j||""):""}</span>`; }).join("")}</div>
+    <div class="muted small">${V.length?(ok>=PL_OK?"Conseguido: toca pasar al siguiente.":`Casi siempre en ${ok} de ${V.length}. Con ${PL_OK} de los últimos ${PL_N}, pasa al siguiente.`):"Se empieza a valorar en su próximo partido."}</div>
+    ${mn&&p.status!=="lesionada"&&p.status!=="baja"?`<div class="pl-s">Esta semana lo entrena: ${mn} minutos de ${esc(RU_N[P.cod].toLowerCase())}.</div>`:""}
+    ${!corto&&(P.luego||[]).length?`<div class="pl-d"><b style="color:var(--text)">Después:</b> ${esc(P.luego.join(" "))}</div>`:""}`; }
 /* ---- Radiografía del rival: sale de los resultados de toda la liga (buzón «liga»: partidos [jornada, local, visitante, gl, gv] y goleadoras) ---- */
 const RX_YO="villaverde";
 function rxPartidos(slug){ const L=(BZ["liga"]||{}).datos; return ((L&&L.partidos)||[]).filter(x=>x[1]===slug||x[2]===slug).map(x=>{ const c=x[1]===slug, gf=c?x[3]:x[4], gc=c?x[4]:x[3]; return {j:x[0],casa:c,vs:c?x[2]:x[1],gf,gc,r:gf>gc?"V":gf<gc?"D":"E"}; }).sort((a,b)=>a.j-b.j); }
