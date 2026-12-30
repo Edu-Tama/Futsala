@@ -4408,7 +4408,12 @@ async function renderBoardLibrary(body){
 /* ---- Ficha de jugada: árbol de decisión con esquemas, quién la ejecuta, próximo rival, efectividad y último entreno ---- */
 let LIB_FILES=null;
 async function libFiles(){ if(LIB_FILES) return LIB_FILES; try{ LIB_FILES=await storageList(); }catch(e){ LIB_FILES=[]; } return LIB_FILES; }
-function varFile(fam,vid){ const re=new RegExp("^"+String(vid).replace(/\./g,"\\.")+"\\.?\\s"); return (LIB_FILES||[]).find(f=>famOfFile(f.name)===fam && re.test(f.name.trim()))||null; }
+function varFile(fam,vid){ const re=new RegExp("^"+String(vid).replace(/\./g,"\\.")+"\\.?\\s"); const L=(LIB_FILES||[]).filter(f=>famOfFile(f.name)===fam), x=L.find(f=>re.test(f.name.trim())); if(x) return x;
+  /* Sin número delante: por el nombre que diga la ficha o por las palabras de la opción */
+  const v=((jugadaFicha(fam)||{}).variantes||[]).find(q=>q.id===vid); if(!v) return null;
+  if(v.video) return L.find(f=>rvNorm(f.name)===rvNorm(v.video))||null;
+  const W=t=>rvNorm(t).split(" "), n=W(v.nombre).filter(p=>p.length>1&&p!=="del");
+  return L.filter(f=>{ const w=W(f.name); return n.every(p=>w.includes(p)); }).sort((p,q)=>p.name.length-q.name.length)[0]||null; }
 function abpVarStats(fam){ const st={}; S.matches.concat(S.live?[S.live]:[]).forEach(m=>(m.events||[]).forEach(e=>{ if(e.abp!==fam||!e.abpVar) return; const x=st[e.abpVar]=st[e.abpVar]||{usos:0,goles:0}; if(e.type==="abp"||e.type==="goal") x.usos++; if(e.type==="goal") x.goles++; })); return st; }
 function lastTrained(fam){ const k=rvNorm(fam), t=ymd(new Date()); let last=null;
   S.sessions.forEach(s=>{ if(!s.date||s.date>t) return; (s.blocks||[]).forEach(b=>(b.items||[]).forEach(it=>{ const ex=S.exercises.find(e=>e.id===it.exerciseId)||it.fallback||{}; const txt=rvNorm((ex.name||"")+" "+(ex.desc||"")+" "+(it.note||"")); if(txt.indexOf(k)>=0 && (!last||s.date>last)) last=s.date; })); });
@@ -4443,7 +4448,7 @@ async function jugadaSheet(fam){
       <div class="small">${esc(fi.puesta||"")}</div>
       ${fi.clave?`<div class="jf-clave">Lee a: ${esc(fi.clave)}</div>`:""}</div>
     <div class="psec"><div class="eyebrow">Quién, con las disponibles</div>
-      ${roles.map(r=>`<div class="jf-rol"><span class="jf-num">${esc(r.num)}</span><span class="grow">${esc(r.rol)}</span><b>${esc(r.quien||"—")}</b>${r.alt?`<span class="muted small">&nbsp;· si no, ${esc(r.alt)}</span>`:""}</div>`).join("")}
+      ${roles.map(r=>`<div class="jf-rol"><span class="jf-num">${esc(r.num)}</span><span class="grow">${esc(r.rol)}</span><b>${esc(r.quien||((fi.roles[r.num]||{}).libre?"Cualquiera":"—"))}</b>${r.alt?`<span class="muted small">&nbsp;· si no, ${esc(r.alt)}</span>`:""}</div>`).join("")}
       <div class="muted small" style="margin-top:4px">Según roles de estrategia y quién está disponible (sin lesionadas ni bajas). Los números son los del dibujo.</div></div>
     <div class="psec"><div class="eyebrow">Opciones según la lectura</div>
       ${(fi.variantes||[]).map(v=>{ const st=vs[v.id]; return `<div class="jf-var">
